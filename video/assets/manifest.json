@@ -1,0 +1,146 @@
+{
+ "bangunan": {
+  "src": "Bangunan SSM Perak.PNG",
+  "file": "assets/bangunan.jpg",
+  "w": 512,
+  "h": 286
+ },
+ "bangunan1": {
+  "src": "Bangunan SSM Perak 1.jpeg",
+  "file": "assets/bangunan1.jpg",
+  "w": 1106,
+  "h": 1280
+ },
+ "logoNexsolve": {
+  "src": "Logo Nexsolve (Transparent).png",
+  "file": "assets/logoNexsolve.png",
+  "w": 1400,
+  "h": 1341
+ },
+ "logoResolvex": {
+  "src": "LOGO RESOLVE X (TEAM).PNG",
+  "file": "assets/logoResolvex.png",
+  "w": 642,
+  "h": 522
+ },
+ "loading": {
+  "src": "Loading System Aduan.png",
+  "file": "assets/loading.png",
+  "w": 1915,
+  "h": 995
+ },
+ "homepage": {
+  "src": "Homepage Borang Aduan System NeXsolve.png",
+  "file": "assets/homepage.png",
+  "w": 1895,
+  "h": 997
+ },
+ "s1Agensi": {
+  "src": "1. Nama Agensi.png",
+  "file": "assets/s1Agensi.png",
+  "w": 616,
+  "h": 392
+ },
+ "s2Lokasi": {
+  "src": "2. Lokasi Kerosakan.png",
+  "file": "assets/s2Lokasi.png",
+  "w": 623,
+  "h": 87
+ },
+ "s3Kategori": {
+  "src": "3. Kategori Kerosakan.png",
+  "file": "assets/s3Kategori.png",
+  "w": 617,
+  "h": 306
+ },
+ "s4Ringkasan": {
+  "src": "4. Ringkasan Isu.png",
+  "file": "assets/s4Ringkasan.png",
+  "w": 616,
+  "h": 143
+ },
+ "s5Telefon": {
+  "src": "4. Nombor Telefon Pengadu.png",
+  "file": "assets/s5Telefon.png",
+  "w": 616,
+  "h": 96
+ },
+ "s6Emel": {
+  "src": "6. Alamat emel Pengadu.png",
+  "file": "assets/s6Emel.png",
+  "w": 618,
+  "h": 99
+ },
+ "pdpa": {
+  "src": "PDPA ACT 2010 Shinjuru.png",
+  "file": "assets/pdpa.png",
+  "w": 613,
+  "h": 131
+ },
+ "login": {
+  "src": "Login User ID.png",
+  "file": "assets/login.png",
+  "w": 1915,
+  "h": 998
+ },
+ "dashboard": {
+  "src": "Admin Dashboard NeXsolve.png",
+  "file": "assets/dashboard.png",
+  "w": 1895,
+  "h": 993
+ },
+ "progress": {
+  "src": "Progress Flow Status Aduan.png",
+  "file": "assets/progress.png",
+  "w": 807,
+  "h": 931
+ },
+ "agih": {
+  "src": "Agih Tugasan ke Juruteknik.png",
+  "file": "assets/agih.png",
+  "w": 517,
+  "h": 343
+ },
+ "agihSla": {
+  "src": "Agih Tugasan ke Juruteknik (Identify SLA).png",
+  "file": "assets/agihSla.png",
+  "w": 533,
+  "h": 384
+ },
+ "bukti": {
+  "src": "Bukti Pembaikan Facilities Management.png",
+  "file": "assets/bukti.png",
+  "w": 512,
+  "h": 366
+ },
+ "kelulusan": {
+  "src": "Kelulusan Penutupan Kes.png",
+  "file": "assets/kelulusan.png",
+  "w": 532,
+  "h": 353
+ },
+ "cetak": {
+  "src": "Cetak Borang Aduan.png",
+  "file": "assets/cetak.png",
+  "w": 653,
+  "h": 988
+ },
+ "csi": {
+  "src": "Laporan Analisis Indeks Kepuasan Pelanggan (CSI).png",
+  "file": "assets/csi.png",
+  "w": 935,
+  "h": 617
+ },
+ "excel1": {
+  "src": "Excel File 1st Tab.png",
+  "file": "assets/excel1.png",
+  "w": 912,
+  "h": 668
+ },
+ "excel2": {
+  "src": "Excel File 2nd Tab Rekod Senarai Aduan Kerosakan Penuh.png",
+  "file": "assets/excel2.png",
+  "w": 1916,
+  "h": 771
+ }
+}
