@@ -34,3 +34,10 @@ npx hyperframes snapshot . --at 3,18,35,57,69,86,98,115 --no-end
 ```bash
 npx hyperframes render --fps 60 -q delivery -w 4 -o renders/NeXsolve_Tatacara_Penggunaan_2Min_1080p60.mp4
 ```
+
+The Hyperframes audio mixer attenuates the clip (measured −21.5 LUFS in the raw render), so the
+final master swaps in the −14 LUFS score with the video stream copied untouched (verified 0 ms offset):
+
+```bash
+ffmpeg -i renders/hf_raw.mp4 -i audio/score.wav -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 256k -t 120 -movflags +faststart renders/NeXsolve_Tatacara_Penggunaan_2Min_1080p60.mp4
+```
