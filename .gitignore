@@ -1,0 +1,6 @@
+node_modules/
+video/renders/
+video/build/
+video/.hyperframes/
+video/audio/*.wav
+*.log
