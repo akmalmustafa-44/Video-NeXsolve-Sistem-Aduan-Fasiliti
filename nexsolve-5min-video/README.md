@@ -105,7 +105,7 @@ node src/render.mjs --still 21.5,74.1,167.3,236.0 --out renders/previews
 node src/render.mjs --video renders/video_only.mp4 --fps 60
 ```
 
-Muzik: lagu instrumental ElevenLabs Music (`music/nexsolve_bgm_el_v1.mp3`). Setiap seksyen lagu
+Muzik: lagu instrumental ElevenLabs Music (`music/nexsolve_bgm_el_v2.mp3`, gaya penarik perhatian: hook dari saat pertama). Setiap seksyen lagu
 bermula tepat pada sempadan babak / beat narasi (hook di awal, *drop* pada "NeXsolve", ketegangan di
 babak masalah, klimaks pada "Digital. Pantas. Tepat."). Pelan dijana daripada manifest:
 
