@@ -1,0 +1,157 @@
+{
+  "fps": 30,
+  "width": 1920,
+  "height": 1080,
+  "transitionFrames": 20,
+  "totalDurationInFrames": 9000,
+  "totalDurationSec": 300.0,
+  "bgmFile": "audio/bgm_master.wav",
+  "whooshFile": "audio/sfx_whoosh.wav",
+  "popFile": "audio/sfx_pop.wav",
+  "scenes": [
+    {
+      "id": "scene01",
+      "title": "Pengenalan NeXsolve",
+      "badge": "01 • PENGENALAN",
+      "audioFile": "audio/vo_scene_01.mp3",
+      "voDurationSec": 28.0,
+      "startFrameGlobal": 0,
+      "durationInFrames": 1050,
+      "voDelayFrames": 45,
+      "voDurationFrames": 840,
+      "captions": [
+        {
+          "text": "NeXsolve: Sistem aduan & pengurusan tiket fasiliti digital oleh KIK ResolveX Menara SSM Perak.",
+          "startSec": 0.0,
+          "endSec": 28.0
+        }
+      ]
+    },
+    {
+      "id": "scene02",
+      "title": "Cabaran Manual & Adaptasi Sektor",
+      "badge": "02 • ADAPTASI SEKTOR",
+      "audioFile": "audio/vo_scene_02.mp3",
+      "voDurationSec": 32.0,
+      "startFrameGlobal": 1030,
+      "durationInFrames": 1140,
+      "voDelayFrames": 24,
+      "voDurationFrames": 960,
+      "captions": [
+        {
+          "text": "Mudah beradaptasi di pusat beli-belah, pasar basah awam, taman tema & agensi kerajaan.",
+          "startSec": 0.0,
+          "endSec": 32.0
+        }
+      ]
+    },
+    {
+      "id": "scene03",
+      "title": "Aliran Pengadu 24/7 & PDPA",
+      "badge": "03 • BORANG DIGITAL 24/7",
+      "audioFile": "audio/vo_scene_03.mp3",
+      "voDurationSec": 38.0,
+      "startFrameGlobal": 2150,
+      "durationInFrames": 1320,
+      "voDelayFrames": 24,
+      "voDurationFrames": 1140,
+      "captions": [
+        {
+          "text": "Imbas QR 24/7, pilih agensi & kategori, muat naik gambar bukti — dilindungi Akta PDPA 2010.",
+          "startSec": 0.0,
+          "endSec": 38.0
+        }
+      ]
+    },
+    {
+      "id": "scene04",
+      "title": "Pusat Kawalan & Meter Odometer SLA",
+      "badge": "04 • INOVASI METER SLA",
+      "audioFile": "audio/vo_scene_04.mp3",
+      "voDurationSec": 36.0,
+      "startFrameGlobal": 3450,
+      "durationInFrames": 1260,
+      "voDelayFrames": 24,
+      "voDurationFrames": 1080,
+      "captions": [
+        {
+          "text": "Inovasi Meter Odometer SLA visual: High (1 Jam), Medium (2 Hari), Low (5 Hari).",
+          "startSec": 0.0,
+          "endSec": 36.0
+        }
+      ]
+    },
+    {
+      "id": "scene05",
+      "title": "Aliran 5 Peringkat & Kitaran Tertutup",
+      "badge": "05 • ALIRAN CLOSED-LOOP",
+      "audioFile": "audio/vo_scene_05.mp3",
+      "voDurationSec": 36.0,
+      "startFrameGlobal": 4690,
+      "durationInFrames": 1260,
+      "voDelayFrames": 24,
+      "voDurationFrames": 1080,
+      "captions": [
+        {
+          "text": "5 peringkat telus dengan notifikasi WhatsApp/E-mel & bukti bergambar wajib kitaran tertutup.",
+          "startSec": 0.0,
+          "endSec": 36.0
+        }
+      ]
+    },
+    {
+      "id": "scene06",
+      "title": "Indeks Kepuasan Pelanggan (CSI)",
+      "badge": "06 • ANALISIS CSI",
+      "audioFile": "audio/vo_scene_06.mp3",
+      "voDurationSec": 29.0,
+      "startFrameGlobal": 5930,
+      "durationInFrames": 1050,
+      "voDelayFrames": 24,
+      "voDurationFrames": 870,
+      "captions": [
+        {
+          "text": "Penilaian 1–5 bintang automatik: 100% kepuasan positif & purata skor 4.4 / 5.0 (220 aduan).",
+          "startSec": 0.0,
+          "endSec": 29.0
+        }
+      ]
+    },
+    {
+      "id": "scene07",
+      "title": "Tadbir Urus PDF & Eksport Excel 1-Klik",
+      "badge": "07 • TADBIR URUS & DATA",
+      "audioFile": "audio/vo_scene_07.mp3",
+      "voDurationSec": 32.0,
+      "startFrameGlobal": 6960,
+      "durationInFrames": 1140,
+      "voDelayFrames": 24,
+      "voDurationFrames": 960,
+      "captions": [
+        {
+          "text": "Borang PDF auto-jana dengan ruang tandatangan & eksport Excel 1-klik bagi 224 rekod kes.",
+          "startSec": 0.0,
+          "endSec": 32.0
+        }
+      ]
+    },
+    {
+      "id": "scene08",
+      "title": "Impak Keseluruhan & Penutup",
+      "badge": "08 • IMPAK NEXSOLVE",
+      "audioFile": "audio/vo_scene_08.mp3",
+      "voDurationSec": 24.0,
+      "startFrameGlobal": 8080,
+      "durationInFrames": 920,
+      "voDelayFrames": 24,
+      "voDurationFrames": 720,
+      "captions": [
+        {
+          "text": "1 Platform · 1 Rekod · 1 Pusat Kawalan. Daripada satu sistem, lahir satu impak lebih besar.",
+          "startSec": 0.0,
+          "endSec": 24.0
+        }
+      ]
+    }
+  ]
+}
