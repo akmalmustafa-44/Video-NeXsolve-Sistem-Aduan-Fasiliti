@@ -43,6 +43,8 @@ SEBUTAN = [
     ("www.nexsolve.my", "www dot Next Solve dot my"),
     ("nexsolve.my", "Next Solve dot my"),
     ("NeXsolve", "Next Solve"),
+    # Nombor dieja supaya ElevenLabs tidak membacanya dalam bahasa Inggeris.
+    ("2010", "dua ribu sepuluh"),
 ]
 
 
