@@ -4,3 +4,6 @@ __pycache__/
 node_modules/
 cache/
 nexsolve-5min-video/footage/video_2.mp4
+
+# Skil pihak ketiga ("All rights reserved"): simpan secara lokal sahaja, jangan edar
+.claude/skills/motion-graphics-skill/
