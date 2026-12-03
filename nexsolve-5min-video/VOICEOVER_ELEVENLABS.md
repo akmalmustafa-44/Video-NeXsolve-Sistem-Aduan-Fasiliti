@@ -6,8 +6,8 @@ Salin setiap blok ke **elevenlabs.io → Text to Speech**, jana, dengar, kemudia
 
 | Tetapan | Nilai |
 |---|---|
-| Model | **Eleven Multilingual v2** |
-| Suara | Satu suara sahaja untuk semua babak. Cadangan: Voice Library → tapis *Language: Malay* → *Add to My Voices* |
+| Model | **Eleven Multilingual v2** (jika suara ini disyorkan untuk model lain, cth. v3, guna model itu — tetap sama untuk semua babak) |
+| Suara | **Voice ID `dNnVzcebCLVAswzGKvfO`** ([buka suara](https://elevenlabs.io/voices/dNnVzcebCLVAswzGKvfO)) — tekan *Add to My Voices* / *Use voice*, kemudian pilih suara ini untuk SEMUA babak |
 | Speed | **1.05** (naikkan ke 1.10 jika babak melebihi sasaran masa) |
 | Stability | 50% |
 | Similarity | 75% |
