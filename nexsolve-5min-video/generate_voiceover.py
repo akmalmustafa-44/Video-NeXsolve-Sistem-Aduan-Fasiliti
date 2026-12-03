@@ -27,6 +27,13 @@ PITCH = "+1Hz"
 # Pilihan ElevenLabs (Jika ada API key, tetapkan env ELEVENLABS_API_KEY)
 ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY", "")
 ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "pNInz6obpgDQGcFmaJgB")  # Adam / suara pilihan anda
+# Model: eleven_multilingual_v2 (stabil untuk bacaan panjang, sokong Bahasa Melayu) atau eleven_v3.
+ELEVENLABS_MODEL_ID = os.getenv("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2")
+# speed 0.7–1.2: naikkan sedikit (cth. 1.08) jika jumlah durasi melebihi 5 minit.
+ELEVENLABS_SPEED = float(os.getenv("ELEVENLABS_SPEED", "1.0"))
+ELEVENLABS_STABILITY = float(os.getenv("ELEVENLABS_STABILITY", "0.5"))
+ELEVENLABS_STYLE = float(os.getenv("ELEVENLABS_STYLE", "0.3"))
+ELEVENLABS_OUTPUT_FORMAT = os.getenv("ELEVENLABS_OUTPUT_FORMAT", "mp3_44100_128")
 
 # Jadual sebutan: teks di skrin / kapsyen kekal seperti dalam SCENES_SCRIPT, tetapi
 # enjin TTS menerima "cara sebut". NeXsolve disebut "Next Solve".
@@ -227,31 +234,81 @@ async def generate_edge_tts(text: str, out_mp3: Path) -> list:
     return words
 
 
-def generate_elevenlabs(text: str, out_mp3: Path) -> list:
+_TANDA = ".,!?;:\"'()[]{}…—–-«»“”‘’"
+
+
+def perkataan_daripada_alignment(al: dict) -> list:
+    """Tukar penjajaran per-aksara ElevenLabs kepada cap masa per-perkataan
+    (format sama seperti WordBoundary edge-tts: {word, start, end} dalam saat)."""
+    words, cur, s0, e0 = [], "", 0.0, 0.0
+
+    def flush():
+        w = cur.strip(_TANDA)
+        if re.search(r"\w", w):
+            words.append({"word": w, "start": round(s0, 3), "end": round(e0, 3)})
+
+    for c, s, e in zip(al["characters"], al["character_start_times_seconds"],
+                       al["character_end_times_seconds"]):
+        if c.isspace():
+            flush()
+            cur = ""
+        else:
+            if not cur:
+                s0 = s
+            cur += c
+            e0 = e
+    flush()
+    return words
+
+
+def generate_elevenlabs(text: str, out_mp3: Path, previous_text: str = "", next_text: str = "") -> list:
+    """Jana MP3 melalui endpoint /with-timestamps supaya setiap perkataan ada cap masa
+    (animasi & kapsyen dikunci pada perkataan yang disebut)."""
+    import base64
     import requests
-    url = f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVENLABS_VOICE_ID}"
+    url = (f"https://api.elevenlabs.io/v1/text-to-speech/{ELEVENLABS_VOICE_ID}/with-timestamps"
+           f"?output_format={ELEVENLABS_OUTPUT_FORMAT}")
     headers = {"xi-api-key": ELEVENLABS_API_KEY, "Content-Type": "application/json"}
     payload = {
         "text": text,
-        "model_id": "eleven_multilingual_v2",
-        "voice_settings": {"stability": 0.45, "similarity_boost": 0.78, "style": 0.35},
+        "model_id": ELEVENLABS_MODEL_ID,
+        "voice_settings": {
+            "stability": ELEVENLABS_STABILITY,
+            "similarity_boost": 0.78,
+            "style": ELEVENLABS_STYLE,
+            "use_speaker_boost": True,
+            "speed": ELEVENLABS_SPEED,
+        },
     }
-    r = requests.post(url, json=payload, headers=headers, timeout=60)
-    r.raise_for_status()
-    out_mp3.write_bytes(r.content)
-    return []  # tiada cap masa perkataan daripada endpoint ini
+    # Sambungan intonasi antara babak (tidak disokong oleh model v3).
+    if not ELEVENLABS_MODEL_ID.startswith("eleven_v3"):
+        if previous_text:
+            payload["previous_text"] = previous_text
+        if next_text:
+            payload["next_text"] = next_text
+    r = requests.post(url, json=payload, headers=headers, timeout=300)
+    if not r.ok:
+        raise SystemExit(f"ElevenLabs gagal ({r.status_code}): {r.text[:400]}")
+    data = r.json()
+    out_mp3.write_bytes(base64.b64decode(data["audio_base64"]))
+    al = data.get("alignment") or data.get("normalized_alignment")
+    if not al:
+        raise SystemExit("ElevenLabs tidak memulangkan penjajaran perkataan (alignment).")
+    return perkataan_daripada_alignment(al)
 
 
 async def main():
     manifest = []
     cursor = 0.0
 
-    for scene in SCENES_SCRIPT:
+    for i, scene in enumerate(SCENES_SCRIPT):
         out_mp3 = OUTPUT_DIR / f"{scene['id']}.mp3"
         print(f"Menjana suara: {scene['id']}...")
         tts_text = teks_untuk_tts(scene["text"])
         if ELEVENLABS_API_KEY:
-            words = generate_elevenlabs(tts_text, out_mp3)
+            prev_t = teks_untuk_tts(SCENES_SCRIPT[i - 1]["text"]) if i > 0 else ""
+            next_t = teks_untuk_tts(SCENES_SCRIPT[i + 1]["text"]) if i + 1 < len(SCENES_SCRIPT) else ""
+            words = generate_elevenlabs(tts_text, out_mp3, prev_t, next_t)
         else:
             words = await generate_edge_tts(tts_text, out_mp3)
         words = pulihkan_ejaan(words)
@@ -295,7 +352,7 @@ async def main():
     manifest_path = OUTPUT_DIR / "voiceover_manifest.json"
     manifest_path.write_text(
         json.dumps({
-            "voice": "elevenlabs:" + ELEVENLABS_VOICE_ID if ELEVENLABS_API_KEY else f"edge-tts:{VOICE_NAME} rate={RATE} pitch={PITCH}",
+            "voice": f"elevenlabs:{ELEVENLABS_VOICE_ID} model={ELEVENLABS_MODEL_ID} speed={ELEVENLABS_SPEED}" if ELEVENLABS_API_KEY else f"edge-tts:{VOICE_NAME} rate={RATE} pitch={PITCH}",
             "total_duration": round(cursor, 3),
             "master_audio": str(master_mp3.relative_to(OUTPUT_DIR.parent)),
             "scenes": manifest,
@@ -313,7 +370,7 @@ async def main():
     if abs(diff) > 15:
         arah = "melebihi" if diff > 0 else "kurang daripada"
         print(f"AMARAN: {abs(diff):.1f}s {arah} sasaran {TARGET_DURATION:.0f}s. "
-              f"Laraskan RATE (cth. '+10%') atau ringkaskan teks babak.")
+              f"Laraskan RATE (edge-tts) / ELEVENLABS_SPEED, atau ringkaskan teks babak.")
     print(f"Master audio : {master_mp3}")
     print(f"Manifest     : {manifest_path}")
 
