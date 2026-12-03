@@ -145,7 +145,7 @@ export default {
 
         // Hab
         const hp = spring(t - (MERGE + 0.55), { k: 150, c: 16 });
-        tf(hub, { s: lerp(0.6, 1, hp), y: (1 - hp) * 40, o: Math.min(1, seg(t, MERGE + 0.55, 0.3)) * (1 - E.inCubic(seg(t, T.end - 0.5, 0.5))) });
+        tf(hub, { s: lerp(0.6, 1, hp), y: (1 - hp) * 40, o: Math.min(1, seg(t, MERGE + 0.55, 0.3)) });
         reveal(hEyeIn, t, MERGE + 0.75, 0.8);
         reveal(hTIn, t, MERGE + 0.85, 0.9);
         reveal(hS1, t, T.tujuh - 0.15, 0.8);

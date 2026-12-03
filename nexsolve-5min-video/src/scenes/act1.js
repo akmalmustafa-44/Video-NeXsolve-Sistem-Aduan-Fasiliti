@@ -161,9 +161,9 @@ export default {
         tf(rx, { y: (1 - rp) * 60, s: lerp(0.8, 1, rp), o: Math.min(1, seg(t, T.kumpulan - 0.1, 0.3)) });
         tf(rxIris, { r: -t * 35, o: 0.35 * Math.min(1, seg(t, T.kumpulan, 0.8)) });
 
-        // Keluar babak: tolak ke hadapan + resap
-        const ex = E.inCubic(seg(t, T.end - 0.55, 0.55));
-        tf(hero, { s: 1 + ex * 0.06, o: 1 - ex });
+        // Keluar babak: dorongan perlahan ke hadapan (peralihan sebat diurus oleh main.js)
+        const ex = E.inCubic(seg(t, T.end - 0.8, 0.8));
+        tf(hero, { s: 1 + ex * 0.04, o: 1 });
       },
     };
   },

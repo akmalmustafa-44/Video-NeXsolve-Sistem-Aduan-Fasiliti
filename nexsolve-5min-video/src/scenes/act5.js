@@ -2,7 +2,7 @@
 // Banjir mengecut ke tetingkap pelayar -> log masuk munir_exec -> dashboard ->
 // zum kamera ke 7 meter SLA (jarum SVG ber-spring + kiraan) -> aliran 5 peringkat ->
 // popup agihan (Faiz Afnan) -> 3 gred SLA -> notifikasi E-mel & WhatsApp.
-import { el, css, tf, seg, E, spring, lerp, maskText, reveal, ICON, Cursor } from '../lib.js';
+import { el, css, tf, seg, E, spring, lerp, maskText, reveal, ICON, Cursor, piiBlur } from '../lib.js';
 
 // Kedudukan pangsi jarum dalam piksel dashboard.png (1895x993)
 const GAUGES = [
@@ -60,7 +60,9 @@ export default {
     const pass = el('div', 'abs mono', content);
     css(pass, { left: pf.x + 'px', top: pf.y + 'px', width: '150px', height: '18px', background: '#fff', fontSize: '12px', color: '#0f172a', lineHeight: '18px', letterSpacing: '1px' });
 
-    const dash = el('img', 'full', content); dash.src = img('dashboard'); preload.push(dash);
+    const dashBox = el('div', 'full', content);
+    const dash = el('img', 'full', dashBox); dash.src = img('dashboard'); preload.push(dash);
+    piiBlur(dashBox, [[1182, 630, 1345, 993]], 1895, 993); // telefon & e-mel pengadu
     const svg = svgEl('svg', { viewBox: '0 0 1895 993', preserveAspectRatio: 'none', class: 'full' }, content);
     const gs = GAUGES.map((g) => {
       const grp = svgEl('g', {}, svg);
@@ -214,7 +216,7 @@ export default {
         const sw = E.inOutCubic(seg(t, T.masuk, 0.6));
         tf(loginImg, { s: 1 + sw * 0.04, o: 1 - sw });
         tf(user, { o: 1 - sw }); tf(pass, { o: 1 - sw });
-        tf(dash, { s: lerp(0.96, 1, sw), o: sw });
+        tf(dashBox, { s: lerp(0.96, 1, sw), o: sw });
         svg.style.opacity = sw.toFixed(3);
         urlText.textContent = sw > 0.5 ? 'nexsolve.my/admin/dashboard' : 'nexsolve.my/admin/login';
         const ap = spring(t - T.masuk, { k: 230, c: 15 });
@@ -283,7 +285,7 @@ export default {
         const src = { x: 520, y: 560 };
         [[mail, T.emel - 0.35], [wa, T.wa - 0.35]].forEach(([k, st], j) => {
           const p = spring(t - st, { k: 200, c: 15 });
-          tf(k.n, { x: (1 - p) * 120, s: lerp(0.85, 1, p), o: Math.min(1, seg(t, st, 0.2)) * (1 - E.inCubic(seg(t, T.end - 0.5, 0.5))) });
+          tf(k.n, { x: (1 - p) * 120, s: lerp(0.85, 1, p), o: Math.min(1, seg(t, st, 0.2)) });
           const rp = seg(t, st + 0.1, 0.8);
           tf(k.ring, { s: 1 + E.outCubic(rp) * 1.8, o: rp > 0 && rp < 1 ? 1 - rp : 0 });
           for (let d = 0; d < 3; d++) {

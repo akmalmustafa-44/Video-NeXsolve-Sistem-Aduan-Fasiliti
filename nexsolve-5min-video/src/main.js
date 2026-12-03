@@ -1,15 +1,23 @@
 import { el, css, seg, E, makeBeats } from './lib.js';
 import act1 from './scenes/act1.js';
+import act2 from './scenes/act2.js';
 import act3 from './scenes/act3.js';
+import act4 from './scenes/act4.js';
 import act5 from './scenes/act5.js';
 import act6 from './scenes/act6.js';
+import act7 from './scenes/act7.js';
+import act8 from './scenes/act8.js';
 import placeholder from './scenes/placeholder.js';
 
 const MODULES = {
   scene_01_intro: act1,
+  scene_02_masalah: act2,
   scene_03_adaptasi: act3,
+  scene_04_langkah1_pengadu: act4,
   scene_05_langkah2_admin_sla: act5,
   scene_06_langkah3_closed_loop_csi: act6,
+  scene_07_tadbir_urus_pdf_excel: act7,
+  scene_08_impak_outro: act8,
 };
 const SHORT = ['Pengenalan', 'Masalah', 'Multi-Sektor', 'Langkah 1 · Pengadu', 'Langkah 2 · Admin & SLA',
   'Langkah 3 · Closed-Loop & CSI', 'Tadbir Urus', 'Impak & Penutup'];
@@ -143,15 +151,44 @@ async function init() {
   const renderCaptions = buildCaptions();
   const renderChapter = buildChapter();
 
+  // Peralihan sebat (whip-pan) berkabur arah mendatar di sempadan babak tertentu.
+  // Babak 2->3 (banjir kertas) dan 4->5 (banjir cyan-emerald) diurus dalam babak sendiri.
+  const WHIP = new Set([1, 3, 5, 6, 7]); // indeks babak MASUK
+  const WD = 0.5;
+  const NS = 'http://www.w3.org/2000/svg';
+  const fsvg = document.createElementNS(NS, 'svg');
+  fsvg.setAttribute('width', 0); fsvg.setAttribute('height', 0);
+  fsvg.style.position = 'absolute';
+  fsvg.innerHTML = '<filter id="whipblur" x="-5%" y="0" width="110%" height="100%" color-interpolation-filters="sRGB"><feGaussianBlur stdDeviation="0 0"/></filter>';
+  document.body.appendChild(fsvg);
+  const gblur = fsvg.querySelector('feGaussianBlur');
+  const whipP = (Tb, T) => E.inOutCubic(seg(T, Tb - WD / 2, WD));
+
   window.renderFrame = async (T) => {
     pending.length = 0;
     let active = scenes[0];
-    for (const s of scenes) {
-      const vis = T >= s.start - (s.api.pre || 0) && T < s.end + (s.api.post || 0);
+    let blurAmt = 0;
+    scenes.forEach((s, i) => {
+      const inW = WHIP.has(i) && Math.abs(T - s.start) < WD / 2;
+      const outW = WHIP.has(i + 1) && Math.abs(T - s.end) < WD / 2;
+      const vis = (T >= s.start - (s.api.pre || 0) && T < s.end + (s.api.post || 0)) || inW || outW;
       s.root.style.display = vis ? 'block' : 'none';
-      if (vis) s.api.render(T - s.start, T);
+      if (vis) s.api.render(inW ? Math.max(0, T - s.start) : T - s.start, T);
+      if (inW || outW) {
+        const p = whipP(inW ? s.start : s.end, T);
+        const x = inW ? (1 - p) * 1920 : -p * 1920;
+        s.root.style.transform = `translate3d(${x.toFixed(1)}px,0,0)`;
+        s.root.style.filter = 'url(#whipblur)';
+        s.root.style.zIndex = inW ? 2 : 1;
+        blurAmt = Math.sin(Math.PI * p) * 34;
+      } else if (vis) {
+        s.root.style.transform = '';
+        s.root.style.filter = '';
+        s.root.style.zIndex = '';
+      }
       if (T >= s.start && T < s.end) active = s;
-    }
+    });
+    gblur.setAttribute('stdDeviation', `${blurAmt.toFixed(2)} 0`);
     const lt = T - active.start;
     const theme = typeof active.theme === 'function' ? active.theme(lt) : active.theme;
     renderCaptions(T, theme, active.api.hideCaptions?.(lt));
