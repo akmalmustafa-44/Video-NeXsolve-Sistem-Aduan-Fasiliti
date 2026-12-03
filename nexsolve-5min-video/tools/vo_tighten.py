@@ -3,7 +3,7 @@
 Langkah:
   1. Setiap jeda antara perkataan yang lebih panjang daripada MAX_GAP dipendekkan
      (hanya bahagian yang benar-benar senyap dipotong, dengan fade 8 ms).
-  2. Jika jumlah masih melebihi TARGET, tempo dinaikkan sedikit (atempo, pic kekal).
+  2. Jika jumlah masih melebihi TARGET, tempo boleh dinaikkan sedikit (TEMPO_MAX; kini 1.0 = pace asli).
   3. Cap masa perkataan dalam manifest dianjak dan diskala mengikut potongan yang sama,
      jadi animasi dan kapsyen kekal segerak.
 
@@ -24,17 +24,17 @@ VO = ROOT / "audio_scenes"
 RAW = VO / "raw_elevenlabs"
 SR = 44100
 
-TARGET = 297.0          # jumlah durasi sasaran (saat)
+TARGET = 298.0          # jumlah durasi sasaran (saat)
 # Jeda maksimum ikut tanda baca selepas perkataan (irama semula jadi):
-GAP_SENTENCE = 0.50     # selepas . ! ?
-GAP_CLAUSE = 0.36       # selepas , — : ;
-MAX_GAP = 0.28          # di tengah frasa
+GAP_SENTENCE = 0.65     # selepas . ! ?
+GAP_CLAUSE = 0.45       # selepas , — : ;
+MAX_GAP = 0.35          # di tengah frasa
 KEEP_GAP = {            # jeda dramatik yang dikekalkan lebih panjang: (babak, perkataan sebelum jeda)
     ("scene_01_intro", "NeXsolve"): 0.85,
 }
 PAD = {"scene_01_intro": 1.0, "scene_08_impak_outro": 2.0}  # senyap selepas babak
 PAD_DEFAULT = 0.9
-TEMPO_MAX = 1.06
+TEMPO_MAX = 1.0         # pace asli suara (tiada percepatan)
 SIL_DB = -42.0          # bawah paras ini (relatif puncak) dikira senyap
 FADE = 0.008
 
@@ -150,7 +150,10 @@ def remap(t: float, cuts: list, tempo: float) -> float:
 
 def main():
     man_p = VO / "voiceover_manifest.json"
-    if not RAW.exists():
+    # Manifest terus daripada generate_voiceover.py (belum diketatkan) -> simpan sebagai audio asal baharu.
+    fresh = "jeda≤" not in json.loads(man_p.read_text()).get("voice", "")
+    if fresh or not RAW.exists():
+        shutil.rmtree(RAW, ignore_errors=True)
         RAW.mkdir(parents=True)
         for f in VO.glob("scene_*.mp3"):
             shutil.copy2(f, RAW / f.name)

@@ -11,7 +11,7 @@ export default {
       menghapuskan: b('menghapuskan'), seratus: b('seratus'), kertas: b('kertas'), esg: b('ESG'), sdg: b('SDG'),
       sdg9: b('sembilan', 1), belas: b('belas'), sambil: b('sambil'), keselamatan: b('keselamatan'),
       digital: b('Digital', 1), pantas: b('Pantas'), tepat: b('Tepat'), layari: b('Layari'), www: b('www'),
-      nx: b('NeXsolve', 1), inovasi: b('Inovasi'), ssm: b('Suruhanjaya'), end: b.dur,
+      nx: b('NeXsolve', 1), inovasi: b('Inovasi'), ssm: b('SSM'), end: b.dur,
     };
     const KIN = T.digital - 0.35, END = T.layari - 0.45;
 
@@ -106,7 +106,7 @@ export default {
     const urlT = url.querySelector('.u');
     const foot = el('div', 'abs', endc);
     css(foot, { left: 0, right: 0, top: '860px', textAlign: 'center', fontSize: '22px', fontWeight: 600, color: 'rgba(255,255,255,.78)', letterSpacing: '.02em' });
-    foot.innerHTML = 'Kumpulan Inovatif &amp; Kreatif (KIK) <b style="color:#fff">RESOLVE-X</b> &nbsp;•&nbsp; Suruhanjaya Syarikat Malaysia (SSM) Negeri Perak';
+    foot.innerHTML = 'Kumpulan Inovatif &amp; Kreatif (KIK) <b style="color:#fff">RESOLVE-X</b> &nbsp;•&nbsp; SSM Negeri Perak';
     const black = el('div', 'full', root);
     css(black, { background: '#000' });
 

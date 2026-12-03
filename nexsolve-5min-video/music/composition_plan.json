@@ -1,13 +1,14 @@
 {
   "positive_global_styles": [
     "instrumental",
-    "modern corporate tech",
-    "upbeat electronic pop",
-    "120 BPM steady tempo",
-    "catchy recurring synth hook",
+    "high-energy modern electronic pop",
+    "cinematic hybrid trailer hits",
+    "126 BPM steady tempo",
+    "catchy recurring whistle-like synth lead hook",
+    "punchy modern drums",
+    "fresh twist every 8 bars to hold attention",
     "polished and premium",
-    "mixed to sit under a voiceover",
-    "Malaysian government innovation showcase"
+    "mixed to sit under a voiceover"
   ],
   "negative_global_styles": [
     "vocals",
@@ -16,193 +17,190 @@
     "lo-fi",
     "heavy metal",
     "tempo changes",
-    "muddy low end"
+    "muddy low end",
+    "boring repetition"
   ],
   "sections": [
     {
-      "section_name": "Cold Open Hook",
+      "section_name": "Instant Hook Intro",
       "positive_local_styles": [
-        "airy cinematic synth pad",
-        "catchy plucked synth motif introduced immediately",
-        "soft pulsing 8th-note bass",
-        "gentle riser building anticipation",
-        "drone-shot wonder",
-        "no drums yet, light ticking percussion"
+        "attention-grabbing from the very first second",
+        "punchy filtered drums already playing",
+        "catchy whistle-like synth lead hook",
+        "pulsing sub bass",
+        "snare build and riser into the drop",
+        "high energy anticipation"
       ],
       "negative_local_styles": [
-        "heavy drums",
-        "dark horror",
+        "quiet ambient intro",
+        "slow fade in",
         "long silence"
       ],
-      "duration_ms": 15397,
+      "duration_ms": 11958,
       "lines": []
     },
     {
-      "section_name": "Brand Reveal Drop",
+      "section_name": "Big Brand Reveal Drop",
       "positive_local_styles": [
-        "beat drops in on the downbeat",
-        "punchy four-on-the-floor kick",
-        "bright full synth chords",
-        "the plucked hook motif played confidently",
-        "uplifting and modern",
-        "short impact hit at the start"
+        "huge drop exactly at the start",
+        "full punchy drums and sub bass",
+        "bright euphoric synth chords",
+        "the catchy lead hook played loud and proud",
+        "impact hit on the downbeat",
+        "modern festival-pop energy"
       ],
       "negative_local_styles": [
         "slow build",
         "ambient",
         "sad"
       ],
-      "duration_ms": 12170,
+      "duration_ms": 12448,
       "lines": []
     },
     {
-      "section_name": "Problem Tension",
+      "section_name": "Dark Problem Switch",
       "positive_local_styles": [
-        "minor key",
-        "filtered muted groove",
-        "tense ticking hi-hats",
-        "low pulsing sub bass",
-        "subtle suspense",
-        "sparse and serious",
+        "sudden switch to dark minor key",
+        "half-time heavy drums",
+        "ticking clock percussion",
+        "tense pulsing bass",
+        "glitchy stutter effects",
+        "suspense that keeps viewers watching",
         "leaves space for narration"
       ],
       "negative_local_styles": [
         "happy",
-        "full drums",
-        "busy lead melody",
-        "loud"
+        "major key",
+        "busy lead melody"
       ],
-      "duration_ms": 19556,
+      "duration_ms": 18318,
       "lines": []
     },
     {
-      "section_name": "Turn Toward Hope",
+      "section_name": "Hope Build-Up",
       "positive_local_styles": [
-        "harmony brightens from minor to major",
-        "reverse cymbal swell",
+        "harmony shifts from minor to major",
+        "snare roll and big riser",
         "rising arpeggio",
-        "building riser into the next section",
-        "anticipation"
+        "anticipation peak",
+        "short stop-down silence right at the end before the next section"
       ],
       "negative_local_styles": [
         "dark",
-        "abrupt stop",
+        "flat energy",
         "drop"
       ],
-      "duration_ms": 8825,
+      "duration_ms": 9566,
       "lines": []
     },
     {
-      "section_name": "Solution Lift",
+      "section_name": "Bright Solution Bounce",
       "positive_local_styles": [
-        "bright major key",
-        "light groove returns",
-        "marimba and pluck arpeggios",
-        "warm pads",
-        "optimistic, flexible, airy",
-        "steady momentum"
+        "bright uplifting future bass chords",
+        "bouncy groove",
+        "playful plucks and marimba",
+        "fresh optimistic energy",
+        "new variation every 8 bars"
       ],
       "negative_local_styles": [
         "aggressive",
-        "heavy bass drop",
+        "dark",
         "dense"
       ],
-      "duration_ms": 35016,
+      "duration_ms": 34206,
       "lines": []
     },
     {
       "section_name": "Step One Driving Groove",
       "positive_local_styles": [
-        "upbeat driving groove",
-        "tight claps on 2 and 4",
+        "energetic four-on-the-floor groove",
+        "claps and shakers",
+        "the catchy lead hook returns",
         "bouncy bassline",
-        "playful plucks and mallets",
-        "catchy hook motif returns",
-        "energetic but not cluttered, sits under voiceover"
+        "short drum fills every 8 bars",
+        "keeps momentum high but sits under voiceover"
       ],
       "negative_local_styles": [
         "vocals",
         "distorted guitars",
-        "breakdown"
+        "long breakdown"
       ],
-      "duration_ms": 53720,
+      "duration_ms": 54425,
       "lines": []
     },
     {
-      "section_name": "Step Two Tech Pulse",
+      "section_name": "Step Two Futuristic Tech Pulse",
       "positive_local_styles": [
-        "futuristic tech pulse",
-        "sequenced 16th-note synth arpeggio",
+        "rhythmic switch-up to futuristic tech-house pulse",
+        "sequenced 16th-note arpeggios",
+        "glitch fx and stutters",
         "sidechained pads",
-        "crisp electronic percussion",
-        "dashboard and data vibe",
-        "confident momentum"
+        "confident data-dashboard vibe"
       ],
       "negative_local_styles": [
         "slow",
         "orchestral",
         "ambient drone"
       ],
-      "duration_ms": 48704,
+      "duration_ms": 46797,
       "lines": []
     },
     {
-      "section_name": "Step Three Warm Momentum",
+      "section_name": "Step Three Feel-Good Momentum",
       "positive_local_styles": [
-        "warm satisfying groove",
-        "soft piano chords layered with plucks",
-        "rewarding, quality and trust feeling",
-        "steady kick and shaker",
-        "positive lift every 8 bars"
+        "feel-good uplifting groove",
+        "piano chords layered with bright plucks",
+        "rewarding success feeling",
+        "steady kick and claps",
+        "lift every 8 bars"
       ],
       "negative_local_styles": [
         "tense",
         "dark",
         "harsh"
       ],
-      "duration_ms": 41729,
+      "duration_ms": 44133,
       "lines": []
     },
     {
-      "section_name": "Governance Focus",
+      "section_name": "Governance Suspense Groove",
       "positive_local_styles": [
-        "focused minimal groove",
-        "tight rimshots",
-        "clean bass pulse",
-        "precise and professional",
-        "subtle build toward the finale",
-        "light ticking percussion"
+        "tight minimal groove",
+        "ticking hi-hats and rimshots",
+        "pulsing bass",
+        "suspense slowly rising",
+        "build that never fully releases"
       ],
       "negative_local_styles": [
         "big drop",
         "loud",
         "busy melody"
       ],
-      "duration_ms": 31463,
+      "duration_ms": 30340,
       "lines": []
     },
     {
-      "section_name": "Impact Build",
+      "section_name": "Epic Build",
       "positive_local_styles": [
-        "anthemic build",
-        "bigger chord voicings",
-        "snare roll building",
-        "rising energy",
+        "epic anthemic build",
+        "bigger chords",
+        "snare roll accelerating",
+        "huge riser",
         "inspiring and proud",
-        "the hook motif in a higher octave"
+        "hook motif in a higher octave"
       ],
       "negative_local_styles": [
         "sparse",
         "sad",
         "quiet"
       ],
-      "duration_ms": 17476,
+      "duration_ms": 20054,
       "lines": []
     },
     {
-      "section_name": "Triumphant Finale and Button",
+      "section_name": "Triumphant Final Drop",
       "positive_local_styles": [
-        "three bold stabs then full triumphant groove",
+        "three massive stabs then the biggest drop of the track",
         "peak energy",
         "heroic bright synth brass",
         "final hook reprise",
@@ -213,7 +211,7 @@
         "dark ending",
         "abrupt cut"
       ],
-      "duration_ms": 13285,
+      "duration_ms": 15357,
       "lines": []
     }
   ]

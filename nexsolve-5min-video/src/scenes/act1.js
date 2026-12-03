@@ -9,7 +9,7 @@ export default {
     const T = {
       menara: b('Menara'), sebalik: b('Di'), kepantasan: b('kepantasan'), keselamatan: b('keselamatan'),
       kenal: b('Memperkenalkan'), nx: b('NeXsolve'), sistem: b('sistem'), tiket: b('tiket'),
-      digital: b('digital'), kumpulan: b('Kumpulan'), resolve: b('Resolve'), ssm: b('SSM'), end: b.dur,
+      digital: b('digital'), kumpulan: b('Kumpulan'), resolve: b('Resolve'), ssm: b('SSM', 1), end: b.dur,
     };
     const HERO = T.kenal - 0.35; // banjir bermula sedikit sebelum "Memperkenalkan"
 
@@ -23,7 +23,7 @@ export default {
     css(open, { left: '110px', bottom: '200px' });
     const eyebrow = el('div', 'mono', open);
     css(eyebrow, { fontSize: '22px', letterSpacing: '.18em', color: 'rgba(255,255,255,.85)', marginBottom: '22px' });
-    const eyeIn = maskText(eyebrow, 'SURUHANJAYA SYARIKAT MALAYSIA · NEGERI PERAK');
+    const eyeIn = maskText(eyebrow, 'SSM · NEGERI PERAK');
     const title = el('div', '', open);
     css(title, { fontSize: '124px', fontWeight: 800, lineHeight: 1.05, letterSpacing: '-.02em' });
     const words = ['Menara', ' SSM', ' Perak'].map((w) => maskText(title, w));

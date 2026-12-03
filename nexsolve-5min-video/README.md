@@ -31,22 +31,28 @@ ialah draf 2 minit lama — skrip memetakannya dengan betul.
 
 Perlu Python 3.10+ dan `ffmpeg`/`ffprobe` dalam PATH.
 
-**Suara semasa: ElevenLabs — "Daud M - Malay Influencer"** (`dNnVzcebCLVAswzGKvfO`,
-Eleven Multilingual v2, speed 1.10). Skrip guna endpoint `/with-timestamps`, jadi setiap perkataan
+**Suara semasa: ElevenLabs — "Zain - Malay Newsroom Narrator"** (`1wuUVbmqPGK24IaC0QTh`,
+Eleven Multilingual v2, speed 1.0 = pace normal). Naskhah dipendekkan (~495 perkataan) supaya muat 5 minit
+tanpa mempercepatkan suara; "Suruhanjaya Syarikat Malaysia" disebut **SSM**. Skrip guna endpoint `/with-timestamps`, jadi setiap perkataan
 ada cap masa untuk mengunci animasi dan kapsyen.
 
 ```bash
 pip install requests numpy
-ELEVENLABS_API_KEY=sk_... ELEVENLABS_SPEED=1.1 ELEVENLABS_STYLE=0.2 python generate_voiceover.py
+ELEVENLABS_API_KEY=sk_... ELEVENLABS_VOICE_ID=1wuUVbmqPGK24IaC0QTh ELEVENLABS_SPEED=1.0 ELEVENLABS_STYLE=0 python generate_voiceover.py
 ```
 
 ```bash
 python3 tools/vo_tighten.py
 ```
 
-`vo_tighten.py` memendekkan jeda yang terlalu panjang (≤0.50 s selepas ayat, ≤0.36 s selepas koma,
-≤0.28 s di tengah frasa; jeda dramatik selepas "NeXsolve" di babak 1 dikekalkan 0.85 s) dan
-menaikkan tempo sedikit (kini ×1.02) supaya jumlah kekal bawah 5 minit. Kini: **297.3 s**.
+`vo_tighten.py` hanya memendekkan jeda yang terlalu panjang (≤0.65 s selepas ayat, ≤0.45 s selepas koma,
+≤0.35 s di tengah frasa); tempo tidak diubah (TEMPO_MAX 1.0). Kini: **297.6 s**.
+
+Sebelum mengubah naskhah, semak semua beat animasi/SFX/muzik masih wujud:
+
+```bash
+python3 tools/check_beats.py
+```
 Audio asal ElevenLabs disimpan dalam `audio_scenes/raw_elevenlabs/` supaya skrip boleh diulang tanpa menjana semula.
 
 Tanpa `ELEVENLABS_API_KEY`, skrip guna edge-tts percuma (`ms-MY-OsmanNeural`). Naskhah sedia tampal

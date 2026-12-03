@@ -1,112 +1,106 @@
 # Naskhah Voiceover ElevenLabs — NeXsolve (5 minit)
 
-Salin setiap blok ke **elevenlabs.io → Text to Speech**, jana, dengar, kemudian muat turun MP3.
+Naskhah semasa (dipendekkan supaya suara pada pace normal muat bawah 5 minit). Audio dalam repo dijana terus melalui API (`generate_voiceover.py`); fail ini untuk jana semula secara manual di laman ElevenLabs jika perlu.
 
-## Tetapan (guna sama untuk SEMUA 8 babak)
+## Tetapan (sama untuk SEMUA 8 babak)
 
 | Tetapan | Nilai |
 |---|---|
-| Model | **Eleven Multilingual v2** (jika suara ini disyorkan untuk model lain, cth. v3, guna model itu — tetap sama untuk semua babak) |
-| Suara | **Voice ID `dNnVzcebCLVAswzGKvfO`** ([buka suara](https://elevenlabs.io/voices/dNnVzcebCLVAswzGKvfO)) — tekan *Add to My Voices* / *Use voice*, kemudian pilih suara ini untuk SEMUA babak |
-| Speed | **1.05** (naikkan ke 1.10 jika babak melebihi sasaran masa) |
+| Suara | **Zain - Malay Newsroom Narrator** — Voice ID `1wuUVbmqPGK24IaC0QTh` ([buka suara](https://elevenlabs.io/voices/1wuUVbmqPGK24IaC0QTh)) |
+| Model | **Eleven Multilingual v2** |
+| Speed | **1.00** (pace normal) |
 | Stability | 50% |
 | Similarity | 75% |
-| Style Exaggeration | 30% |
+| Style Exaggeration | 0% |
 | Speaker Boost | ON |
 
 ## Peraturan penting
 
-1. **Jangan ubah perkataan.** Animasi dan sari kata dalam video dikunci pada perkataan tertentu (cth. *Pertama*, *Hantar Aduan*, nombor tiket).
-2. **"Next Solve" sengaja dieja begitu** supaya disebut betul. Di skrin, ejaan tetap *NeXsolve*.
-3. Jika satu perkataan tersasul (cth. singkatan SSM, QR, SLA, CSI), **jana semula babak itu sahaja**. Babak lain tak perlu diulang.
-4. Namakan fail: `scene_01.mp3` hingga `scene_08.mp3`.
-5. Cuba ikut **sasaran masa** setiap babak. Jumlah keseluruhan sepatutnya ≈ 290 s supaya video kekal bawah 5 minit. Jika lebih sedikit, saya boleh laraskan.
-
-## Cara hantar fail
-
-- Lampirkan 8 fail MP3 terus dalam chat ini, **atau**
-- Di GitHub, buka branch `claude/inspiring-albattani-nskb8f` → folder `nexsolve-5min-video/assets/vo/` → *Add file → Upload files*.
+1. **Jangan ubah perkataan.** Animasi dan sari kata dikunci pada perkataan tertentu (semak dengan `python3 tools/check_beats.py`).
+2. **"Next Solve" dan "dua ribu sepuluh" sengaja dieja begitu** supaya disebut betul. Di skrin: *NeXsolve* dan *2010*.
+3. **SSM** disebut sebagai singkatan (tiada "Suruhanjaya Syarikat Malaysia").
+4. Jika satu perkataan tersasul, jana semula babak itu sahaja. Namakan fail `scene_01.mp3` … `scene_08.mp3`.
 
 ---
 
 ## Babak 1 — Pengenalan Sinematik & Visi NeXsolve
 
-Fail: `scene_01.mp3` · Sasaran ≈ **24 s** · 55 perkataan · 421 aksara
+Fail: `scene_01.mp3` · Durasi semasa ≈ **23 s** · 43 perkataan · 316 aksara
 
 ```text
-Selamat datang ke Menara Suruhanjaya Syarikat Malaysia Negeri Perak. Di sebalik kelancaran operasi sesebuah bangunan awam, ada satu tanggungjawab besar yang sering dipandang ringan — kepantasan penyelenggaraan fasiliti demi keselamatan setiap pengguna. Memperkenalkan Next Solve — sistem aduan dan pengurusan tiket fasiliti digital generasi baharu, hasil inovasi Kumpulan Inovatif dan Kreatif Resolve-X, SSM Negeri Perak.
+Selamat datang ke Menara SSM Negeri Perak. Di sebalik operasi bangunan awam, ada tanggungjawab besar — kepantasan penyelenggaraan demi keselamatan setiap pengguna. Memperkenalkan Next Solve — sistem aduan dan pengurusan tiket fasiliti digital, hasil inovasi Kumpulan Inovatif dan Kreatif Resolve-X, SSM Negeri Perak.
 ```
 
 ---
 
 ## Babak 2 — Pernyataan Masalah & Risiko Keselamatan Awam
 
-Fail: `scene_02.mp3` · Sasaran ≈ **26 s** · 56 perkataan · 443 aksara
+Fail: `scene_02.mp3` · Durasi semasa ≈ **27 s** · 46 perkataan · 355 aksara
 
 ```text
-Sebelum ini, aduan kerosakan diurus secara manual melalui borang kertas dan mesej yang berselerak. Kelewatan pembaikan dan ketiadaan pemantauan menimbulkan kesulitan serta risiko keselamatan kepada pengguna. Aduan mudah tercicir, status sukar dijejaki, malah hak pengguna terhadap kemudahan awam yang selamat turut terjejas. Persoalannya, bagaimana menukar kelemahan manual ini kepada ekosistem digital yang pantas, telus dan berakauntabiliti?
+Sebelum ini, aduan kerosakan diurus secara manual — borang kertas dan mesej yang berselerak. Kelewatan pembaikan dan tiada pemantauan menimbulkan risiko keselamatan. Aduan mudah tercicir, status sukar dijejaki, dan hak pengguna turut terjejas. Persoalannya, bagaimana menukar kelemahan ini kepada ekosistem digital yang pantas, telus dan berakauntabiliti?
 ```
 
 ---
 
 ## Babak 3 — Kebolehsuaian Multi-Sektor (Skop Abstrak)
 
-Fail: `scene_03.mp3` · Sasaran ≈ **35 s** · 83 perkataan · 576 aksara
+Fail: `scene_03.mp3` · Durasi semasa ≈ **33 s** · 65 perkataan · 433 aksara
 
 ```text
-Next Solve bukan sekadar untuk satu bangunan, tetapi platform fleksibel yang mudah diadaptasi di mana-mana lokasi tumpuan ramai. Di pusat beli-belah, ia memantau penyelenggaraan tandas dan kemudahan pengunjung secara masa nyata. Di pasar basah, aduan lantai licin ditangani pantas bagi mengelakkan kemalangan. Di taman tema, kemudahan rekreasi yang rosak dibaik pulih segera. Dan di Menara SSM Perak, Next Solve menyatukan tujuh kluster agensi strata serta orang awam di bawah satu bumbung digital — dibina seratus peratus secara dalaman, dengan kos pembangunan sifar ringgit.
+Next Solve ialah platform fleksibel yang mudah diadaptasi di mana-mana lokasi tumpuan ramai. Di pusat beli-belah, tandas dan kemudahan dipantau secara masa nyata. Di pasar basah, aduan lantai licin ditangani pantas. Di taman tema, kemudahan rekreasi rosak dibaik pulih segera. Di Menara SSM Perak, ia menyatukan tujuh agensi strata dan orang awam dalam satu bumbung digital — dibina seratus peratus secara dalaman, kos sifar ringgit.
 ```
 
 ---
 
 ## Babak 4 — Langkah 1: Pengadu Menghantar Aduan Digital 24/7
 
-Fail: `scene_04.mp3` · Sasaran ≈ **55 s** · 122 perkataan · 842 aksara
+Fail: `scene_04.mp3` · Durasi semasa ≈ **54 s** · 98 perkataan · 670 aksara
 
 ```text
-Mari lihat tatacara penggunaan Next Solve dari awal hingga akhir. Langkah pertama, pengadu. Tanpa memuat turun sebarang aplikasi, pengguna hanya mengimbas kod QR atau melayari Next Solve dot my, kemudian melengkapkan enam maklumat ringkas. Pertama, pilih nama agensi atau kategori orang awam. Kedua, nyatakan lokasi dan aras kerosakan, contohnya Tandas Lelaki Tingkat Sembilan. Ketiga, pilih kategori fasiliti — paip, elektrik, penyaman udara, struktur atau lain-lain. Keempat, tulis ringkasan isu dan muat naik gambar bukti terus dari telefon pintar. Kelima dan keenam, masukkan nombor telefon serta alamat e-mel untuk kemas kini masa nyata. Data peribadi dilindungi sepenuhnya di bawah Akta Perlindungan Data Peribadi, PDPA dua ribu sepuluh. Tekan Hantar Aduan, dan tiket digital unik seperti nombor dua kosong dua enam, satu tujuh lapan, terus dijana.
+Mari lihat tatacara penggunaan Next Solve. Langkah pertama, pengadu. Tanpa memuat turun aplikasi, pengguna mengimbas kod QR atau melayari Next Solve dot my, kemudian melengkapkan enam maklumat. Pertama, pilih agensi atau orang awam. Kedua, nyatakan lokasi, contohnya Tandas Lelaki Tingkat Sembilan. Ketiga, pilih kategori — paip, elektrik, penyaman udara, struktur atau lain-lain. Keempat, tulis ringkasan dan muat naik gambar terus dari telefon. Kelima dan keenam, masukkan nombor telefon dan alamat e-mel untuk kemas kini masa nyata. Data peribadi dilindungi PDPA dua ribu sepuluh. Tekan Hantar Aduan, dan tiket unik dua kosong dua enam, satu tujuh lapan terus dijana.
 ```
 
 ---
 
 ## Babak 5 — Langkah 2: Pusat Kawalan Admin, Meter Odometer SLA & Agihan
 
-Fail: `scene_05.mp3` · Sasaran ≈ **48 s** · 108 perkataan · 789 aksara
+Fail: `scene_05.mp3` · Durasi semasa ≈ **46 s** · 80 perkataan · 567 aksara
 
 ```text
-Langkah kedua membawa kita ke nadi inovasi Next Solve — Pusat Kawalan Pentadbir. Pegawai fasiliti log masuk dengan ID sah untuk mengakses papan pemuka berpusat. Keunikan utamanya ialah penjejak Perjanjian Tahap Perkhidmatan, atau SLA, berbentuk meter odometer visual, yang memantau pematuhan kesemua tujuh agensi secara langsung — antara sembilan puluh sembilan hingga seratus peratus. Setiap tiket memaparkan aliran kemajuan lima peringkat, bersama popup interaktif untuk penyelia. Melalui popup ini, penyelia mengagihkan tugasan kepada juruteknik bertugas seperti Faiz Afnan, dan menetapkan had masa SLA: Keutamaan Tinggi dalam satu jam, Sederhana dua hari, dan Rendah lima hari. Notifikasi tugasan dihantar serta-merta melalui e-mel dan WhatsApp kepada juruteknik untuk tindakan segera.
+Langkah kedua, nadi inovasi Next Solve — Pusat Kawalan Pentadbir. Pegawai log masuk dengan ID sah ke papan pemuka berpusat. Keunikannya ialah meter odometer SLA yang memantau pematuhan tujuh agensi secara langsung — antara sembilan puluh sembilan hingga seratus peratus. Setiap tiket memaparkan aliran kemajuan lima peringkat. Melalui popup interaktif, penyelia mengagihkan tugasan kepada juruteknik seperti Faiz Afnan, dan menetapkan had masa SLA: Keutamaan Tinggi satu jam, Sederhana dua hari, Rendah lima hari. Notifikasi terus dihantar melalui e-mel dan WhatsApp.
 ```
 
 ---
 
 ## Babak 6 — Langkah 3: Kitaran Tertutup, Bukti Bergambar & Penilaian CSI
 
-Fail: `scene_06.mp3` · Sasaran ≈ **42 s** · 94 perkataan · 702 aksara
+Fail: `scene_06.mp3` · Durasi semasa ≈ **43 s** · 73 perkataan · 553 aksara
 
 ```text
-Langkah ketiga menjamin kualiti kerja melalui maklum balas kitaran tertutup, atau closed-loop. Selepas pembaikan, pasukan pengurusan fasiliti wajib memuat naik ulasan serta gambar bukti hasil kerja ke dalam sistem. Juruteknik penilai mengesahkan kualiti kerja, sebelum Eksekutif Fasiliti, Munir Effendy, meluluskan penutupan kes melalui butang Tutup Kes Selesai dan Auto-Emel. Pengadu terus menerima e-mel makluman siap kerja berserta pautan penilaian satu hingga lima bintang. Setiap penilaian disalurkan ke Laporan Analisis Indeks Kepuasan Pelanggan, atau CSI — kini mencatatkan seratus peratus kepuasan positif, purata empat perpuluhan empat bintang, daripada dua ratus dua puluh aduan yang dinilai.
+Langkah ketiga: kitaran tertutup, atau closed-loop. Selepas pembaikan, pasukan fasiliti wajib memuat naik ulasan dan gambar bukti. Juruteknik penilai mengesahkan kualiti, sebelum Eksekutif Fasiliti, Munir Effendy, meluluskan penutupan melalui butang Tutup Kes Selesai dan Auto-Emel. Pengadu terus menerima e-mel bersama pautan penilaian satu hingga lima bintang. Setiap penilaian disalurkan ke Laporan Analisis Indeks Kepuasan Pelanggan, atau CSI — kini seratus peratus positif, purata empat perpuluhan empat bintang, daripada dua ratus dua puluh aduan.
 ```
 
 ---
 
 ## Babak 7 — Tadbir Urus Pintar: Borang PDF Automatik & Eksport Excel 1-Klik
 
-Fail: `scene_07.mp3` · Sasaran ≈ **29 s** · 71 perkataan · 479 aksara
+Fail: `scene_07.mp3` · Durasi semasa ≈ **29 s** · 59 perkataan · 389 aksara
 
 ```text
-Bagaimana pula dengan keperluan audit dan pelaporan? Next Solve menjana borang aduan dan laporan siasatan rasmi dalam format PDF secara automatik, sedia untuk semakan fizikal dan tandatangan. Dengan satu klik, keseluruhan data dieksport ke fail Excel dengan dua paparan: Tab pertama, papan pemuka analisis trend kerosakan bulanan dan kategori bagi dua ratus dua puluh empat kes yang direkodkan. Tab kedua, rekod penuh aduan sebagai jejak audit digital yang seratus peratus telus.
+Bagaimana pula dengan audit dan pelaporan? Next Solve menjana borang aduan dan laporan siasatan PDF secara automatik, sedia untuk semakan dan tandatangan. Dengan satu klik, keseluruhan data dieksport ke fail Excel dengan dua paparan: Tab pertama, analisis trend bulanan dan kategori bagi dua ratus dua puluh empat kes direkodkan. Tab kedua, rekod penuh — jejak audit seratus peratus telus.
 ```
 
 ---
 
 ## Babak 8 — Rumusan Impak, Kelestarian & Penutup
 
-Fail: `scene_08.mp3` · Sasaran ≈ **31 s** · 62 perkataan · 457 aksara
+Fail: `scene_08.mp3` · Durasi semasa ≈ **33 s** · 56 perkataan · 406 aksara
 
 ```text
-Secara keseluruhannya, Next Solve membuktikan transformasi digital mampu mengurangkan tempoh henti sehingga sembilan puluh dua perpuluhan tujuh peratus, menghapuskan seratus peratus penggunaan kertas selaras agenda ESG serta SDG sembilan dan dua belas, sambil memelihara keselamatan setiap pengguna ruang awam. Digital. Pantas. Tepat. Layari www dot Next Solve dot my hari ini. Next Solve — Inovasi KIK Resolve-X, Suruhanjaya Syarikat Malaysia Negeri Perak.
+Secara keseluruhannya, Next Solve membuktikan transformasi digital mampu mengurangkan tempoh henti sehingga sembilan puluh dua perpuluhan tujuh peratus, menghapuskan seratus peratus penggunaan kertas selaras ESG serta SDG sembilan dan dua belas, sambil memelihara keselamatan pengguna. Digital. Pantas. Tepat. Layari www dot Next Solve dot my hari ini. Next Solve — Inovasi KIK Resolve-X, SSM Negeri Perak.
 ```
 
 ---
 
-**Jumlah:** sasaran ≈ 290 s suara · 4,709 aksara (≈ kredit ElevenLabs untuk satu jana penuh).
+**Jumlah:** ≈ 289 s suara · 3,689 aksara (≈ kredit untuk satu jana penuh).
