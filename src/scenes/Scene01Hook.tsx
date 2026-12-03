@@ -9,15 +9,19 @@ import {
   useVideoConfig,
 } from "remotion";
 import { ShieldCheck, Zap, Layers } from "lucide-react";
-import { ASSETS, THEME } from "../data/assets";
+import { ASSETS, RESOLVEX_LOGO_VIEWBOX, THEME, VIDEO_DURATION_SEC } from "../data/assets";
+import { useSceneDuration } from "../components/SceneDuration";
 import { GlassCard } from "../components/GlassCard";
 import { KineticTitle } from "../components/KineticTitle";
 
 export const Scene01Hook: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
 
   const videoScale = interpolate(frame, [0, durationInFrames], [1.08, 1.0]);
+  // Klip dron lebih pendek daripada adegan: perlahankan supaya ia memenuhi seluruh adegan.
+  const droneRate = Math.min(1, (VIDEO_DURATION_SEC.drone - 0.3) / (durationInFrames / fps));
   const logoPop = spring({
     frame: frame - 18,
     fps,
@@ -35,6 +39,7 @@ export const Scene01Hook: React.FC = () => {
       <AbsoluteFill style={{ transform: `scale(${videoScale})` }}>
         <OffthreadVideo
           src={ASSETS.videoDrone}
+          playbackRate={droneRate}
           muted
           style={{ width: "100%", height: "100%", objectFit: "cover" }}
         />
@@ -96,7 +101,13 @@ export const Scene01Hook: React.FC = () => {
           >
             <Img
               src={ASSETS.logoResolveX}
-              style={{ height: 56, width: "auto", objectFit: "contain", borderRadius: 10 }}
+              style={{
+                height: 56,
+                width: "auto",
+                objectFit: "contain",
+                objectViewBox: RESOLVEX_LOGO_VIEWBOX,
+                borderRadius: 10,
+              }}
             />
             <div>
               <div style={{ color: THEME.cyan, fontSize: 14, fontWeight: 800, letterSpacing: "0.1em" }}>

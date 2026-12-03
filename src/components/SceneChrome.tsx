@@ -1,12 +1,13 @@
 import React from "react";
-import { Img, useCurrentFrame, useVideoConfig } from "remotion";
+import { Img, useCurrentFrame } from "remotion";
 import { ASSETS, THEME } from "../data/assets";
+import { useSceneDuration } from "./SceneDuration";
 
 export const SceneChrome: React.FC<{
   badge: string;
 }> = ({ badge }) => {
   const frame = useCurrentFrame();
-  const { durationInFrames } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
   const pct = Math.min(100, (frame / Math.max(1, durationInFrames)) * 100);
 
   return (

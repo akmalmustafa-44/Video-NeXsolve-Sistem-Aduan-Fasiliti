@@ -8,7 +8,7 @@ import {
   useVideoConfig,
 } from "remotion";
 import { Star, TrendingUp } from "lucide-react";
-import { ASSETS, THEME } from "../data/assets";
+import { ASSETS, THEME, cropTo } from "../data/assets";
 import { BackgroundGrid } from "../components/BackgroundGrid";
 import { GlassCard } from "../components/GlassCard";
 import { KineticTitle } from "../components/KineticTitle";
@@ -76,7 +76,7 @@ export const Scene06CSIAnalytics: React.FC = () => {
           >
             <Img
               src={ASSETS.csiReport}
-              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+              style={{ ...cropTo("csiReport"), width: "100%", height: "100%", objectFit: "contain" }}
             />
           </GlassCard>
 

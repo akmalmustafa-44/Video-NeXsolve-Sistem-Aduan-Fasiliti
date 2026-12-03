@@ -2,6 +2,7 @@ import asyncio
 import json
 import math
 import os
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -16,7 +17,23 @@ TARGET_TOTAL_SECONDS = 300.0  # Tepat 5 minit
 
 VOICE = os.environ.get("VO_VOICE", "ms-MY-OsmanNeural")  # Tukar ke ms-MY-YasminNeural untuk suara wanita
 VOICE_RATE = os.environ.get("VO_RATE", "+0%")
+# Jika VO_RATE tidak ditetapkan, kelajuan suara dilaraskan automatik supaya video muat 5 minit.
+AUTO_FIT_RATE = "VO_RATE" not in os.environ
+MAX_AUTO_RATE_PCT = 25
 VOICE_PITCH = os.environ.get("VO_PITCH", "+0Hz")
+
+# Sokongan proksi (pilihan): jika HTTPS_PROXY ditetapkan, sambungan websocket edge-tts
+# dihalakan melaluinya, dan sijil CA dalam SSL_CERT_FILE turut dipercayai.
+# Tiada kesan pada komputer biasa yang tidak menetapkan pemboleh ubah ini.
+TTS_PROXY = os.environ.get("HTTPS_PROXY") or os.environ.get("https_proxy") or None
+_EXTRA_CA = os.environ.get("SSL_CERT_FILE")
+if TTS_PROXY and _EXTRA_CA and os.path.isfile(_EXTRA_CA):
+    try:
+        from edge_tts import network as _edge_network
+
+        _edge_network.SSL_CTX.load_verify_locations(cafile=_EXTRA_CA)
+    except Exception:  # noqa: BLE001
+        pass
 
 AUDIO_DIR = Path("public/audio")
 TIMELINE_PATH = Path("src/data/timeline.json")
@@ -127,7 +144,7 @@ SCENES = [
             "menawarkan penyelesaian digital yang cekap, pantas, dan telus dalam mempercepat masa tindak balas, "
             "memelihara kebajikan serta hak pengguna, dan memastikan ruang awam sentiasa selamat serta diselenggara "
             "dengan baik. NeXsolve — daripada satu sistem, lahir satu impak yang lebih besar. "
-            "Layari [www.nexsolve.my](https://www.nexsolve.my) hari ini."
+            "Layari www.nexsolve.my hari ini."
         ),
     },
 ]
@@ -156,21 +173,91 @@ def probe_duration_seconds(filepath: Path):
         return None
 
 
-async def synthesize_scene_vo(scene: dict, out_path: Path):
-    communicate = edge_tts.Communicate(
-        scene["text"], voice=VOICE, rate=VOICE_RATE, pitch=VOICE_PITCH
-    )
-    word_events = []
-    with open(out_path, "wb") as audio_file:
-        async for chunk in communicate.stream():
-            if chunk["type"] == "audio":
-                audio_file.write(chunk["data"])
-            elif chunk["type"] == "WordBoundary":
-                start_s = chunk["offset"] / 10_000_000.0
-                dur_s = chunk["duration"] / 10_000_000.0
-                word_events.append(
-                    {"text": chunk["text"], "start": start_s, "end": start_s + dur_s}
-                )
+def make_communicate(text: str, rate: str):
+    kwargs = {"voice": VOICE, "rate": rate, "pitch": VOICE_PITCH, "proxy": TTS_PROXY}
+    try:
+        # edge-tts >= 7 hanya menghantar SentenceBoundary secara lalai.
+        return edge_tts.Communicate(text, boundary="WordBoundary", **kwargs)
+    except TypeError:
+        # edge-tts versi lama menghantar WordBoundary secara lalai.
+        return edge_tts.Communicate(text, **kwargs)
+
+
+async def stream_tts(text: str, out_path: Path, rate: str, retries: int = 4):
+    for attempt in range(1, retries + 1):
+        word_events = []
+        try:
+            communicate = make_communicate(text, rate)
+            with open(out_path, "wb") as audio_file:
+                async for chunk in communicate.stream():
+                    if chunk["type"] == "audio":
+                        audio_file.write(chunk["data"])
+                    elif chunk["type"] == "WordBoundary":
+                        start_s = chunk["offset"] / 10_000_000.0
+                        dur_s = chunk["duration"] / 10_000_000.0
+                        word_events.append(
+                            {"text": chunk["text"], "start": start_s, "end": start_s + dur_s}
+                        )
+            return word_events
+        except Exception as exc:  # noqa: BLE001
+            if attempt == retries:
+                raise
+            wait = 2 ** attempt
+            print(f"    ! TTS gagal ({exc.__class__.__name__}: {exc}); cuba semula dalam {wait}s")
+            await asyncio.sleep(wait)
+    return []
+
+
+SENTENCE_END = (".", "?", "!", ":", "—")
+
+
+def build_captions_from_words(text: str, word_events: list) -> list:
+    """Bina sarikata daripada masa setiap perkataan, dipecah ikut ayat dalam teks asal."""
+    captions = []
+    cursor = 0
+    seg_start_char = None
+    seg_start_time = None
+    seg_words = 0
+    for i, w in enumerate(word_events):
+        idx = text.find(w["text"], cursor)
+        if idx < 0:
+            idx = cursor
+            end_idx = cursor
+        else:
+            end_idx = idx + len(w["text"])
+        if seg_start_char is None:
+            seg_start_char = idx
+            seg_start_time = w["start"]
+        seg_words += 1
+        cursor = end_idx
+
+        trailing = re.match(r"[\s]*([.,?!:;—]*)", text[end_idx:]).group(1)
+        is_last = i == len(word_events) - 1
+        sentence_end = trailing[:1] in SENTENCE_END if trailing else False
+        comma_break = trailing.startswith(",") and seg_words >= 6
+        too_long = seg_words >= 11
+
+        if is_last or sentence_end or comma_break or too_long:
+            seg_end_char = end_idx + len(trailing) if trailing and trailing[0] in ".?!" else end_idx
+            seg_text = text[seg_start_char:seg_end_char].strip().rstrip(",;:—").strip()
+            captions.append(
+                {
+                    "text": seg_text,
+                    "startSec": round(seg_start_time, 2),
+                    "endSec": round(w["end"] + 0.15, 2),
+                }
+            )
+            seg_start_char = None
+            seg_words = 0
+
+    # Elakkan dua sarikata bertindih: tamatkan setiap segmen sebelum segmen seterusnya bermula.
+    for cur, nxt in zip(captions, captions[1:]):
+        cur["endSec"] = round(min(cur["endSec"], nxt["startSec"] - 0.02), 2)
+    return captions
+
+
+async def synthesize_scene_vo(scene: dict, out_path: Path, rate: str = VOICE_RATE):
+    word_events = await stream_tts(scene["text"], out_path, rate)
 
     probed = probe_duration_seconds(out_path)
     if probed and probed > 1.0:
@@ -183,22 +270,7 @@ async def synthesize_scene_vo(scene: dict, out_path: Path):
 
     captions = []
     if word_events:
-        chunk_words = []
-        chunk_start = word_events[0]["start"]
-        for i, w in enumerate(word_events):
-            chunk_words.append(w["text"])
-            is_last = i == len(word_events) - 1
-            if len(chunk_words) >= 9 or is_last or w["text"].endswith((".", "?", "!", "—")):
-                captions.append(
-                    {
-                        "text": " ".join(chunk_words),
-                        "startSec": round(chunk_start, 2),
-                        "endSec": round(w["end"] + 0.15, 2),
-                    }
-                )
-                chunk_words = []
-                if not is_last:
-                    chunk_start = word_events[i + 1]["start"]
+        captions = build_captions_from_words(scene["text"], word_events)
     else:
         parts = [p.strip() for p in scene["text"].replace("?", ".").split(".") if p.strip()]
         total_chars = max(1, sum(len(p) for p in parts))
@@ -321,28 +393,43 @@ async def main():
     AUDIO_DIR.mkdir(parents=True, exist_ok=True)
     TIMELINE_PATH.parent.mkdir(parents=True, exist_ok=True)
 
-    print(f"Menjana 8 fail voiceover Bahasa Melayu ({VOICE})...")
-    raw_scenes = []
-    for idx, sc in enumerate(SCENES, start=1):
-        mp3_name = f"vo_scene_{idx:02d}.mp3"
-        out_mp3 = AUDIO_DIR / mp3_name
-        vo_dur, captions = await synthesize_scene_vo(sc, out_mp3)
-        print(f"  ✓ {mp3_name}: {vo_dur:.2f}s ({len(captions)} segmen sarikata)")
-        raw_scenes.append(
-            {
-                "id": sc["id"],
-                "title": sc["title"],
-                "badge": sc["badge"],
-                "audioFile": f"audio/{mp3_name}",
-                "voDurationSec": round(vo_dur, 2),
-                "captions": captions,
-            }
-        )
+    async def synth_all(rate: str):
+        print(f"Menjana 8 fail voiceover Bahasa Melayu ({VOICE}, kelajuan {rate})...")
+        scenes_out = []
+        for idx, sc in enumerate(SCENES, start=1):
+            mp3_name = f"vo_scene_{idx:02d}.mp3"
+            out_mp3 = AUDIO_DIR / mp3_name
+            vo_dur, captions = await synthesize_scene_vo(sc, out_mp3, rate)
+            print(f"  ✓ {mp3_name}: {vo_dur:.2f}s ({len(captions)} segmen sarikata)")
+            scenes_out.append(
+                {
+                    "id": sc["id"],
+                    "title": sc["title"],
+                    "badge": sc["badge"],
+                    "audioFile": f"audio/{mp3_name}",
+                    "voDurationSec": round(vo_dur, 2),
+                    "captions": captions,
+                }
+            )
+        return scenes_out
 
-    transition_overlap_sec = (len(raw_scenes) - 1) * (TRANSITION_FRAMES / FPS)
+    transition_overlap_sec = (len(SCENES) - 1) * (TRANSITION_FRAMES / FPS)
     base_pad_per_scene = 2.8
-    min_sum_sec = sum(s["voDurationSec"] + base_pad_per_scene for s in raw_scenes)
     desired_sum_sec = TARGET_TOTAL_SECONDS + transition_overlap_sec
+    vo_budget_sec = desired_sum_sec - base_pad_per_scene * len(SCENES) - 4.0
+
+    raw_scenes = await synth_all(VOICE_RATE)
+    vo_total = sum(s["voDurationSec"] for s in raw_scenes)
+    if AUTO_FIT_RATE and vo_total > vo_budget_sec:
+        speed_pct = min(MAX_AUTO_RATE_PCT, math.ceil((vo_total / vo_budget_sec - 1.0) * 100) + 1)
+        print(
+            f"\nJumlah suara {vo_total:.1f}s melebihi bajet {vo_budget_sec:.1f}s untuk video "
+            f"{TARGET_TOTAL_SECONDS:.0f}s. Menjana semula pada kelajuan +{speed_pct}% "
+            f"(tetapkan VO_RATE untuk kawal sendiri)."
+        )
+        raw_scenes = await synth_all(f"+{speed_pct}%")
+
+    min_sum_sec = sum(s["voDurationSec"] + base_pad_per_scene for s in raw_scenes)
 
     extra_sec = max(0.0, desired_sum_sec - min_sum_sec)
     weights = [1.5, 1.1, 1.3, 1.3, 1.3, 1.1, 1.2, 1.8]
@@ -372,6 +459,12 @@ async def main():
 
     total_frames = global_cursor_frames
 
+    # Betulkan ralat pembundaran supaya video tepat TARGET_TOTAL_SECONDS apabila ada ruang.
+    target_frames = int(round(TARGET_TOTAL_SECONDS * FPS))
+    if extra_sec > 0 and total_frames != target_frames:
+        timeline_scenes[-1]["durationInFrames"] += target_frames - total_frames
+        total_frames = target_frames
+
     custom_bgm = AUDIO_DIR / "custom_bgm.mp3"
     if custom_bgm.exists():
         bgm_file = "audio/custom_bgm.mp3"
@@ -379,7 +472,8 @@ async def main():
     else:
         bgm_wav = AUDIO_DIR / "bgm_master.wav"
         print("Menjana muzik latar instrumental korporat-teknologi (bgm_master.wav)...")
-        generate_corporate_bgm_wav(bgm_wav, duration_sec=64.0)
+        # Jana sepanjang video penuh supaya tiada sambungan gelung yang kedengaran.
+        generate_corporate_bgm_wav(bgm_wav, duration_sec=total_frames / FPS + 1.0)
         bgm_file = "audio/bgm_master.wav"
         print("  ✓ bgm_master.wav dijana.")
 

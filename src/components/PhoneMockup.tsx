@@ -7,7 +7,9 @@ export const PhoneMockup: React.FC<{
   delay?: number;
   rotateYDeg?: number;
   width?: number;
-}> = ({ src, delay = 0, rotateYDeg = 10, width = 370 }) => {
+  /** Pilihan: potong tangkapan skrin desktop kepada lajur borang (CSS object-view-box). */
+  viewBox?: string;
+}> = ({ src, delay = 0, rotateYDeg = 10, width = 370, viewBox }) => {
   const frame = useCurrentFrame();
   const { fps } = useVideoConfig();
 
@@ -65,12 +67,16 @@ export const PhoneMockup: React.FC<{
         >
           <Img
             src={src}
-            style={{
-              width: "100%",
-              height: "100%",
-              objectFit: "cover",
-              objectPosition: "top center",
-            }}
+            style={
+              viewBox
+                ? { objectViewBox: viewBox, width: "100%", height: "auto", display: "block" }
+                : {
+                    width: "100%",
+                    height: "100%",
+                    objectFit: "cover",
+                    objectPosition: "top center",
+                  }
+            }
           />
         </div>
       </div>

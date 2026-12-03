@@ -8,7 +8,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import { QrCode, ShieldCheck, Camera, CheckCircle2 } from "lucide-react";
-import { ASSETS, THEME } from "../data/assets";
+import { ASSETS, THEME, cropTo } from "../data/assets";
+import { useSceneDuration } from "../components/SceneDuration";
 import { BackgroundGrid } from "../components/BackgroundGrid";
 import { GlassCard } from "../components/GlassCard";
 import { KineticTitle } from "../components/KineticTitle";
@@ -16,7 +17,8 @@ import { PhoneMockup } from "../components/PhoneMockup";
 
 export const Scene03UserFlowPDPA: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
 
   const steps = [
     {
@@ -24,24 +26,28 @@ export const Scene03UserFlowPDPA: React.FC = () => {
       title: "Pilih 7 Kluster Agensi / Orang Awam",
       desc: "SSM, MyIPO, JPPH, JANM, Jabatan Mufti, Koperasi SSM & Orang Awam.",
       img: ASSETS.step1Agency,
+      crop: cropTo("step1Agency"),
     },
     {
       num: "02",
       title: "Lokasi Tepat & Kategori Kerosakan",
       desc: "Elektrik, Paip & Saliran, Penyaman Udara, Struktur atau Lain-lain.",
       img: ASSETS.step3Category,
+      crop: cropTo("step3Category"),
     },
     {
       num: "03",
       title: "Ringkasan Isu, Telefon, E-mel & Bukti Foto",
       desc: "Tangkap & muat naik gambar kerosakan terus dari telefon pintar.",
       img: ASSETS.step4Summary,
+      crop: cropTo("step4Summary"),
     },
     {
       num: "04",
       title: "Perlindungan Data PDPA 2010",
       desc: "Maklumat peribadi diproses secara sulit di bawah dasar Shinjiru & Akta PDPA 2010.",
       img: ASSETS.pdpaNotice,
+      crop: cropTo("pdpaNotice"),
     },
   ];
 
@@ -71,7 +77,13 @@ export const Scene03UserFlowPDPA: React.FC = () => {
         }}
       >
         <div style={{ display: "flex", flexDirection: "column", alignItems: "center", gap: 22 }}>
-          <PhoneMockup src={phoneSrc} delay={6} width={355} rotateYDeg={11} />
+          <PhoneMockup
+            src={phoneSrc}
+            viewBox="inset(0% 33.1% 0% 33.2%)"
+            delay={6}
+            width={355}
+            rotateYDeg={11}
+          />
           <div
             style={{
               display: "flex",
@@ -185,6 +197,7 @@ export const Scene03UserFlowPDPA: React.FC = () => {
               <Img
                 src={steps[activeIndex].img}
                 style={{
+                  ...steps[activeIndex].crop,
                   maxWidth: "100%",
                   maxHeight: "100%",
                   objectFit: "contain",

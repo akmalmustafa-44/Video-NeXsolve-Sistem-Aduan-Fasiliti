@@ -14,144 +14,529 @@
       "title": "Pengenalan NeXsolve",
       "badge": "01 • PENGENALAN",
       "audioFile": "audio/vo_scene_01.mp3",
-      "voDurationSec": 28.0,
-      "startFrameGlobal": 0,
-      "durationInFrames": 1050,
-      "voDelayFrames": 45,
-      "voDurationFrames": 840,
+      "voDurationSec": 29.78,
       "captions": [
         {
-          "text": "NeXsolve: Sistem aduan & pengurusan tiket fasiliti digital oleh KIK ResolveX Menara SSM Perak.",
-          "startSec": 0.0,
-          "endSec": 28.0
+          "text": "Pernahkah anda berdepan tandas awam yang rosak",
+          "startSec": 0.09,
+          "endSec": 2.5
+        },
+        {
+          "text": "lantai licin yang membahayakan, atau kemudahan awam yang terbiar tanpa tindakan?",
+          "startSec": 2.57,
+          "endSec": 6.76
+        },
+        {
+          "text": "Apabila kerja pembaikan fasiliti lewat dan gagal dipantau",
+          "startSec": 7.36,
+          "endSec": 10.31
+        },
+        {
+          "text": "bukan sahaja keselesaan pengunjung terganggu",
+          "startSec": 10.43,
+          "endSec": 12.64
+        },
+        {
+          "text": "keselamatan dan hak pengguna turut terjejas.",
+          "startSec": 12.68,
+          "endSec": 14.91
+        },
+        {
+          "text": "Dibangunkan oleh Kumpulan Inovatif dan Kreatif ResolveX dari Menara SSM Perak",
+          "startSec": 15.49,
+          "endSec": 20.17
+        },
+        {
+          "text": "inilah NeXsolve",
+          "startSec": 20.22,
+          "endSec": 21.46
+        },
+        {
+          "text": "sebuah sistem aduan dan pengurusan tiket fasiliti digital yang pantas",
+          "startSec": 21.58,
+          "endSec": 24.99
+        },
+        {
+          "text": "telus, dan berpusat, direka khusus untuk melindungi kebajikan setiap pengguna.",
+          "startSec": 25.01,
+          "endSec": 29.14
         }
-      ]
+      ],
+      "startFrameGlobal": 0,
+      "durationInFrames": 1007,
+      "voDelayFrames": 45,
+      "voDurationFrames": 893
     },
     {
       "id": "scene02",
       "title": "Cabaran Manual & Adaptasi Sektor",
       "badge": "02 • ADAPTASI SEKTOR",
       "audioFile": "audio/vo_scene_02.mp3",
-      "voDurationSec": 32.0,
-      "startFrameGlobal": 1030,
-      "durationInFrames": 1140,
-      "voDelayFrames": 24,
-      "voDurationFrames": 960,
+      "voDurationSec": 37.39,
       "captions": [
         {
-          "text": "Mudah beradaptasi di pusat beli-belah, pasar basah awam, taman tema & agensi kerajaan.",
-          "startSec": 0.0,
-          "endSec": 32.0
+          "text": "Sebelum ini, pengurusan aduan penyelenggaraan dilaksanakan secara manual melalui panggilan telefon",
+          "startSec": 0.09,
+          "endSec": 4.86
+        },
+        {
+          "text": "borang kertas, dan mesej WhatsApp yang berselerak.",
+          "startSec": 4.92,
+          "endSec": 7.64
+        },
+        {
+          "text": "Status tindakan sukar dijejaki, fail aduan mudah tercicir",
+          "startSec": 8.25,
+          "endSec": 11.65
+        },
+        {
+          "text": "dan pengadu dibiarkan tertanya-tanya.",
+          "startSec": 11.71,
+          "endSec": 13.44
+        },
+        {
+          "text": "NeXsolve mengubah sepenuhnya landskap ini dengan platform digital yang mudah beradaptasi",
+          "startSec": 14.08,
+          "endSec": 18.81
+        },
+        {
+          "text": "merentasi pelbagai persekitaran tumpuan ramai.",
+          "startSec": 18.83,
+          "endSec": 21.08
+        },
+        {
+          "text": "Selain agensi awam dan bangunan korporat",
+          "startSec": 21.75,
+          "endSec": 24.02
+        },
+        {
+          "text": "NeXsolve boleh disesuaikan di pusat beli-belah untuk memantau penyelenggaraan tandas",
+          "startSec": 24.09,
+          "endSec": 28.32
+        },
+        {
+          "text": "di pasar basah awam bagi menangani isu lantai licin dengan pantas",
+          "startSec": 28.37,
+          "endSec": 31.59
+        },
+        {
+          "text": "untuk mengelakkan kemalangan tergelincir, serta di taman tema untuk membaik pulih",
+          "startSec": 31.61,
+          "endSec": 35.17
+        },
+        {
+          "text": "kemudahan rekreasi yang rosak.",
+          "startSec": 35.19,
+          "endSec": 36.79
         }
-      ]
+      ],
+      "startFrameGlobal": 987,
+      "durationInFrames": 1227,
+      "voDelayFrames": 24,
+      "voDurationFrames": 1122
     },
     {
       "id": "scene03",
       "title": "Aliran Pengadu 24/7 & PDPA",
       "badge": "03 • BORANG DIGITAL 24/7",
       "audioFile": "audio/vo_scene_03.mp3",
-      "voDurationSec": 38.0,
-      "startFrameGlobal": 2150,
-      "durationInFrames": 1320,
-      "voDelayFrames": 24,
-      "voDurationFrames": 1140,
+      "voDurationSec": 46.15,
       "captions": [
         {
-          "text": "Imbas QR 24/7, pilih agensi & kategori, muat naik gambar bukti — dilindungi Akta PDPA 2010.",
-          "startSec": 0.0,
-          "endSec": 38.0
+          "text": "Mari kita telusuri cara kerja NeXsolve dari A hingga Z.",
+          "startSec": 0.09,
+          "endSec": 3.35
+        },
+        {
+          "text": "Semuanya bermula dalam beberapa saat sahaja.",
+          "startSec": 3.38,
+          "endSec": 5.53
+        },
+        {
+          "text": "Pengguna hanya perlu mengimbas kod QR di lokasi fasiliti atau melayari",
+          "startSec": 6.18,
+          "endSec": 9.96
+        },
+        {
+          "text": "laman web NeXsolve yang beroperasi dua puluh empat jam sehari.",
+          "startSec": 9.98,
+          "endSec": 13.54
+        },
+        {
+          "text": "Pada borang aduan digital yang mesra telefon pintar",
+          "startSec": 14.19,
+          "endSec": 16.63
+        },
+        {
+          "text": "pengadu memilih satu daripada tujuh kluster agensi strata termasuk SSM",
+          "startSec": 16.73,
+          "endSec": 20.65
+        },
+        {
+          "text": "MyIPO, JPPH, JANM, Jabatan Mufti, Koperasi SSM",
+          "startSec": 20.7,
+          "endSec": 25.47
+        },
+        {
+          "text": "atau kategori orang awam.",
+          "startSec": 25.49,
+          "endSec": 27.08
+        },
+        {
+          "text": "Seterusnya, masukkan lokasi tepat kerosakan, pilih kategori seperti elektrik",
+          "startSec": 27.65,
+          "endSec": 31.68
+        },
+        {
+          "text": "paip dan saliran, penyaman udara, atau struktur",
+          "startSec": 31.7,
+          "endSec": 34.48
+        },
+        {
+          "text": "tuliskan ringkasan isu, dan muat naik gambar bukti terus daripada kamera",
+          "startSec": 34.54,
+          "endSec": 37.98
+        },
+        {
+          "text": "telefon.",
+          "startSec": 38.0,
+          "endSec": 38.59
+        },
+        {
+          "text": "Semua nombor telefon dan alamat e-mel pengadu dilindungi secara sulit selaras",
+          "startSec": 39.2,
+          "endSec": 42.85
+        },
+        {
+          "text": "dengan Akta Perlindungan Data Peribadi dua ribu sepuluh.",
+          "startSec": 42.87,
+          "endSec": 45.5
         }
-      ]
+      ],
+      "startFrameGlobal": 2194,
+      "durationInFrames": 1494,
+      "voDelayFrames": 24,
+      "voDurationFrames": 1384
     },
     {
       "id": "scene04",
       "title": "Pusat Kawalan & Meter Odometer SLA",
       "badge": "04 • INOVASI METER SLA",
       "audioFile": "audio/vo_scene_04.mp3",
-      "voDurationSec": 36.0,
-      "startFrameGlobal": 3450,
-      "durationInFrames": 1260,
-      "voDelayFrames": 24,
-      "voDurationFrames": 1080,
+      "voDurationSec": 36.43,
       "captions": [
         {
-          "text": "Inovasi Meter Odometer SLA visual: High (1 Jam), Medium (2 Hari), Low (5 Hari).",
-          "startSec": 0.0,
-          "endSec": 36.0
+          "text": "Sebaik sahaja aduan dihantar, tiket direkodkan secara automatik ke dalam Pusat",
+          "startSec": 0.09,
+          "endSec": 3.74
+        },
+        {
+          "text": "Kawalan NeXsolve.",
+          "startSec": 3.76,
+          "endSec": 4.95
+        },
+        {
+          "text": "Di sinilah terletaknya inovasi teras kami",
+          "startSec": 5.58,
+          "endSec": 7.82
+        },
+        {
+          "text": "penjejak Perjanjian Tahap Perkhidmatan, atau SLA",
+          "startSec": 7.94,
+          "endSec": 10.91
+        },
+        {
+          "text": "berbentuk meter odometer visual masa nyata.",
+          "startSec": 11.01,
+          "endSec": 13.18
+        },
+        {
+          "text": "Pihak pengurusan dapat memantau indeks pematuhan setiap agensi dengan jelas pada",
+          "startSec": 13.83,
+          "endSec": 17.5
+        },
+        {
+          "text": "satu paparan berpusat.",
+          "startSec": 17.52,
+          "endSec": 18.74
+        },
+        {
+          "text": "Melalui tetingkap pop-up interaktif, penyelia boleh mengagihkan tugasan terus kepada juruteknik",
+          "startSec": 19.29,
+          "endSec": 23.67
+        },
+        {
+          "text": "bertugas serta menetapkan tahap kritikal aduan kepada tiga gred keutamaan",
+          "startSec": 23.69,
+          "endSec": 27.46
+        },
+        {
+          "text": "Tinggi dengan had masa penyelesaian satu jam",
+          "startSec": 27.53,
+          "endSec": 29.78
+        },
+        {
+          "text": "Sederhana dalam tempoh dua hari, dan Rendah dalam tempoh lima hari",
+          "startSec": 29.86,
+          "endSec": 33.2
+        },
+        {
+          "text": "memastikan tiada kes kecemasan yang terlepas pandang.",
+          "startSec": 33.22,
+          "endSec": 35.77
         }
-      ]
+      ],
+      "startFrameGlobal": 3668,
+      "durationInFrames": 1202,
+      "voDelayFrames": 24,
+      "voDurationFrames": 1093
     },
     {
       "id": "scene05",
       "title": "Aliran 5 Peringkat & Kitaran Tertutup",
       "badge": "05 • ALIRAN CLOSED-LOOP",
       "audioFile": "audio/vo_scene_05.mp3",
-      "voDurationSec": 36.0,
-      "startFrameGlobal": 4690,
-      "durationInFrames": 1260,
-      "voDelayFrames": 24,
-      "voDurationFrames": 1080,
+      "voDurationSec": 36.14,
       "captions": [
         {
-          "text": "5 peringkat telus dengan notifikasi WhatsApp/E-mel & bukti bergambar wajib kitaran tertutup.",
-          "startSec": 0.0,
-          "endSec": 36.0
+          "text": "Setiap tiket aduan, seperti kes tandas tersumbat",
+          "startSec": 0.09,
+          "endSec": 2.8
+        },
+        {
+          "text": "dipantau melalui lima peringkat aliran kerja yang sistematik",
+          "startSec": 2.85,
+          "endSec": 5.71
+        },
+        {
+          "text": "bermula daripada aduan diterima, agihan tugas dan SLA",
+          "startSec": 5.73,
+          "endSec": 9.18
+        },
+        {
+          "text": "pembaikan fizikal di tapak oleh pasukan pengurusan fasiliti",
+          "startSec": 9.25,
+          "endSec": 12.26
+        },
+        {
+          "text": "pemeriksaan fizikal oleh juruteknik, sehinggalah kelulusan penutupan kes oleh pihak eksekutif.",
+          "startSec": 12.35,
+          "endSec": 17.18
+        },
+        {
+          "text": "Makluman dan perkembangan status aduan dihantar serta-merta melalui e-mel dan pesanan",
+          "startSec": 17.76,
+          "endSec": 21.92
+        },
+        {
+          "text": "terus WhatsApp untuk tindakan pantas juruteknik di lokasi.",
+          "startSec": 21.94,
+          "endSec": 24.97
+        },
+        {
+          "text": "Lebih meyakinkan, NeXsolve menerapkan mekanisme maklum balas kitaran tertutup yang mewajibkan",
+          "startSec": 25.61,
+          "endSec": 30.49
+        },
+        {
+          "text": "muat naik bukti bergambar bagi setiap kerja yang disiapkan sebelum sebarang",
+          "startSec": 30.51,
+          "endSec": 33.9
+        },
+        {
+          "text": "kes dibenarkan untuk ditutup.",
+          "startSec": 33.92,
+          "endSec": 35.56
         }
-      ]
+      ],
+      "startFrameGlobal": 4850,
+      "durationInFrames": 1194,
+      "voDelayFrames": 24,
+      "voDurationFrames": 1084
     },
     {
       "id": "scene06",
       "title": "Indeks Kepuasan Pelanggan (CSI)",
       "badge": "06 • ANALISIS CSI",
       "audioFile": "audio/vo_scene_06.mp3",
-      "voDurationSec": 29.0,
-      "startFrameGlobal": 5930,
-      "durationInFrames": 1050,
-      "voDelayFrames": 24,
-      "voDurationFrames": 870,
+      "voDurationSec": 32.33,
       "captions": [
         {
-          "text": "Penilaian 1–5 bintang automatik: 100% kepuasan positif & purata skor 4.4 / 5.0 (220 aduan).",
-          "startSec": 0.0,
-          "endSec": 29.0
+          "text": "Apabila pihak eksekutif meluluskan penutupan kes",
+          "startSec": 0.09,
+          "endSec": 2.77
+        },
+        {
+          "text": "NeXsolve secara automatik menghantar e-mel maklum balas rasmi berserta pautan penilaian",
+          "startSec": 2.87,
+          "endSec": 7.37
+        },
+        {
+          "text": "satu hingga lima bintang terus kepada pengadu.",
+          "startSec": 7.39,
+          "endSec": 9.67
+        },
+        {
+          "text": "Setiap undian disalurkan terus ke dalam Laporan Analisis Indeks Kepuasan Pelanggan",
+          "startSec": 10.32,
+          "endSec": 14.28
+        },
+        {
+          "text": "atau CSI, tanpa perlu pengiraan manual.",
+          "startSec": 14.31,
+          "endSec": 16.98
+        },
+        {
+          "text": "Lihat impak sebenar pelaksanaannya",
+          "startSec": 17.62,
+          "endSec": 19.49
+        },
+        {
+          "text": "daripada dua ratus dua puluh aduan yang selesai dan dinilai",
+          "startSec": 19.57,
+          "endSec": 22.57
+        },
+        {
+          "text": "NeXsolve mencatatkan seratus peratus tahap kepuasan positif dengan purata skor cemerlang",
+          "startSec": 22.7,
+          "endSec": 27.1
+        },
+        {
+          "text": "empat perpuluhan empat daripada lima bintang",
+          "startSec": 27.12,
+          "endSec": 29.32
+        },
+        {
+          "text": "membuktikan keyakinan tinggi warga dan pengunjung.",
+          "startSec": 29.34,
+          "endSec": 31.71
         }
-      ]
+      ],
+      "startFrameGlobal": 6024,
+      "durationInFrames": 1075,
+      "voDelayFrames": 24,
+      "voDurationFrames": 970
     },
     {
       "id": "scene07",
       "title": "Tadbir Urus PDF & Eksport Excel 1-Klik",
       "badge": "07 • TADBIR URUS & DATA",
       "audioFile": "audio/vo_scene_07.mp3",
-      "voDurationSec": 32.0,
-      "startFrameGlobal": 6960,
-      "durationInFrames": 1140,
-      "voDelayFrames": 24,
-      "voDurationFrames": 960,
+      "voDurationSec": 30.86,
       "captions": [
         {
-          "text": "Borang PDF auto-jana dengan ruang tandatangan & eksport Excel 1-klik bagi 224 rekod kes.",
-          "startSec": 0.0,
-          "endSec": 32.0
+          "text": "Bagi memenuhi keperluan tadbir urus pentadbiran dan pelaporan data",
+          "startSec": 0.09,
+          "endSec": 3.29
+        },
+        {
+          "text": "NeXsolve menghapuskan kerja perkeranian yang lambat.",
+          "startSec": 3.41,
+          "endSec": 6.22
+        },
+        {
+          "text": "Platform ini menjana borang aduan dan laporan siasatan lengkap secara automatik",
+          "startSec": 6.78,
+          "endSec": 10.26
+        },
+        {
+          "text": "yang sedia dicetak atau disimpan sebagai PDF",
+          "startSec": 10.28,
+          "endSec": 12.91
+        },
+        {
+          "text": "lengkap dengan ruangan semakan fizikal dan pengesahan tandatangan pegawai.",
+          "startSec": 12.99,
+          "endSec": 16.41
+        },
+        {
+          "text": "Selain itu, dengan satu klik sahaja",
+          "startSec": 17.08,
+          "endSec": 19.19
+        },
+        {
+          "text": "pihak pengurusan boleh mengeksport papan pemuka analitik bulanan serta senarai penuh",
+          "startSec": 19.32,
+          "endSec": 23.12
+        },
+        {
+          "text": "dua ratus dua puluh empat rekod aduan ke fail Excel bagi",
+          "startSec": 23.14,
+          "endSec": 26.06
+        },
+        {
+          "text": "tujuan pembentangan mesyuarat dan analisis trend kerosakan dengan jejak audit yang",
+          "startSec": 26.08,
+          "endSec": 29.65
+        },
+        {
+          "text": "telus.",
+          "startSec": 29.67,
+          "endSec": 30.24
         }
-      ]
+      ],
+      "startFrameGlobal": 7079,
+      "durationInFrames": 1033,
+      "voDelayFrames": 24,
+      "voDurationFrames": 926
     },
     {
       "id": "scene08",
       "title": "Impak Keseluruhan & Penutup",
       "badge": "08 • IMPAK NEXSOLVE",
       "audioFile": "audio/vo_scene_08.mp3",
-      "voDurationSec": 24.0,
-      "startFrameGlobal": 8080,
-      "durationInFrames": 920,
-      "voDelayFrames": 24,
-      "voDurationFrames": 720,
+      "voDurationSec": 26.26,
       "captions": [
         {
-          "text": "1 Platform · 1 Rekod · 1 Pusat Kawalan. Daripada satu sistem, lahir satu impak lebih besar.",
-          "startSec": 0.0,
-          "endSec": 24.0
+          "text": "Satu platform digital, satu rekod berpusat",
+          "startSec": 0.09,
+          "endSec": 2.65
+        },
+        {
+          "text": "satu pusat kawalan.",
+          "startSec": 2.67,
+          "endSec": 3.8
+        },
+        {
+          "text": "Secara keseluruhan, NeXsolve menawarkan penyelesaian digital yang cekap",
+          "startSec": 4.36,
+          "endSec": 8.35
+        },
+        {
+          "text": "pantas, dan telus dalam mempercepat masa tindak balas",
+          "startSec": 8.37,
+          "endSec": 11.23
+        },
+        {
+          "text": "memelihara kebajikan serta hak pengguna, dan memastikan ruang awam sentiasa selamat",
+          "startSec": 11.29,
+          "endSec": 15.22
+        },
+        {
+          "text": "serta diselenggara dengan baik.",
+          "startSec": 15.24,
+          "endSec": 16.79
+        },
+        {
+          "text": "NeXsolve",
+          "startSec": 17.34,
+          "endSec": 18.29
+        },
+        {
+          "text": "daripada satu sistem, lahir satu impak yang lebih besar.",
+          "startSec": 18.33,
+          "endSec": 21.41
+        },
+        {
+          "text": "Layari www.nexsolve.my hari ini.",
+          "startSec": 22.02,
+          "endSec": 25.59
         }
-      ]
+      ],
+      "startFrameGlobal": 8092,
+      "durationInFrames": 908,
+      "voDelayFrames": 24,
+      "voDurationFrames": 788
     }
   ]
 }

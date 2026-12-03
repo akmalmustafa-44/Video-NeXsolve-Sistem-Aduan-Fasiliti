@@ -9,12 +9,14 @@ import {
   useVideoConfig,
 } from "remotion";
 import { Globe, Award } from "lucide-react";
-import { ASSETS, THEME } from "../data/assets";
+import { ASSETS, RESOLVEX_LOGO_VIEWBOX, THEME, VIDEO_DURATION_SEC } from "../data/assets";
+import { useSceneDuration } from "../components/SceneDuration";
 import { GlassCard } from "../components/GlassCard";
 
 export const Scene08ImpactOutro: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
 
   const heroPop = spring({
     frame: frame - 14,
@@ -27,6 +29,10 @@ export const Scene08ImpactOutro: React.FC = () => {
     fps,
     config: { damping: 12, stiffness: 100 },
   });
+
+  // Mulakan klip cerita supaya ia tamat tepat sebelum penghujung video sumber (logo ResolveX).
+  const storyFrames = Math.floor(VIDEO_DURATION_SEC.story * fps);
+  const outroStartFrom = Math.max(0, Math.min(112 * fps, storyFrames - durationInFrames - 10));
 
   const endFade = interpolate(
     frame,
@@ -46,7 +52,7 @@ export const Scene08ImpactOutro: React.FC = () => {
       <AbsoluteFill>
         <OffthreadVideo
           src={ASSETS.videoStory}
-          startFrom={112 * 30}
+          startFrom={outroStartFrom}
           muted
           style={{ width: "100%", height: "100%", objectFit: "cover", opacity: 0.34 }}
         />
@@ -129,7 +135,13 @@ export const Scene08ImpactOutro: React.FC = () => {
 
             <Img
               src={ASSETS.logoResolveX}
-              style={{ height: 108, width: "auto", objectFit: "contain", borderRadius: 16 }}
+              style={{
+                height: 108,
+                width: "auto",
+                objectFit: "contain",
+                objectViewBox: RESOLVEX_LOGO_VIEWBOX,
+                borderRadius: 16,
+              }}
             />
           </div>
 
@@ -177,7 +189,7 @@ export const Scene08ImpactOutro: React.FC = () => {
           }}
         >
           <Globe size={34} />
-          [www.nexsolve.my](https://www.nexsolve.my)
+          www.nexsolve.my
         </div>
       </AbsoluteFill>
     </AbsoluteFill>

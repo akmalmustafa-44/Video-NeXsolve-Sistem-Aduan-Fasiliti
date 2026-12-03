@@ -15,6 +15,7 @@ import { wipe } from "@remotion/transitions/wipe";
 import timeline from "./data/timeline.json";
 import { KineticSubtitle } from "./components/KineticSubtitle";
 import { SceneChrome } from "./components/SceneChrome";
+import { SceneDurationProvider } from "./components/SceneDuration";
 
 import { Scene01Hook } from "./scenes/Scene01Hook";
 import { Scene02ProblemSectors } from "./scenes/Scene02ProblemSectors";
@@ -78,6 +79,7 @@ export const NeXsolveVideo: React.FC = () => {
       <Audio
         src={staticFile(timeline.bgmFile)}
         loop
+        loopVolumeCurveBehavior="extend"
         volume={getBgmVolume}
       />
 
@@ -104,17 +106,19 @@ export const NeXsolveVideo: React.FC = () => {
           return (
             <React.Fragment key={sc.id}>
               <TransitionSeries.Sequence durationInFrames={sc.durationInFrames}>
-                <AbsoluteFill>
-                  <SceneComp />
-                  <SceneChrome badge={sc.badge} />
-                  <KineticSubtitle
-                    captions={sc.captions}
-                    voDelayFrames={sc.voDelayFrames}
-                  />
-                  <Sequence from={sc.voDelayFrames}>
-                    <Audio src={staticFile(sc.audioFile)} volume={1.0} />
-                  </Sequence>
-                </AbsoluteFill>
+                <SceneDurationProvider durationInFrames={sc.durationInFrames}>
+                  <AbsoluteFill>
+                    <SceneComp />
+                    <SceneChrome badge={sc.badge} />
+                    <KineticSubtitle
+                      captions={sc.captions}
+                      voDelayFrames={sc.voDelayFrames}
+                    />
+                    <Sequence from={sc.voDelayFrames}>
+                      <Audio src={staticFile(sc.audioFile)} volume={1.0} />
+                    </Sequence>
+                  </AbsoluteFill>
+                </SceneDurationProvider>
               </TransitionSeries.Sequence>
 
               {idx < timeline.scenes.length - 1 && (

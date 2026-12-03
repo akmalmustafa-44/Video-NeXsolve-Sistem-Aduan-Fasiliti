@@ -8,14 +8,16 @@ import {
   useVideoConfig,
 } from "remotion";
 import { FileCheck2, FileSpreadsheet, Download, CheckCircle2 } from "lucide-react";
-import { ASSETS, THEME } from "../data/assets";
+import { ASSETS, THEME, cropTo } from "../data/assets";
+import { useSceneDuration } from "../components/SceneDuration";
 import { BackgroundGrid } from "../components/BackgroundGrid";
 import { GlassCard } from "../components/GlassCard";
 import { KineticTitle } from "../components/KineticTitle";
 
 export const Scene07GovernancePDFExcel: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
 
   const flipPoint = Math.floor(durationInFrames * 0.46);
   const excelProg = spring({
@@ -74,7 +76,7 @@ export const Scene07GovernancePDFExcel: React.FC = () => {
             >
               <Img
                 src={ASSETS.printForm}
-                style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}
+                style={{ ...cropTo("printForm"), maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}
               />
               <div
                 style={{
@@ -150,7 +152,7 @@ export const Scene07GovernancePDFExcel: React.FC = () => {
               <div style={{ flex: 1, background: "#FFFFFF", borderRadius: 14, overflow: "hidden", padding: 8 }}>
                 <Img
                   src={ASSETS.excelTab1}
-                  style={{ width: "100%", height: "100%", objectFit: "contain" }}
+                  style={{ ...cropTo("excelTab1"), width: "100%", height: "100%", objectFit: "contain" }}
                 />
               </div>
             </GlassCard>

@@ -8,14 +8,16 @@ import {
   useVideoConfig,
 } from "remotion";
 import { MessageCircle, Mail, Camera, CheckCheck } from "lucide-react";
-import { ASSETS, THEME } from "../data/assets";
+import { ASSETS, THEME, cropTo } from "../data/assets";
+import { useSceneDuration } from "../components/SceneDuration";
 import { BackgroundGrid } from "../components/BackgroundGrid";
 import { GlassCard } from "../components/GlassCard";
 import { KineticTitle } from "../components/KineticTitle";
 
 export const Scene05WorkflowClosedLoop: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
 
   const stages = [
     "1. Aduan Diterima Daripada Pengadu",
@@ -35,6 +37,7 @@ export const Scene05WorkflowClosedLoop: React.FC = () => {
 
   const proofSwitch = Math.floor(durationInFrames * 0.56);
   const rightImg = frame < proofSwitch ? ASSETS.fmProof : ASSETS.closeApproval;
+  const rightCrop = cropTo(frame < proofSwitch ? "fmProof" : "closeApproval");
   const rightTitle =
     frame < proofSwitch
       ? "WAJIB: Muat Naik Bukti Bergambar FM"
@@ -182,7 +185,13 @@ export const Scene05WorkflowClosedLoop: React.FC = () => {
           >
             <Img
               src={ASSETS.progressFlow}
-              style={{ width: "100%", height: "100%", objectFit: "contain" }}
+              style={{
+                ...cropTo("progressFlow"),
+                width: "100%",
+                height: "100%",
+                maxHeight: 500,
+                objectFit: "contain",
+              }}
             />
           </GlassCard>
 
@@ -223,7 +232,7 @@ export const Scene05WorkflowClosedLoop: React.FC = () => {
             >
               <Img
                 src={rightImg}
-                style={{ maxWidth: "100%", maxHeight: 380, objectFit: "contain" }}
+                style={{ ...rightCrop, maxWidth: "100%", maxHeight: 380, objectFit: "contain" }}
               />
             </div>
 

@@ -10,13 +10,15 @@ import {
 } from "remotion";
 import { AlertTriangle, Building2, ShoppingBag, Droplets, FerrisWheel } from "lucide-react";
 import { ASSETS, THEME } from "../data/assets";
+import { useSceneDuration } from "../components/SceneDuration";
 import { BackgroundGrid } from "../components/BackgroundGrid";
 import { GlassCard } from "../components/GlassCard";
 import { KineticTitle } from "../components/KineticTitle";
 
 export const Scene02ProblemSectors: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
 
   const switchFrame = Math.floor(durationInFrames * 0.42);
   const phase2Prog = spring({
@@ -111,7 +113,7 @@ export const Scene02ProblemSectors: React.FC = () => {
         >
           <OffthreadVideo
             src={ASSETS.videoStory}
-            startFrom={22 * 30}
+            startFrom={27 * 30}
             muted
             style={{ width: "100%", height: "100%", objectFit: "cover" }}
           />

@@ -8,7 +8,8 @@ import {
   useVideoConfig,
 } from "remotion";
 import { Flame, Clock, CheckCircle, Sliders } from "lucide-react";
-import { ASSETS, THEME } from "../data/assets";
+import { ASSETS, THEME, cropTo } from "../data/assets";
+import { useSceneDuration } from "../components/SceneDuration";
 import { BackgroundGrid } from "../components/BackgroundGrid";
 import { GlassCard } from "../components/GlassCard";
 import { KineticTitle } from "../components/KineticTitle";
@@ -16,7 +17,8 @@ import { OdometerGauge } from "../components/OdometerGauge";
 
 export const Scene04DashboardSLA: React.FC = () => {
   const frame = useCurrentFrame();
-  const { fps, durationInFrames } = useVideoConfig();
+  const { fps } = useVideoConfig();
+  const durationInFrames = useSceneDuration();
 
   const splitFrame = Math.floor(durationInFrames * 0.52);
   const showAssignPopup = frame >= splitFrame;
@@ -194,7 +196,7 @@ export const Scene04DashboardSLA: React.FC = () => {
               >
                 <Img
                   src={ASSETS.assignSla}
-                  style={{ maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}
+                  style={{ ...cropTo("assignSla"), maxWidth: "100%", maxHeight: "100%", objectFit: "contain" }}
                 />
               </div>
             </GlassCard>
