@@ -1,6 +1,7 @@
 import asyncio
 import json
 import os
+import re
 import subprocess
 from pathlib import Path
 
@@ -12,8 +13,9 @@ import edge_tts
 OUTPUT_DIR = Path(__file__).resolve().parent / "audio_scenes"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-# Sasaran panjang video (saat) — amaran dipaparkan jika jumlah durasi lari jauh.
-TARGET_DURATION = 300.0
+# Panjang video mengikut suara latar (keputusan: video = durasi voiceover, ~6:26).
+# Tetapkan nombor (saat) jika mahu amaran apabila jumlah durasi lari > 15 s daripada sasaran.
+TARGET_DURATION = None
 
 # Pilihan suara Edge-TTS (Percuma & Berkualiti):
 # "ms-MY-OsmanNeural" (Lelaki - Tegas, korporat & bertenaga)
@@ -25,6 +27,44 @@ PITCH = "+1Hz"
 # Pilihan ElevenLabs (Jika ada API key, tetapkan env ELEVENLABS_API_KEY)
 ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY", "")
 ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "pNInz6obpgDQGcFmaJgB")  # Adam / suara pilihan anda
+
+# Jadual sebutan: teks di skrin / kapsyen kekal seperti dalam SCENES_SCRIPT, tetapi
+# enjin TTS menerima "cara sebut". NeXsolve disebut "Next Solve".
+# Dipadan tanpa mengira huruf besar/kecil, ikut turutan (letak frasa panjang dahulu).
+# Jika suara masih tersasul, cuba ejaan lain di sini (cth. "Neks Solv") tanpa ubah naskhah.
+SEBUTAN = [
+    ("www.nexsolve.my", "www dot Next Solve dot my"),
+    ("nexsolve.my", "Next Solve dot my"),
+    ("NeXsolve", "Next Solve"),
+]
+
+
+def teks_untuk_tts(text: str) -> str:
+    for asal, sebut in SEBUTAN:
+        text = re.sub(re.escape(asal), sebut, text, flags=re.IGNORECASE)
+    return text
+
+
+def _norm(word: str) -> str:
+    return re.sub(r"[^\w]", "", word).lower()
+
+
+def pulihkan_ejaan(words: list) -> list:
+    """Gabung semula perkataan sebutan (cth. "Next" + "Solve") kepada ejaan asal "NeXsolve"
+    dalam senarai cap masa perkataan, supaya kapsyen/animasi memaparkan jenama yang betul."""
+    for asal, sebut in SEBUTAN:
+        target = [_norm(w) for w in sebut.split()]
+        n = len(target)
+        out, i = [], 0
+        while i < len(words):
+            if [_norm(w["word"]) for w in words[i:i + n]] == target:
+                out.append({"word": asal, "start": words[i]["start"], "end": words[i + n - 1]["end"]})
+                i += n
+            else:
+                out.append(words[i])
+                i += 1
+        words = out
+    return words
 
 SCENES_SCRIPT = [
     {
@@ -156,8 +196,20 @@ async def generate_edge_tts(text: str, out_mp3: Path) -> list:
     Cap masa perkataan membolehkan animasi (cth. "Pertama", "Kedua", "Hantar Aduan")
     dikunci tepat pada saat ia disebut.
     """
+    # edge-tts menggunakan sijil certifi sendiri dan mengabaikan proksi sistem. Jika
+    # SSL_CERT_FILE / HTTPS_PROXY ditetapkan (cth. rangkaian korporat atau pelayan awan
+    # dengan proksi), gunakan kedua-duanya. Di komputer biasa tiada apa yang berubah.
+    extra = {}
+    ca_file = os.getenv("SSL_CERT_FILE")
+    if ca_file and Path(ca_file).is_file():
+        import ssl
+        import aiohttp
+        extra["connector"] = aiohttp.TCPConnector(ssl=ssl.create_default_context(cafile=ca_file))
+    proxy = os.getenv("HTTPS_PROXY") or os.getenv("https_proxy")
+    if proxy:
+        extra["proxy"] = proxy
     communicate = edge_tts.Communicate(
-        text, VOICE_NAME, rate=RATE, pitch=PITCH, boundary="WordBoundary"
+        text, VOICE_NAME, rate=RATE, pitch=PITCH, boundary="WordBoundary", **extra
     )
     words = []
     with open(out_mp3, "wb") as f:
@@ -196,10 +248,12 @@ async def main():
     for scene in SCENES_SCRIPT:
         out_mp3 = OUTPUT_DIR / f"{scene['id']}.mp3"
         print(f"Menjana suara: {scene['id']}...")
+        tts_text = teks_untuk_tts(scene["text"])
         if ELEVENLABS_API_KEY:
-            words = generate_elevenlabs(scene["text"], out_mp3)
+            words = generate_elevenlabs(tts_text, out_mp3)
         else:
-            words = await generate_edge_tts(scene["text"], out_mp3)
+            words = await generate_edge_tts(tts_text, out_mp3)
+        words = pulihkan_ejaan(words)
 
         dur = get_duration(out_mp3)
         total_scene_dur = round(dur + scene["pad_after"], 3)
@@ -211,7 +265,8 @@ async def main():
             "scene_duration": total_scene_dur,
             "start_time": round(cursor, 3),
             "end_time": round(cursor + total_scene_dur, 3),
-            "script": scene["text"],
+            "script": scene["text"],      # ejaan untuk skrin/kapsyen (NeXsolve)
+            "tts_text": tts_text,         # teks sebenar yang disebut (Next Solve)
             # Cap masa perkataan relatif kepada start_time babak ini.
             "words": words,
         })
@@ -253,7 +308,7 @@ async def main():
         m, s = divmod(item["start_time"], 60)
         print(f"  {item['id']:<36} {int(m):>2}:{s:05.2f} {item['speech_duration']:>7.2f}s {item['scene_duration']:>7.2f}s")
     print(f"\nSIAP! Jumlah durasi video + suara: {cursor:.2f} saat ({cursor/60:.2f} minit)")
-    diff = cursor - TARGET_DURATION
+    diff = cursor - TARGET_DURATION if TARGET_DURATION else 0.0
     if abs(diff) > 15:
         arah = "melebihi" if diff > 0 else "kurang daripada"
         print(f"AMARAN: {abs(diff):.1f}s {arah} sasaran {TARGET_DURATION:.0f}s. "

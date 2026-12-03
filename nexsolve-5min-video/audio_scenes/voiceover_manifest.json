@@ -1,0 +1,3921 @@
+{
+  "voice": "edge-tts:ms-MY-OsmanNeural rate=+4% pitch=+1Hz",
+  "total_duration": 386.372,
+  "master_audio": "audio_scenes/voiceover_master.mp3",
+  "scenes": [
+    {
+      "id": "scene_01_intro",
+      "title": "Pengenalan Sinematik & Visi NeXsolve",
+      "audio_file": "audio_scenes/scene_01_intro.mp3",
+      "speech_duration": 29.808,
+      "scene_duration": 31.308,
+      "start_time": 0.0,
+      "end_time": 31.308,
+      "script": "Selamat datang ke Menara Suruhanjaya Syarikat Malaysia Negeri Perak. Di sebalik kelancaran operasi sesebuah bangunan awam dan premis komersial, terdapat satu tanggungjawab besar yang sering dipandang ringan — iaitu kepantasan penyelenggaraan fasiliti demi keselamatan dan keselesaan setiap pengguna. Memperkenalkan NeXsolve — sistem aduan dan pengurusan tiket fasiliti digital generasi baharu, hasil inovasi dalaman Kumpulan Inovatif dan Kreatif Resolve-X, SSM Negeri Perak.",
+      "tts_text": "Selamat datang ke Menara Suruhanjaya Syarikat Malaysia Negeri Perak. Di sebalik kelancaran operasi sesebuah bangunan awam dan premis komersial, terdapat satu tanggungjawab besar yang sering dipandang ringan — iaitu kepantasan penyelenggaraan fasiliti demi keselamatan dan keselesaan setiap pengguna. Memperkenalkan Next Solve — sistem aduan dan pengurusan tiket fasiliti digital generasi baharu, hasil inovasi dalaman Kumpulan Inovatif dan Kreatif Resolve-X, SSM Negeri Perak.",
+      "words": [
+        {
+          "word": "Selamat",
+          "start": 0.098,
+          "end": 0.483
+        },
+        {
+          "word": "datang",
+          "start": 0.483,
+          "end": 0.795
+        },
+        {
+          "word": "ke",
+          "start": 0.831,
+          "end": 0.891
+        },
+        {
+          "word": "Menara",
+          "start": 0.903,
+          "end": 1.204
+        },
+        {
+          "word": "Suruhanjaya",
+          "start": 1.24,
+          "end": 1.877
+        },
+        {
+          "word": "Syarikat",
+          "start": 1.913,
+          "end": 2.237
+        },
+        {
+          "word": "Malaysia",
+          "start": 2.262,
+          "end": 2.634
+        },
+        {
+          "word": "Negeri",
+          "start": 2.682,
+          "end": 2.935
+        },
+        {
+          "word": "Perak",
+          "start": 2.959,
+          "end": 3.343
+        },
+        {
+          "word": "Di",
+          "start": 4.231,
+          "end": 4.363
+        },
+        {
+          "word": "sebalik",
+          "start": 4.387,
+          "end": 4.724
+        },
+        {
+          "word": "kelancaran",
+          "start": 4.724,
+          "end": 5.216
+        },
+        {
+          "word": "operasi",
+          "start": 5.228,
+          "end": 5.673
+        },
+        {
+          "word": "sesebuah",
+          "start": 5.697,
+          "end": 6.118
+        },
+        {
+          "word": "bangunan",
+          "start": 6.118,
+          "end": 6.514
+        },
+        {
+          "word": "awam",
+          "start": 6.526,
+          "end": 6.875
+        },
+        {
+          "word": "dan",
+          "start": 6.911,
+          "end": 7.079
+        },
+        {
+          "word": "premis",
+          "start": 7.103,
+          "end": 7.464
+        },
+        {
+          "word": "komersial",
+          "start": 7.512,
+          "end": 8.089
+        },
+        {
+          "word": "terdapat",
+          "start": 8.401,
+          "end": 8.762
+        },
+        {
+          "word": "satu",
+          "start": 8.786,
+          "end": 9.099
+        },
+        {
+          "word": "tanggungjawab",
+          "start": 9.135,
+          "end": 9.663
+        },
+        {
+          "word": "besar",
+          "start": 9.663,
+          "end": 10.024
+        },
+        {
+          "word": "yang",
+          "start": 10.084,
+          "end": 10.288
+        },
+        {
+          "word": "sering",
+          "start": 10.312,
+          "end": 10.589
+        },
+        {
+          "word": "dipandang",
+          "start": 10.613,
+          "end": 11.022
+        },
+        {
+          "word": "ringan",
+          "start": 11.034,
+          "end": 11.346
+        },
+        {
+          "word": "iaitu",
+          "start": 11.466,
+          "end": 11.851
+        },
+        {
+          "word": "kepantasan",
+          "start": 11.863,
+          "end": 12.464
+        },
+        {
+          "word": "penyelenggaraan",
+          "start": 12.476,
+          "end": 13.233
+        },
+        {
+          "word": "fasiliti",
+          "start": 13.245,
+          "end": 13.798
+        },
+        {
+          "word": "demi",
+          "start": 13.81,
+          "end": 14.062
+        },
+        {
+          "word": "keselamatan",
+          "start": 14.075,
+          "end": 14.724
+        },
+        {
+          "word": "dan",
+          "start": 14.748,
+          "end": 14.976
+        },
+        {
+          "word": "keselesaan",
+          "start": 15.024,
+          "end": 15.661
+        },
+        {
+          "word": "setiap",
+          "start": 15.661,
+          "end": 15.937
+        },
+        {
+          "word": "pengguna",
+          "start": 15.95,
+          "end": 16.442
+        },
+        {
+          "word": "Memperkenalkan",
+          "start": 17.368,
+          "end": 18.137
+        },
+        {
+          "word": "NeXsolve",
+          "start": 18.149,
+          "end": 18.822
+        },
+        {
+          "word": "sistem",
+          "start": 19.002,
+          "end": 19.363
+        },
+        {
+          "word": "aduan",
+          "start": 19.363,
+          "end": 19.796
+        },
+        {
+          "word": "dan",
+          "start": 19.796,
+          "end": 19.964
+        },
+        {
+          "word": "pengurusan",
+          "start": 19.964,
+          "end": 20.457
+        },
+        {
+          "word": "tiket",
+          "start": 20.493,
+          "end": 20.793
+        },
+        {
+          "word": "fasiliti",
+          "start": 20.817,
+          "end": 21.382
+        },
+        {
+          "word": "digital",
+          "start": 21.418,
+          "end": 21.839
+        },
+        {
+          "word": "generasi",
+          "start": 21.875,
+          "end": 22.332
+        },
+        {
+          "word": "baharu",
+          "start": 22.356,
+          "end": 22.74
+        },
+        {
+          "word": "hasil",
+          "start": 23.077,
+          "end": 23.449
+        },
+        {
+          "word": "inovasi",
+          "start": 23.462,
+          "end": 24.038
+        },
+        {
+          "word": "dalaman",
+          "start": 24.038,
+          "end": 24.423
+        },
+        {
+          "word": "Kumpulan",
+          "start": 24.471,
+          "end": 24.916
+        },
+        {
+          "word": "Inovatif",
+          "start": 24.916,
+          "end": 25.625
+        },
+        {
+          "word": "dan",
+          "start": 25.685,
+          "end": 25.925
+        },
+        {
+          "word": "Kreatif",
+          "start": 25.974,
+          "end": 26.394
+        },
+        {
+          "word": "Resolve-X",
+          "start": 26.43,
+          "end": 27.272
+        },
+        {
+          "word": "SSM",
+          "start": 27.476,
+          "end": 28.149
+        },
+        {
+          "word": "Negeri",
+          "start": 28.149,
+          "end": 28.474
+        },
+        {
+          "word": "Perak",
+          "start": 28.498,
+          "end": 28.906
+        }
+      ]
+    },
+    {
+      "id": "scene_02_masalah",
+      "title": "Pernyataan Masalah & Risiko Keselamatan Awam",
+      "audio_file": "audio_scenes/scene_02_masalah.mp3",
+      "speech_duration": 34.296,
+      "scene_duration": 35.496,
+      "start_time": 31.308,
+      "end_time": 66.804,
+      "script": "Sebelum ini, pengurusan aduan kerosakan dijalankan secara manual melalui borang kertas dan mesej yang berselerak. Akibatnya, pengguna dan pengunjung sering berdepan kesulitan serta risiko keselamatan akibat kelewatan kerja pembaikan dan ketiadaan pemantauan yang jelas. Aduan mudah tercicir, status tindakan sukar dijejaki, malah hak pengguna untuk menikmati kemudahan awam yang selamat turut terjejas. Persoalannya, bagaimana kita menukar kelemahan manual ini kepada satu ekosistem digital yang pantas, telus dan berakauntabiliti?",
+      "tts_text": "Sebelum ini, pengurusan aduan kerosakan dijalankan secara manual melalui borang kertas dan mesej yang berselerak. Akibatnya, pengguna dan pengunjung sering berdepan kesulitan serta risiko keselamatan akibat kelewatan kerja pembaikan dan ketiadaan pemantauan yang jelas. Aduan mudah tercicir, status tindakan sukar dijejaki, malah hak pengguna untuk menikmati kemudahan awam yang selamat turut terjejas. Persoalannya, bagaimana kita menukar kelemahan manual ini kepada satu ekosistem digital yang pantas, telus dan berakauntabiliti?",
+      "words": [
+        {
+          "word": "Sebelum",
+          "start": 0.098,
+          "end": 0.471
+        },
+        {
+          "word": "ini",
+          "start": 0.471,
+          "end": 0.855
+        },
+        {
+          "word": "pengurusan",
+          "start": 1.144,
+          "end": 1.588
+        },
+        {
+          "word": "aduan",
+          "start": 1.601,
+          "end": 1.937
+        },
+        {
+          "word": "kerosakan",
+          "start": 1.985,
+          "end": 2.514
+        },
+        {
+          "word": "dijalankan",
+          "start": 2.526,
+          "end": 3.127
+        },
+        {
+          "word": "secara",
+          "start": 3.139,
+          "end": 3.451
+        },
+        {
+          "word": "manual",
+          "start": 3.475,
+          "end": 3.884
+        },
+        {
+          "word": "melalui",
+          "start": 3.908,
+          "end": 4.317
+        },
+        {
+          "word": "borang",
+          "start": 4.341,
+          "end": 4.629
+        },
+        {
+          "word": "kertas",
+          "start": 4.665,
+          "end": 5.146
+        },
+        {
+          "word": "dan",
+          "start": 5.218,
+          "end": 5.423
+        },
+        {
+          "word": "mesej",
+          "start": 5.423,
+          "end": 5.891
+        },
+        {
+          "word": "yang",
+          "start": 5.939,
+          "end": 6.132
+        },
+        {
+          "word": "berselerak",
+          "start": 6.156,
+          "end": 6.769
+        },
+        {
+          "word": "Akibatnya",
+          "start": 7.668,
+          "end": 8.317
+        },
+        {
+          "word": "pengguna",
+          "start": 8.546,
+          "end": 8.942
+        },
+        {
+          "word": "dan",
+          "start": 8.954,
+          "end": 9.099
+        },
+        {
+          "word": "pengunjung",
+          "start": 9.099,
+          "end": 9.627
+        },
+        {
+          "word": "sering",
+          "start": 9.663,
+          "end": 9.952
+        },
+        {
+          "word": "berdepan",
+          "start": 9.988,
+          "end": 10.397
+        },
+        {
+          "word": "kesulitan",
+          "start": 10.445,
+          "end": 11.034
+        },
+        {
+          "word": "serta",
+          "start": 11.046,
+          "end": 11.346
+        },
+        {
+          "word": "risiko",
+          "start": 11.382,
+          "end": 11.827
+        },
+        {
+          "word": "keselamatan",
+          "start": 11.875,
+          "end": 12.488
+        },
+        {
+          "word": "akibat",
+          "start": 12.488,
+          "end": 12.897
+        },
+        {
+          "word": "kelewatan",
+          "start": 12.933,
+          "end": 13.413
+        },
+        {
+          "word": "kerja",
+          "start": 13.45,
+          "end": 13.762
+        },
+        {
+          "word": "pembaikan",
+          "start": 13.786,
+          "end": 14.351
+        },
+        {
+          "word": "dan",
+          "start": 14.363,
+          "end": 14.591
+        },
+        {
+          "word": "ketiadaan",
+          "start": 14.627,
+          "end": 15.12
+        },
+        {
+          "word": "pemantauan",
+          "start": 15.12,
+          "end": 15.697
+        },
+        {
+          "word": "yang",
+          "start": 15.709,
+          "end": 15.889
+        },
+        {
+          "word": "jelas",
+          "start": 15.925,
+          "end": 16.418
+        },
+        {
+          "word": "Aduan",
+          "start": 17.272,
+          "end": 17.62
+        },
+        {
+          "word": "mudah",
+          "start": 17.62,
+          "end": 17.957
+        },
+        {
+          "word": "tercicir",
+          "start": 17.957,
+          "end": 18.546
+        },
+        {
+          "word": "status",
+          "start": 18.81,
+          "end": 19.267
+        },
+        {
+          "word": "tindakan",
+          "start": 19.267,
+          "end": 19.7
+        },
+        {
+          "word": "sukar",
+          "start": 19.712,
+          "end": 20.06
+        },
+        {
+          "word": "dijejaki",
+          "start": 20.108,
+          "end": 20.733
+        },
+        {
+          "word": "malah",
+          "start": 21.058,
+          "end": 21.358
+        },
+        {
+          "word": "hak",
+          "start": 21.358,
+          "end": 21.55
+        },
+        {
+          "word": "pengguna",
+          "start": 21.562,
+          "end": 21.971
+        },
+        {
+          "word": "untuk",
+          "start": 21.983,
+          "end": 22.26
+        },
+        {
+          "word": "menikmati",
+          "start": 22.284,
+          "end": 22.764
+        },
+        {
+          "word": "kemudahan",
+          "start": 22.776,
+          "end": 23.221
+        },
+        {
+          "word": "awam",
+          "start": 23.221,
+          "end": 23.582
+        },
+        {
+          "word": "yang",
+          "start": 23.63,
+          "end": 23.822
+        },
+        {
+          "word": "selamat",
+          "start": 23.834,
+          "end": 24.219
+        },
+        {
+          "word": "turut",
+          "start": 24.279,
+          "end": 24.471
+        },
+        {
+          "word": "terjejas",
+          "start": 24.519,
+          "end": 25.18
+        },
+        {
+          "word": "Persoalannya",
+          "start": 26.034,
+          "end": 26.791
+        },
+        {
+          "word": "bagaimana",
+          "start": 26.995,
+          "end": 27.44
+        },
+        {
+          "word": "kita",
+          "start": 27.464,
+          "end": 27.68
+        },
+        {
+          "word": "menukar",
+          "start": 27.692,
+          "end": 28.065
+        },
+        {
+          "word": "kelemahan",
+          "start": 28.113,
+          "end": 28.546
+        },
+        {
+          "word": "manual",
+          "start": 28.546,
+          "end": 28.918
+        },
+        {
+          "word": "ini",
+          "start": 28.918,
+          "end": 29.183
+        },
+        {
+          "word": "kepada",
+          "start": 29.195,
+          "end": 29.435
+        },
+        {
+          "word": "satu",
+          "start": 29.483,
+          "end": 29.796
+        },
+        {
+          "word": "ekosistem",
+          "start": 29.796,
+          "end": 30.421
+        },
+        {
+          "word": "digital",
+          "start": 30.433,
+          "end": 30.853
+        },
+        {
+          "word": "yang",
+          "start": 30.877,
+          "end": 30.986
+        },
+        {
+          "word": "pantas",
+          "start": 31.022,
+          "end": 31.538
+        },
+        {
+          "word": "telus",
+          "start": 31.707,
+          "end": 32.127
+        },
+        {
+          "word": "dan",
+          "start": 32.175,
+          "end": 32.38
+        },
+        {
+          "word": "berakauntabiliti",
+          "start": 32.404,
+          "end": 33.365
+        }
+      ]
+    },
+    {
+      "id": "scene_03_adaptasi",
+      "title": "Kebolehsuaian Multi-Sektor (Skop Abstrak)",
+      "audio_file": "audio_scenes/scene_03_adaptasi.mp3",
+      "speech_duration": 43.728,
+      "scene_duration": 44.928,
+      "start_time": 66.804,
+      "end_time": 111.732,
+      "script": "NeXsolve dibangunkan bukan sekadar untuk satu bangunan, tetapi sebagai platform fleksibel yang mudah diadaptasi merentasi pelbagai persekitaran tumpuan ramai. Di pusat beli-belah, NeXsolve memantau penyelenggaraan tandas dan kemudahan pengunjung secara masa nyata. Di pasar basah awam, aduan lantai licin dapat ditangani dengan pantas bagi mengelakkan kemalangan tergelincir. Di taman tema pula, kemudahan rekreasi yang rosak dapat dibaik pulih segera demi keselamatan keluarga. Dan di Menara SSM Perak, NeXsolve menyatukan tujuh kluster agensi strata serta orang awam di bawah satu bumbung digital — dibina seratus peratus secara dalaman dengan kos pembangunan sifar ringgit.",
+      "tts_text": "Next Solve dibangunkan bukan sekadar untuk satu bangunan, tetapi sebagai platform fleksibel yang mudah diadaptasi merentasi pelbagai persekitaran tumpuan ramai. Di pusat beli-belah, Next Solve memantau penyelenggaraan tandas dan kemudahan pengunjung secara masa nyata. Di pasar basah awam, aduan lantai licin dapat ditangani dengan pantas bagi mengelakkan kemalangan tergelincir. Di taman tema pula, kemudahan rekreasi yang rosak dapat dibaik pulih segera demi keselamatan keluarga. Dan di Menara SSM Perak, Next Solve menyatukan tujuh kluster agensi strata serta orang awam di bawah satu bumbung digital — dibina seratus peratus secara dalaman dengan kos pembangunan sifar ringgit.",
+      "words": [
+        {
+          "word": "NeXsolve",
+          "start": 0.098,
+          "end": 0.819
+        },
+        {
+          "word": "dibangunkan",
+          "start": 0.843,
+          "end": 1.444
+        },
+        {
+          "word": "bukan",
+          "start": 1.456,
+          "end": 1.793
+        },
+        {
+          "word": "sekadar",
+          "start": 1.817,
+          "end": 2.274
+        },
+        {
+          "word": "untuk",
+          "start": 2.298,
+          "end": 2.55
+        },
+        {
+          "word": "satu",
+          "start": 2.574,
+          "end": 2.838
+        },
+        {
+          "word": "bangunan",
+          "start": 2.85,
+          "end": 3.415
+        },
+        {
+          "word": "tetapi",
+          "start": 3.68,
+          "end": 4.04
+        },
+        {
+          "word": "sebagai",
+          "start": 4.076,
+          "end": 4.425
+        },
+        {
+          "word": "platform",
+          "start": 4.449,
+          "end": 4.93
+        },
+        {
+          "word": "fleksibel",
+          "start": 4.93,
+          "end": 5.519
+        },
+        {
+          "word": "yang",
+          "start": 5.591,
+          "end": 5.735
+        },
+        {
+          "word": "mudah",
+          "start": 5.771,
+          "end": 6.156
+        },
+        {
+          "word": "diadaptasi",
+          "start": 6.192,
+          "end": 6.841
+        },
+        {
+          "word": "merentasi",
+          "start": 6.877,
+          "end": 7.382
+        },
+        {
+          "word": "pelbagai",
+          "start": 7.406,
+          "end": 7.875
+        },
+        {
+          "word": "persekitaran",
+          "start": 7.899,
+          "end": 8.56
+        },
+        {
+          "word": "tumpuan",
+          "start": 8.584,
+          "end": 8.932
+        },
+        {
+          "word": "ramai",
+          "start": 8.956,
+          "end": 9.329
+        },
+        {
+          "word": "Di",
+          "start": 10.276,
+          "end": 10.445
+        },
+        {
+          "word": "pusat",
+          "start": 10.469,
+          "end": 10.817
+        },
+        {
+          "word": "beli-belah",
+          "start": 10.841,
+          "end": 11.406
+        },
+        {
+          "word": "NeXsolve",
+          "start": 11.562,
+          "end": 12.26
+        },
+        {
+          "word": "memantau",
+          "start": 12.284,
+          "end": 12.728
+        },
+        {
+          "word": "penyelenggaraan",
+          "start": 12.764,
+          "end": 13.449
+        },
+        {
+          "word": "tandas",
+          "start": 13.474,
+          "end": 13.978
+        },
+        {
+          "word": "dan",
+          "start": 14.05,
+          "end": 14.231
+        },
+        {
+          "word": "kemudahan",
+          "start": 14.279,
+          "end": 14.724
+        },
+        {
+          "word": "pengunjung",
+          "start": 14.724,
+          "end": 15.276
+        },
+        {
+          "word": "secara",
+          "start": 15.325,
+          "end": 15.637
+        },
+        {
+          "word": "masa",
+          "start": 15.649,
+          "end": 15.913
+        },
+        {
+          "word": "nyata",
+          "start": 15.95,
+          "end": 16.298
+        },
+        {
+          "word": "Di",
+          "start": 17.248,
+          "end": 17.416
+        },
+        {
+          "word": "pasar",
+          "start": 17.44,
+          "end": 17.788
+        },
+        {
+          "word": "basah",
+          "start": 17.825,
+          "end": 18.173
+        },
+        {
+          "word": "awam",
+          "start": 18.173,
+          "end": 18.63
+        },
+        {
+          "word": "aduan",
+          "start": 18.786,
+          "end": 19.111
+        },
+        {
+          "word": "lantai",
+          "start": 19.111,
+          "end": 19.459
+        },
+        {
+          "word": "licin",
+          "start": 19.507,
+          "end": 19.844
+        },
+        {
+          "word": "dapat",
+          "start": 19.856,
+          "end": 20.108
+        },
+        {
+          "word": "ditangani",
+          "start": 20.132,
+          "end": 20.601
+        },
+        {
+          "word": "dengan",
+          "start": 20.625,
+          "end": 20.805
+        },
+        {
+          "word": "pantas",
+          "start": 20.841,
+          "end": 21.346
+        },
+        {
+          "word": "bagi",
+          "start": 21.406,
+          "end": 21.695
+        },
+        {
+          "word": "mengelakkan",
+          "start": 21.719,
+          "end": 22.224
+        },
+        {
+          "word": "kemalangan",
+          "start": 22.272,
+          "end": 22.704
+        },
+        {
+          "word": "tergelincir",
+          "start": 22.74,
+          "end": 23.425
+        },
+        {
+          "word": "Di",
+          "start": 24.327,
+          "end": 24.471
+        },
+        {
+          "word": "taman",
+          "start": 24.495,
+          "end": 24.796
+        },
+        {
+          "word": "tema",
+          "start": 24.82,
+          "end": 25.036
+        },
+        {
+          "word": "pula",
+          "start": 25.048,
+          "end": 25.361
+        },
+        {
+          "word": "kemudahan",
+          "start": 25.577,
+          "end": 26.094
+        },
+        {
+          "word": "rekreasi",
+          "start": 26.106,
+          "end": 26.731
+        },
+        {
+          "word": "yang",
+          "start": 26.731,
+          "end": 26.851
+        },
+        {
+          "word": "rosak",
+          "start": 26.899,
+          "end": 27.224
+        },
+        {
+          "word": "dapat",
+          "start": 27.248,
+          "end": 27.476
+        },
+        {
+          "word": "dibaik",
+          "start": 27.5,
+          "end": 27.8
+        },
+        {
+          "word": "pulih",
+          "start": 27.825,
+          "end": 28.065
+        },
+        {
+          "word": "segera",
+          "start": 28.089,
+          "end": 28.425
+        },
+        {
+          "word": "demi",
+          "start": 28.474,
+          "end": 28.726
+        },
+        {
+          "word": "keselamatan",
+          "start": 28.762,
+          "end": 29.339
+        },
+        {
+          "word": "keluarga",
+          "start": 29.375,
+          "end": 29.892
+        },
+        {
+          "word": "Dan",
+          "start": 30.829,
+          "end": 31.07
+        },
+        {
+          "word": "di",
+          "start": 31.082,
+          "end": 31.202
+        },
+        {
+          "word": "Menara",
+          "start": 31.226,
+          "end": 31.502
+        },
+        {
+          "word": "SSM",
+          "start": 31.502,
+          "end": 32.284
+        },
+        {
+          "word": "Perak",
+          "start": 32.32,
+          "end": 32.74
+        },
+        {
+          "word": "NeXsolve",
+          "start": 32.945,
+          "end": 33.642
+        },
+        {
+          "word": "menyatukan",
+          "start": 33.666,
+          "end": 34.195
+        },
+        {
+          "word": "tujuh",
+          "start": 34.243,
+          "end": 34.495
+        },
+        {
+          "word": "kluster",
+          "start": 34.543,
+          "end": 34.952
+        },
+        {
+          "word": "agensi",
+          "start": 34.964,
+          "end": 35.433
+        },
+        {
+          "word": "strata",
+          "start": 35.481,
+          "end": 35.877
+        },
+        {
+          "word": "serta",
+          "start": 35.913,
+          "end": 36.214
+        },
+        {
+          "word": "orang",
+          "start": 36.214,
+          "end": 36.478
+        },
+        {
+          "word": "awam",
+          "start": 36.502,
+          "end": 36.851
+        },
+        {
+          "word": "di",
+          "start": 36.923,
+          "end": 37.043
+        },
+        {
+          "word": "bawah",
+          "start": 37.055,
+          "end": 37.356
+        },
+        {
+          "word": "satu",
+          "start": 37.356,
+          "end": 37.632
+        },
+        {
+          "word": "bumbung",
+          "start": 37.644,
+          "end": 38.041
+        },
+        {
+          "word": "digital",
+          "start": 38.065,
+          "end": 38.522
+        },
+        {
+          "word": "dibina",
+          "start": 38.798,
+          "end": 39.171
+        },
+        {
+          "word": "seratus",
+          "start": 39.183,
+          "end": 39.579
+        },
+        {
+          "word": "peratus",
+          "start": 39.603,
+          "end": 40.024
+        },
+        {
+          "word": "secara",
+          "start": 40.06,
+          "end": 40.409
+        },
+        {
+          "word": "dalaman",
+          "start": 40.433,
+          "end": 40.865
+        },
+        {
+          "word": "dengan",
+          "start": 40.877,
+          "end": 41.094
+        },
+        {
+          "word": "kos",
+          "start": 41.142,
+          "end": 41.43
+        },
+        {
+          "word": "pembangunan",
+          "start": 41.442,
+          "end": 42.031
+        },
+        {
+          "word": "sifar",
+          "start": 42.043,
+          "end": 42.392
+        },
+        {
+          "word": "ringgit",
+          "start": 42.428,
+          "end": 42.861
+        }
+      ]
+    },
+    {
+      "id": "scene_04_langkah1_pengadu",
+      "title": "Langkah 1: Pengadu Menghantar Aduan Digital 24/7",
+      "audio_file": "audio_scenes/scene_04_langkah1_pengadu.mp3",
+      "speech_duration": 68.904,
+      "scene_duration": 70.104,
+      "start_time": 111.732,
+      "end_time": 181.836,
+      "script": "Mari kita lihat tatacara penggunaan NeXsolve dari awal hingga akhir. Langkah pertama, bagi pihak pengadu. Tanpa perlu memuat turun aplikasi berat, pengguna hanya perlu mengimbas kod QR atau melayari nexsolve.my. Sebaik halaman utama dipaparkan, lengkapkan enam maklumat ringkas: Pertama, pilih nama agensi atau kategori orang awam. Kedua, nyatakan lokasi dan aras kerosakan secara tepat, contohnya Tandas Lelaki Tingkat Sembilan. Ketiga, pilih kategori fasiliti sama ada paip, elektrik, penyaman udara, struktur atau lain-lain. Keempat, tuliskan ringkasan isu dan muat naik gambar bukti kerosakan terus dari telefon pintar anda. Kelima dan keenam, masukkan nombor telefon serta alamat e-mel untuk menerima kemas kini masa nyata. Keselamatan data peribadi pengguna juga terjamin sepenuhnya di bawah pematuhan Akta Perlindungan Data Peribadi, PDPA 2010. Tekan butang Hantar Aduan, dan tiket digital unik seperti nombor dua kosong dua enam, satu tujuh lapan, terus dijana dalam sekelip mata.",
+      "tts_text": "Mari kita lihat tatacara penggunaan Next Solve dari awal hingga akhir. Langkah pertama, bagi pihak pengadu. Tanpa perlu memuat turun aplikasi berat, pengguna hanya perlu mengimbas kod QR atau melayari Next Solve dot my. Sebaik halaman utama dipaparkan, lengkapkan enam maklumat ringkas: Pertama, pilih nama agensi atau kategori orang awam. Kedua, nyatakan lokasi dan aras kerosakan secara tepat, contohnya Tandas Lelaki Tingkat Sembilan. Ketiga, pilih kategori fasiliti sama ada paip, elektrik, penyaman udara, struktur atau lain-lain. Keempat, tuliskan ringkasan isu dan muat naik gambar bukti kerosakan terus dari telefon pintar anda. Kelima dan keenam, masukkan nombor telefon serta alamat e-mel untuk menerima kemas kini masa nyata. Keselamatan data peribadi pengguna juga terjamin sepenuhnya di bawah pematuhan Akta Perlindungan Data Peribadi, PDPA 2010. Tekan butang Hantar Aduan, dan tiket digital unik seperti nombor dua kosong dua enam, satu tujuh lapan, terus dijana dalam sekelip mata.",
+      "words": [
+        {
+          "word": "Mari",
+          "start": 0.098,
+          "end": 0.399
+        },
+        {
+          "word": "kita",
+          "start": 0.399,
+          "end": 0.603
+        },
+        {
+          "word": "lihat",
+          "start": 0.639,
+          "end": 0.903
+        },
+        {
+          "word": "tatacara",
+          "start": 0.915,
+          "end": 1.372
+        },
+        {
+          "word": "penggunaan",
+          "start": 1.396,
+          "end": 1.889
+        },
+        {
+          "word": "NeXsolve",
+          "start": 1.901,
+          "end": 2.562
+        },
+        {
+          "word": "dari",
+          "start": 2.598,
+          "end": 2.826
+        },
+        {
+          "word": "awal",
+          "start": 2.826,
+          "end": 3.211
+        },
+        {
+          "word": "hingga",
+          "start": 3.259,
+          "end": 3.548
+        },
+        {
+          "word": "akhir",
+          "start": 3.548,
+          "end": 4.004
+        },
+        {
+          "word": "Langkah",
+          "start": 4.916,
+          "end": 5.337
+        },
+        {
+          "word": "pertama",
+          "start": 5.349,
+          "end": 5.829
+        },
+        {
+          "word": "bagi",
+          "start": 6.046,
+          "end": 6.31
+        },
+        {
+          "word": "pihak",
+          "start": 6.334,
+          "end": 6.599
+        },
+        {
+          "word": "pengadu",
+          "start": 6.611,
+          "end": 7.067
+        },
+        {
+          "word": "Tanpa",
+          "start": 8.005,
+          "end": 8.341
+        },
+        {
+          "word": "perlu",
+          "start": 8.353,
+          "end": 8.63
+        },
+        {
+          "word": "memuat",
+          "start": 8.654,
+          "end": 8.93
+        },
+        {
+          "word": "turun",
+          "start": 8.966,
+          "end": 9.243
+        },
+        {
+          "word": "aplikasi",
+          "start": 9.243,
+          "end": 9.82
+        },
+        {
+          "word": "berat",
+          "start": 9.844,
+          "end": 10.168
+        },
+        {
+          "word": "pengguna",
+          "start": 10.397,
+          "end": 10.769
+        },
+        {
+          "word": "hanya",
+          "start": 10.781,
+          "end": 11.082
+        },
+        {
+          "word": "perlu",
+          "start": 11.106,
+          "end": 11.394
+        },
+        {
+          "word": "mengimbas",
+          "start": 11.406,
+          "end": 11.899
+        },
+        {
+          "word": "kod",
+          "start": 11.959,
+          "end": 12.163
+        },
+        {
+          "word": "QR",
+          "start": 12.212,
+          "end": 12.62
+        },
+        {
+          "word": "atau",
+          "start": 12.692,
+          "end": 12.993
+        },
+        {
+          "word": "melayari",
+          "start": 13.017,
+          "end": 13.45
+        },
+        {
+          "word": "nexsolve.my",
+          "start": 13.486,
+          "end": 14.712
+        },
+        {
+          "word": "Sebaik",
+          "start": 15.661,
+          "end": 16.082
+        },
+        {
+          "word": "halaman",
+          "start": 16.094,
+          "end": 16.466
+        },
+        {
+          "word": "utama",
+          "start": 16.466,
+          "end": 16.815
+        },
+        {
+          "word": "dipaparkan",
+          "start": 16.839,
+          "end": 17.536
+        },
+        {
+          "word": "lengkapkan",
+          "start": 17.8,
+          "end": 18.329
+        },
+        {
+          "word": "enam",
+          "start": 18.329,
+          "end": 18.69
+        },
+        {
+          "word": "maklumat",
+          "start": 18.69,
+          "end": 19.026
+        },
+        {
+          "word": "ringkas",
+          "start": 19.05,
+          "end": 19.591
+        },
+        {
+          "word": "Pertama",
+          "start": 19.856,
+          "end": 20.288
+        },
+        {
+          "word": "pilih",
+          "start": 20.577,
+          "end": 20.817
+        },
+        {
+          "word": "nama",
+          "start": 20.865,
+          "end": 21.094
+        },
+        {
+          "word": "agensi",
+          "start": 21.094,
+          "end": 21.647
+        },
+        {
+          "word": "atau",
+          "start": 21.659,
+          "end": 21.971
+        },
+        {
+          "word": "kategori",
+          "start": 22.019,
+          "end": 22.488
+        },
+        {
+          "word": "orang",
+          "start": 22.488,
+          "end": 22.764
+        },
+        {
+          "word": "awam",
+          "start": 22.788,
+          "end": 23.305
+        },
+        {
+          "word": "Kedua",
+          "start": 24.147,
+          "end": 24.531
+        },
+        {
+          "word": "nyatakan",
+          "start": 24.712,
+          "end": 25.048
+        },
+        {
+          "word": "lokasi",
+          "start": 25.072,
+          "end": 25.517
+        },
+        {
+          "word": "dan",
+          "start": 25.529,
+          "end": 25.685
+        },
+        {
+          "word": "aras",
+          "start": 25.685,
+          "end": 26.022
+        },
+        {
+          "word": "kerosakan",
+          "start": 26.034,
+          "end": 26.538
+        },
+        {
+          "word": "secara",
+          "start": 26.55,
+          "end": 26.827
+        },
+        {
+          "word": "tepat",
+          "start": 26.887,
+          "end": 27.26
+        },
+        {
+          "word": "contohnya",
+          "start": 27.524,
+          "end": 27.957
+        },
+        {
+          "word": "Tandas",
+          "start": 27.993,
+          "end": 28.425
+        },
+        {
+          "word": "Lelaki",
+          "start": 28.45,
+          "end": 28.822
+        },
+        {
+          "word": "Tingkat",
+          "start": 28.846,
+          "end": 29.123
+        },
+        {
+          "word": "Sembilan",
+          "start": 29.147,
+          "end": 29.724
+        },
+        {
+          "word": "Ketiga",
+          "start": 30.577,
+          "end": 31.058
+        },
+        {
+          "word": "pilih",
+          "start": 31.322,
+          "end": 31.538
+        },
+        {
+          "word": "kategori",
+          "start": 31.575,
+          "end": 32.031
+        },
+        {
+          "word": "fasiliti",
+          "start": 32.055,
+          "end": 32.572
+        },
+        {
+          "word": "sama",
+          "start": 32.596,
+          "end": 32.8
+        },
+        {
+          "word": "ada",
+          "start": 32.8,
+          "end": 32.969
+        },
+        {
+          "word": "paip",
+          "start": 33.005,
+          "end": 33.329
+        },
+        {
+          "word": "elektrik",
+          "start": 33.51,
+          "end": 34.038
+        },
+        {
+          "word": "penyaman",
+          "start": 34.243,
+          "end": 34.591
+        },
+        {
+          "word": "udara",
+          "start": 34.591,
+          "end": 35.048
+        },
+        {
+          "word": "struktur",
+          "start": 35.325,
+          "end": 35.817
+        },
+        {
+          "word": "atau",
+          "start": 35.853,
+          "end": 36.142
+        },
+        {
+          "word": "lain-lain",
+          "start": 36.19,
+          "end": 36.767
+        },
+        {
+          "word": "Keempat",
+          "start": 37.632,
+          "end": 38.185
+        },
+        {
+          "word": "tuliskan",
+          "start": 38.377,
+          "end": 38.798
+        },
+        {
+          "word": "ringkasan",
+          "start": 38.81,
+          "end": 39.279
+        },
+        {
+          "word": "isu",
+          "start": 39.279,
+          "end": 39.699
+        },
+        {
+          "word": "dan",
+          "start": 39.736,
+          "end": 39.868
+        },
+        {
+          "word": "muat",
+          "start": 39.88,
+          "end": 40.072
+        },
+        {
+          "word": "naik",
+          "start": 40.096,
+          "end": 40.337
+        },
+        {
+          "word": "gambar",
+          "start": 40.361,
+          "end": 40.721
+        },
+        {
+          "word": "bukti",
+          "start": 40.757,
+          "end": 41.082
+        },
+        {
+          "word": "kerosakan",
+          "start": 41.094,
+          "end": 41.635
+        },
+        {
+          "word": "terus",
+          "start": 41.671,
+          "end": 41.995
+        },
+        {
+          "word": "dari",
+          "start": 42.043,
+          "end": 42.308
+        },
+        {
+          "word": "telefon",
+          "start": 42.332,
+          "end": 42.728
+        },
+        {
+          "word": "pintar",
+          "start": 42.74,
+          "end": 43.065
+        },
+        {
+          "word": "anda",
+          "start": 43.077,
+          "end": 43.474
+        },
+        {
+          "word": "Kelima",
+          "start": 44.423,
+          "end": 44.784
+        },
+        {
+          "word": "dan",
+          "start": 44.808,
+          "end": 44.964
+        },
+        {
+          "word": "keenam",
+          "start": 45.012,
+          "end": 45.529
+        },
+        {
+          "word": "masukkan",
+          "start": 45.721,
+          "end": 46.094
+        },
+        {
+          "word": "nombor",
+          "start": 46.13,
+          "end": 46.49
+        },
+        {
+          "word": "telefon",
+          "start": 46.526,
+          "end": 46.983
+        },
+        {
+          "word": "serta",
+          "start": 46.995,
+          "end": 47.272
+        },
+        {
+          "word": "alamat",
+          "start": 47.272,
+          "end": 47.608
+        },
+        {
+          "word": "e-mel",
+          "start": 47.608,
+          "end": 48.053
+        },
+        {
+          "word": "untuk",
+          "start": 48.065,
+          "end": 48.365
+        },
+        {
+          "word": "menerima",
+          "start": 48.389,
+          "end": 48.762
+        },
+        {
+          "word": "kemas",
+          "start": 48.822,
+          "end": 49.159
+        },
+        {
+          "word": "kini",
+          "start": 49.207,
+          "end": 49.447
+        },
+        {
+          "word": "masa",
+          "start": 49.471,
+          "end": 49.736
+        },
+        {
+          "word": "nyata",
+          "start": 49.772,
+          "end": 50.12
+        },
+        {
+          "word": "Keselamatan",
+          "start": 51.07,
+          "end": 51.647
+        },
+        {
+          "word": "data",
+          "start": 51.659,
+          "end": 51.923
+        },
+        {
+          "word": "peribadi",
+          "start": 51.947,
+          "end": 52.356
+        },
+        {
+          "word": "pengguna",
+          "start": 52.38,
+          "end": 52.74
+        },
+        {
+          "word": "juga",
+          "start": 52.788,
+          "end": 53.029
+        },
+        {
+          "word": "terjamin",
+          "start": 53.053,
+          "end": 53.522
+        },
+        {
+          "word": "sepenuhnya",
+          "start": 53.522,
+          "end": 54.026
+        },
+        {
+          "word": "di",
+          "start": 54.062,
+          "end": 54.171
+        },
+        {
+          "word": "bawah",
+          "start": 54.183,
+          "end": 54.483
+        },
+        {
+          "word": "pematuhan",
+          "start": 54.483,
+          "end": 55.012
+        },
+        {
+          "word": "Akta",
+          "start": 55.012,
+          "end": 55.385
+        },
+        {
+          "word": "Perlindungan",
+          "start": 55.421,
+          "end": 56.022
+        },
+        {
+          "word": "Data",
+          "start": 56.034,
+          "end": 56.298
+        },
+        {
+          "word": "Peribadi",
+          "start": 56.322,
+          "end": 56.827
+        },
+        {
+          "word": "PDPA",
+          "start": 57.091,
+          "end": 57.692
+        },
+        {
+          "word": "2010",
+          "start": 57.74,
+          "end": 58.642
+        },
+        {
+          "word": "Tekan",
+          "start": 59.555,
+          "end": 59.844
+        },
+        {
+          "word": "butang",
+          "start": 59.856,
+          "end": 60.204
+        },
+        {
+          "word": "Hantar",
+          "start": 60.216,
+          "end": 60.577
+        },
+        {
+          "word": "Aduan",
+          "start": 60.577,
+          "end": 61.058
+        },
+        {
+          "word": "dan",
+          "start": 61.226,
+          "end": 61.382
+        },
+        {
+          "word": "tiket",
+          "start": 61.418,
+          "end": 61.671
+        },
+        {
+          "word": "digital",
+          "start": 61.683,
+          "end": 62.091
+        },
+        {
+          "word": "unik",
+          "start": 62.103,
+          "end": 62.416
+        },
+        {
+          "word": "seperti",
+          "start": 62.452,
+          "end": 62.837
+        },
+        {
+          "word": "nombor",
+          "start": 62.885,
+          "end": 63.293
+        },
+        {
+          "word": "dua",
+          "start": 63.341,
+          "end": 63.546
+        },
+        {
+          "word": "kosong",
+          "start": 63.582,
+          "end": 63.966
+        },
+        {
+          "word": "dua",
+          "start": 64.014,
+          "end": 64.183
+        },
+        {
+          "word": "enam",
+          "start": 64.183,
+          "end": 64.639
+        },
+        {
+          "word": "satu",
+          "start": 64.904,
+          "end": 65.216
+        },
+        {
+          "word": "tujuh",
+          "start": 65.264,
+          "end": 65.481
+        },
+        {
+          "word": "lapan",
+          "start": 65.493,
+          "end": 65.889
+        },
+        {
+          "word": "terus",
+          "start": 66.07,
+          "end": 66.454
+        },
+        {
+          "word": "dijana",
+          "start": 66.49,
+          "end": 66.983
+        },
+        {
+          "word": "dalam",
+          "start": 67.007,
+          "end": 67.248
+        },
+        {
+          "word": "sekelip",
+          "start": 67.26,
+          "end": 67.596
+        },
+        {
+          "word": "mata",
+          "start": 67.608,
+          "end": 67.957
+        }
+      ]
+    },
+    {
+      "id": "scene_05_langkah2_admin_sla",
+      "title": "Langkah 2: Pusat Kawalan Admin, Meter Odometer SLA & Agihan",
+      "audio_file": "audio_scenes/scene_05_langkah2_admin_sla.mp3",
+      "speech_duration": 66.336,
+      "scene_duration": 67.536,
+      "start_time": 181.836,
+      "end_time": 249.372,
+      "script": "Langkah kedua membawa kita ke nadi inovasi NeXsolve, iaitu Pusat Kawalan Pentadbir. Pegawai fasiliti log masuk menggunakan ID sah untuk mengakses papan pemuka berpusat. Keunikan utama NeXsolve terletak pada penjejak Perjanjian Tahap Perkhidmatan, atau SLA, berbentuk meter odometer visual. Melalui meter ini, pihak pengurusan dapat memantau prestasi pematuhan kesemua tujuh agensi secara langsung — daripada sembilan puluh sembilan peratus hingga seratus peratus pematuhan. Apabila sesuatu tiket dibuka, aliran kemajuan lima peringkat dipaparkan secara jelas bersama tetingkap popup interaktif untuk penyelia. Melalui popup ini, penyelia terus mengagihkan tugasan kepada juruteknik bertugas seperti Faiz Afnan, dan menetapkan gred had masa SLA mengikut tahap kritikal: Keutamaan Tinggi diselesaikan dalam tempoh satu jam, Sederhana dalam dua hari, dan Rendah dalam lima hari. Notifikasi tugasan pula terus dihantar serta-merta melalui e-mel dan pesanan terus WhatsApp kepada juruteknik untuk tindakan segera di tapak.",
+      "tts_text": "Langkah kedua membawa kita ke nadi inovasi Next Solve, iaitu Pusat Kawalan Pentadbir. Pegawai fasiliti log masuk menggunakan ID sah untuk mengakses papan pemuka berpusat. Keunikan utama Next Solve terletak pada penjejak Perjanjian Tahap Perkhidmatan, atau SLA, berbentuk meter odometer visual. Melalui meter ini, pihak pengurusan dapat memantau prestasi pematuhan kesemua tujuh agensi secara langsung — daripada sembilan puluh sembilan peratus hingga seratus peratus pematuhan. Apabila sesuatu tiket dibuka, aliran kemajuan lima peringkat dipaparkan secara jelas bersama tetingkap popup interaktif untuk penyelia. Melalui popup ini, penyelia terus mengagihkan tugasan kepada juruteknik bertugas seperti Faiz Afnan, dan menetapkan gred had masa SLA mengikut tahap kritikal: Keutamaan Tinggi diselesaikan dalam tempoh satu jam, Sederhana dalam dua hari, dan Rendah dalam lima hari. Notifikasi tugasan pula terus dihantar serta-merta melalui e-mel dan pesanan terus WhatsApp kepada juruteknik untuk tindakan segera di tapak.",
+      "words": [
+        {
+          "word": "Langkah",
+          "start": 0.098,
+          "end": 0.531
+        },
+        {
+          "word": "kedua",
+          "start": 0.543,
+          "end": 0.843
+        },
+        {
+          "word": "membawa",
+          "start": 0.855,
+          "end": 1.204
+        },
+        {
+          "word": "kita",
+          "start": 1.252,
+          "end": 1.516
+        },
+        {
+          "word": "ke",
+          "start": 1.552,
+          "end": 1.661
+        },
+        {
+          "word": "nadi",
+          "start": 1.697,
+          "end": 1.937
+        },
+        {
+          "word": "inovasi",
+          "start": 1.937,
+          "end": 2.466
+        },
+        {
+          "word": "NeXsolve",
+          "start": 2.514,
+          "end": 3.163
+        },
+        {
+          "word": "iaitu",
+          "start": 3.391,
+          "end": 3.716
+        },
+        {
+          "word": "Pusat",
+          "start": 3.716,
+          "end": 4.028
+        },
+        {
+          "word": "Kawalan",
+          "start": 4.076,
+          "end": 4.377
+        },
+        {
+          "word": "Pentadbir",
+          "start": 4.401,
+          "end": 4.942
+        },
+        {
+          "word": "Pegawai",
+          "start": 5.853,
+          "end": 6.238
+        },
+        {
+          "word": "fasiliti",
+          "start": 6.274,
+          "end": 6.767
+        },
+        {
+          "word": "log",
+          "start": 6.815,
+          "end": 7.043
+        },
+        {
+          "word": "masuk",
+          "start": 7.067,
+          "end": 7.404
+        },
+        {
+          "word": "menggunakan",
+          "start": 7.404,
+          "end": 7.969
+        },
+        {
+          "word": "ID",
+          "start": 8.005,
+          "end": 8.341
+        },
+        {
+          "word": "sah",
+          "start": 8.377,
+          "end": 8.702
+        },
+        {
+          "word": "untuk",
+          "start": 8.726,
+          "end": 9.026
+        },
+        {
+          "word": "mengakses",
+          "start": 9.038,
+          "end": 9.519
+        },
+        {
+          "word": "papan",
+          "start": 9.543,
+          "end": 9.844
+        },
+        {
+          "word": "pemuka",
+          "start": 9.844,
+          "end": 10.252
+        },
+        {
+          "word": "berpusat",
+          "start": 10.264,
+          "end": 10.841
+        },
+        {
+          "word": "Keunikan",
+          "start": 11.671,
+          "end": 12.163
+        },
+        {
+          "word": "utama",
+          "start": 12.163,
+          "end": 12.524
+        },
+        {
+          "word": "NeXsolve",
+          "start": 12.56,
+          "end": 13.233
+        },
+        {
+          "word": "terletak",
+          "start": 13.245,
+          "end": 13.666
+        },
+        {
+          "word": "pada",
+          "start": 13.678,
+          "end": 13.846
+        },
+        {
+          "word": "penjejak",
+          "start": 13.87,
+          "end": 14.303
+        },
+        {
+          "word": "Perjanjian",
+          "start": 14.327,
+          "end": 14.892
+        },
+        {
+          "word": "Tahap",
+          "start": 14.916,
+          "end": 15.18
+        },
+        {
+          "word": "Perkhidmatan",
+          "start": 15.192,
+          "end": 15.901
+        },
+        {
+          "word": "atau",
+          "start": 16.142,
+          "end": 16.442
+        },
+        {
+          "word": "SLA",
+          "start": 16.478,
+          "end": 17.236
+        },
+        {
+          "word": "berbentuk",
+          "start": 17.524,
+          "end": 17.945
+        },
+        {
+          "word": "meter",
+          "start": 17.957,
+          "end": 18.281
+        },
+        {
+          "word": "odometer",
+          "start": 18.293,
+          "end": 18.834
+        },
+        {
+          "word": "visual",
+          "start": 18.846,
+          "end": 19.387
+        },
+        {
+          "word": "Melalui",
+          "start": 20.312,
+          "end": 20.805
+        },
+        {
+          "word": "meter",
+          "start": 20.829,
+          "end": 21.13
+        },
+        {
+          "word": "ini",
+          "start": 21.142,
+          "end": 21.526
+        },
+        {
+          "word": "pihak",
+          "start": 21.827,
+          "end": 22.091
+        },
+        {
+          "word": "pengurusan",
+          "start": 22.103,
+          "end": 22.608
+        },
+        {
+          "word": "dapat",
+          "start": 22.62,
+          "end": 22.909
+        },
+        {
+          "word": "memantau",
+          "start": 22.945,
+          "end": 23.353
+        },
+        {
+          "word": "prestasi",
+          "start": 23.377,
+          "end": 23.906
+        },
+        {
+          "word": "pematuhan",
+          "start": 23.93,
+          "end": 24.423
+        },
+        {
+          "word": "kesemua",
+          "start": 24.471,
+          "end": 24.868
+        },
+        {
+          "word": "tujuh",
+          "start": 24.94,
+          "end": 25.228
+        },
+        {
+          "word": "agensi",
+          "start": 25.276,
+          "end": 25.829
+        },
+        {
+          "word": "secara",
+          "start": 25.865,
+          "end": 26.154
+        },
+        {
+          "word": "langsung",
+          "start": 26.19,
+          "end": 26.611
+        },
+        {
+          "word": "daripada",
+          "start": 26.839,
+          "end": 27.187
+        },
+        {
+          "word": "sembilan",
+          "start": 27.236,
+          "end": 27.632
+        },
+        {
+          "word": "puluh",
+          "start": 27.644,
+          "end": 27.885
+        },
+        {
+          "word": "sembilan",
+          "start": 27.909,
+          "end": 28.281
+        },
+        {
+          "word": "peratus",
+          "start": 28.317,
+          "end": 28.774
+        },
+        {
+          "word": "hingga",
+          "start": 28.846,
+          "end": 29.111
+        },
+        {
+          "word": "seratus",
+          "start": 29.147,
+          "end": 29.567
+        },
+        {
+          "word": "peratus",
+          "start": 29.591,
+          "end": 30.012
+        },
+        {
+          "word": "pematuhan",
+          "start": 30.024,
+          "end": 30.685
+        },
+        {
+          "word": "Apabila",
+          "start": 31.575,
+          "end": 32.007
+        },
+        {
+          "word": "sesuatu",
+          "start": 32.031,
+          "end": 32.44
+        },
+        {
+          "word": "tiket",
+          "start": 32.476,
+          "end": 32.692
+        },
+        {
+          "word": "dibuka",
+          "start": 32.704,
+          "end": 33.173
+        },
+        {
+          "word": "aliran",
+          "start": 33.438,
+          "end": 33.846
+        },
+        {
+          "word": "kemajuan",
+          "start": 33.906,
+          "end": 34.327
+        },
+        {
+          "word": "lima",
+          "start": 34.327,
+          "end": 34.603
+        },
+        {
+          "word": "peringkat",
+          "start": 34.615,
+          "end": 34.976
+        },
+        {
+          "word": "dipaparkan",
+          "start": 34.988,
+          "end": 35.541
+        },
+        {
+          "word": "secara",
+          "start": 35.553,
+          "end": 35.853
+        },
+        {
+          "word": "jelas",
+          "start": 35.901,
+          "end": 36.298
+        },
+        {
+          "word": "bersama",
+          "start": 36.334,
+          "end": 36.731
+        },
+        {
+          "word": "tetingkap",
+          "start": 36.779,
+          "end": 37.187
+        },
+        {
+          "word": "popup",
+          "start": 37.2,
+          "end": 37.56
+        },
+        {
+          "word": "interaktif",
+          "start": 37.56,
+          "end": 38.197
+        },
+        {
+          "word": "untuk",
+          "start": 38.221,
+          "end": 38.558
+        },
+        {
+          "word": "penyelia",
+          "start": 38.57,
+          "end": 39.099
+        },
+        {
+          "word": "Melalui",
+          "start": 40.036,
+          "end": 40.505
+        },
+        {
+          "word": "popup",
+          "start": 40.529,
+          "end": 40.877
+        },
+        {
+          "word": "ini",
+          "start": 40.889,
+          "end": 41.25
+        },
+        {
+          "word": "penyelia",
+          "start": 41.55,
+          "end": 41.923
+        },
+        {
+          "word": "terus",
+          "start": 41.935,
+          "end": 42.224
+        },
+        {
+          "word": "mengagihkan",
+          "start": 42.248,
+          "end": 42.764
+        },
+        {
+          "word": "tugasan",
+          "start": 42.8,
+          "end": 43.281
+        },
+        {
+          "word": "kepada",
+          "start": 43.329,
+          "end": 43.558
+        },
+        {
+          "word": "juruteknik",
+          "start": 43.63,
+          "end": 44.207
+        },
+        {
+          "word": "bertugas",
+          "start": 44.231,
+          "end": 44.76
+        },
+        {
+          "word": "seperti",
+          "start": 44.832,
+          "end": 45.216
+        },
+        {
+          "word": "Faiz",
+          "start": 45.24,
+          "end": 45.577
+        },
+        {
+          "word": "Afnan",
+          "start": 45.577,
+          "end": 46.106
+        },
+        {
+          "word": "dan",
+          "start": 46.286,
+          "end": 46.502
+        },
+        {
+          "word": "menetapkan",
+          "start": 46.502,
+          "end": 47.019
+        },
+        {
+          "word": "gred",
+          "start": 47.079,
+          "end": 47.332
+        },
+        {
+          "word": "had",
+          "start": 47.344,
+          "end": 47.62
+        },
+        {
+          "word": "masa",
+          "start": 47.632,
+          "end": 47.945
+        },
+        {
+          "word": "SLA",
+          "start": 47.957,
+          "end": 48.714
+        },
+        {
+          "word": "mengikut",
+          "start": 48.762,
+          "end": 49.087
+        },
+        {
+          "word": "tahap",
+          "start": 49.111,
+          "end": 49.387
+        },
+        {
+          "word": "kritikal",
+          "start": 49.423,
+          "end": 49.94
+        },
+        {
+          "word": "Keutamaan",
+          "start": 50.192,
+          "end": 50.793
+        },
+        {
+          "word": "Tinggi",
+          "start": 50.817,
+          "end": 51.154
+        },
+        {
+          "word": "diselesaikan",
+          "start": 51.154,
+          "end": 51.899
+        },
+        {
+          "word": "dalam",
+          "start": 51.911,
+          "end": 52.139
+        },
+        {
+          "word": "tempoh",
+          "start": 52.163,
+          "end": 52.512
+        },
+        {
+          "word": "satu",
+          "start": 52.512,
+          "end": 52.764
+        },
+        {
+          "word": "jam",
+          "start": 52.8,
+          "end": 53.173
+        },
+        {
+          "word": "Sederhana",
+          "start": 53.438,
+          "end": 53.99
+        },
+        {
+          "word": "dalam",
+          "start": 54.014,
+          "end": 54.243
+        },
+        {
+          "word": "dua",
+          "start": 54.279,
+          "end": 54.447
+        },
+        {
+          "word": "hari",
+          "start": 54.471,
+          "end": 54.856
+        },
+        {
+          "word": "dan",
+          "start": 55.12,
+          "end": 55.288
+        },
+        {
+          "word": "Rendah",
+          "start": 55.325,
+          "end": 55.697
+        },
+        {
+          "word": "dalam",
+          "start": 55.733,
+          "end": 55.949
+        },
+        {
+          "word": "lima",
+          "start": 55.962,
+          "end": 56.202
+        },
+        {
+          "word": "hari",
+          "start": 56.226,
+          "end": 56.587
+        },
+        {
+          "word": "Notifikasi",
+          "start": 57.536,
+          "end": 58.269
+        },
+        {
+          "word": "tugasan",
+          "start": 58.281,
+          "end": 58.702
+        },
+        {
+          "word": "pula",
+          "start": 58.726,
+          "end": 58.93
+        },
+        {
+          "word": "terus",
+          "start": 58.942,
+          "end": 59.243
+        },
+        {
+          "word": "dihantar",
+          "start": 59.255,
+          "end": 59.76
+        },
+        {
+          "word": "serta-merta",
+          "start": 59.808,
+          "end": 60.373
+        },
+        {
+          "word": "melalui",
+          "start": 60.397,
+          "end": 60.817
+        },
+        {
+          "word": "e-mel",
+          "start": 60.817,
+          "end": 61.298
+        },
+        {
+          "word": "dan",
+          "start": 61.358,
+          "end": 61.55
+        },
+        {
+          "word": "pesanan",
+          "start": 61.562,
+          "end": 61.971
+        },
+        {
+          "word": "terus",
+          "start": 62.007,
+          "end": 62.272
+        },
+        {
+          "word": "WhatsApp",
+          "start": 62.308,
+          "end": 62.776
+        },
+        {
+          "word": "kepada",
+          "start": 62.825,
+          "end": 63.065
+        },
+        {
+          "word": "juruteknik",
+          "start": 63.125,
+          "end": 63.714
+        },
+        {
+          "word": "untuk",
+          "start": 63.738,
+          "end": 64.026
+        },
+        {
+          "word": "tindakan",
+          "start": 64.062,
+          "end": 64.483
+        },
+        {
+          "word": "segera",
+          "start": 64.495,
+          "end": 64.868
+        },
+        {
+          "word": "di",
+          "start": 64.892,
+          "end": 65.024
+        },
+        {
+          "word": "tapak",
+          "start": 65.036,
+          "end": 65.457
+        }
+      ]
+    },
+    {
+      "id": "scene_06_langkah3_closed_loop_csi",
+      "title": "Langkah 3: Kitaran Tertutup, Bukti Bergambar & Penilaian CSI",
+      "audio_file": "audio_scenes/scene_06_langkah3_closed_loop_csi.mp3",
+      "speech_duration": 53.952,
+      "scene_duration": 55.152,
+      "start_time": 249.372,
+      "end_time": 304.524,
+      "script": "Langkah ketiga memastikan kualiti kerja benar-benar terjamin melalui mekanisme maklum balas kitaran tertutup, atau closed-loop. Sebaik kerja pembaikan selesai di tapak, pasukan pengurusan fasiliti diwajibkan memuat naik ulasan serta gambar bukti fizikal hasil pembaikan ke dalam sistem. Seterusnya, juruteknik penilai mengesahkan kualiti kerja sebelum Eksekutif Fasiliti, Munir Effendy, meluluskan penutupan kes melalui butang Tutup Kes Selesai dan Auto-Emel. Secara automatik, pengadu menerima e-mel makluman siap kerja berserta pautan penilaian satu hingga lima bintang. Setiap bintang yang diberikan disalurkan terus ke dalam Laporan Analisis Indeks Kepuasan Pelanggan, atau CSI — yang kini merekodkan seratus peratus tahap kepuasan positif dengan purata skor empat perpuluhan empat daripada lima bintang merentasi dua ratus dua puluh aduan yang dinilai.",
+      "tts_text": "Langkah ketiga memastikan kualiti kerja benar-benar terjamin melalui mekanisme maklum balas kitaran tertutup, atau closed-loop. Sebaik kerja pembaikan selesai di tapak, pasukan pengurusan fasiliti diwajibkan memuat naik ulasan serta gambar bukti fizikal hasil pembaikan ke dalam sistem. Seterusnya, juruteknik penilai mengesahkan kualiti kerja sebelum Eksekutif Fasiliti, Munir Effendy, meluluskan penutupan kes melalui butang Tutup Kes Selesai dan Auto-Emel. Secara automatik, pengadu menerima e-mel makluman siap kerja berserta pautan penilaian satu hingga lima bintang. Setiap bintang yang diberikan disalurkan terus ke dalam Laporan Analisis Indeks Kepuasan Pelanggan, atau CSI — yang kini merekodkan seratus peratus tahap kepuasan positif dengan purata skor empat perpuluhan empat daripada lima bintang merentasi dua ratus dua puluh aduan yang dinilai.",
+      "words": [
+        {
+          "word": "Langkah",
+          "start": 0.098,
+          "end": 0.555
+        },
+        {
+          "word": "ketiga",
+          "start": 0.567,
+          "end": 0.903
+        },
+        {
+          "word": "memastikan",
+          "start": 0.927,
+          "end": 1.516
+        },
+        {
+          "word": "kualiti",
+          "start": 1.564,
+          "end": 1.913
+        },
+        {
+          "word": "kerja",
+          "start": 1.937,
+          "end": 2.25
+        },
+        {
+          "word": "benar-benar",
+          "start": 2.274,
+          "end": 2.862
+        },
+        {
+          "word": "terjamin",
+          "start": 2.923,
+          "end": 3.391
+        },
+        {
+          "word": "melalui",
+          "start": 3.403,
+          "end": 3.836
+        },
+        {
+          "word": "mekanisme",
+          "start": 3.86,
+          "end": 4.401
+        },
+        {
+          "word": "maklum",
+          "start": 4.413,
+          "end": 4.726
+        },
+        {
+          "word": "balas",
+          "start": 4.737,
+          "end": 5.062
+        },
+        {
+          "word": "kitaran",
+          "start": 5.11,
+          "end": 5.507
+        },
+        {
+          "word": "tertutup",
+          "start": 5.531,
+          "end": 6.011
+        },
+        {
+          "word": "atau",
+          "start": 6.168,
+          "end": 6.468
+        },
+        {
+          "word": "closed-loop",
+          "start": 6.528,
+          "end": 7.057
+        },
+        {
+          "word": "Sebaik",
+          "start": 7.909,
+          "end": 8.281
+        },
+        {
+          "word": "kerja",
+          "start": 8.293,
+          "end": 8.582
+        },
+        {
+          "word": "pembaikan",
+          "start": 8.606,
+          "end": 9.087
+        },
+        {
+          "word": "selesai",
+          "start": 9.099,
+          "end": 9.519
+        },
+        {
+          "word": "di",
+          "start": 9.555,
+          "end": 9.651
+        },
+        {
+          "word": "tapak",
+          "start": 9.663,
+          "end": 10.084
+        },
+        {
+          "word": "pasukan",
+          "start": 10.349,
+          "end": 10.745
+        },
+        {
+          "word": "pengurusan",
+          "start": 10.757,
+          "end": 11.25
+        },
+        {
+          "word": "fasiliti",
+          "start": 11.262,
+          "end": 11.827
+        },
+        {
+          "word": "diwajibkan",
+          "start": 11.851,
+          "end": 12.452
+        },
+        {
+          "word": "memuat",
+          "start": 12.452,
+          "end": 12.74
+        },
+        {
+          "word": "naik",
+          "start": 12.752,
+          "end": 13.017
+        },
+        {
+          "word": "ulasan",
+          "start": 13.017,
+          "end": 13.534
+        },
+        {
+          "word": "serta",
+          "start": 13.558,
+          "end": 13.858
+        },
+        {
+          "word": "gambar",
+          "start": 13.882,
+          "end": 14.267
+        },
+        {
+          "word": "bukti",
+          "start": 14.291,
+          "end": 14.627
+        },
+        {
+          "word": "fizikal",
+          "start": 14.651,
+          "end": 15.108
+        },
+        {
+          "word": "hasil",
+          "start": 15.108,
+          "end": 15.517
+        },
+        {
+          "word": "pembaikan",
+          "start": 15.541,
+          "end": 16.058
+        },
+        {
+          "word": "ke",
+          "start": 16.106,
+          "end": 16.226
+        },
+        {
+          "word": "dalam",
+          "start": 16.238,
+          "end": 16.43
+        },
+        {
+          "word": "sistem",
+          "start": 16.43,
+          "end": 16.959
+        },
+        {
+          "word": "Seterusnya",
+          "start": 17.812,
+          "end": 18.498
+        },
+        {
+          "word": "juruteknik",
+          "start": 18.762,
+          "end": 19.339
+        },
+        {
+          "word": "penilai",
+          "start": 19.363,
+          "end": 19.736
+        },
+        {
+          "word": "mengesahkan",
+          "start": 19.76,
+          "end": 20.337
+        },
+        {
+          "word": "kualiti",
+          "start": 20.385,
+          "end": 20.733
+        },
+        {
+          "word": "kerja",
+          "start": 20.769,
+          "end": 21.094
+        },
+        {
+          "word": "sebelum",
+          "start": 21.13,
+          "end": 21.454
+        },
+        {
+          "word": "Eksekutif",
+          "start": 21.454,
+          "end": 22.055
+        },
+        {
+          "word": "Fasiliti",
+          "start": 22.079,
+          "end": 22.692
+        },
+        {
+          "word": "Munir",
+          "start": 22.993,
+          "end": 23.281
+        },
+        {
+          "word": "Effendy",
+          "start": 23.281,
+          "end": 23.834
+        },
+        {
+          "word": "meluluskan",
+          "start": 24.099,
+          "end": 24.651
+        },
+        {
+          "word": "penutupan",
+          "start": 24.675,
+          "end": 25.18
+        },
+        {
+          "word": "kes",
+          "start": 25.228,
+          "end": 25.577
+        },
+        {
+          "word": "melalui",
+          "start": 25.613,
+          "end": 26.022
+        },
+        {
+          "word": "butang",
+          "start": 26.034,
+          "end": 26.418
+        },
+        {
+          "word": "Tutup",
+          "start": 26.454,
+          "end": 26.767
+        },
+        {
+          "word": "Kes",
+          "start": 26.803,
+          "end": 27.091
+        },
+        {
+          "word": "Selesai",
+          "start": 27.127,
+          "end": 27.62
+        },
+        {
+          "word": "dan",
+          "start": 27.668,
+          "end": 27.837
+        },
+        {
+          "word": "Auto-Emel",
+          "start": 27.837,
+          "end": 28.51
+        },
+        {
+          "word": "Secara",
+          "start": 29.447,
+          "end": 29.808
+        },
+        {
+          "word": "automatik",
+          "start": 29.808,
+          "end": 30.481
+        },
+        {
+          "word": "pengadu",
+          "start": 30.709,
+          "end": 31.058
+        },
+        {
+          "word": "menerima",
+          "start": 31.07,
+          "end": 31.466
+        },
+        {
+          "word": "e-mel",
+          "start": 31.478,
+          "end": 31.887
+        },
+        {
+          "word": "makluman",
+          "start": 31.911,
+          "end": 32.332
+        },
+        {
+          "word": "siap",
+          "start": 32.344,
+          "end": 32.608
+        },
+        {
+          "word": "kerja",
+          "start": 32.644,
+          "end": 32.933
+        },
+        {
+          "word": "berserta",
+          "start": 32.969,
+          "end": 33.413
+        },
+        {
+          "word": "pautan",
+          "start": 33.438,
+          "end": 33.882
+        },
+        {
+          "word": "penilaian",
+          "start": 33.894,
+          "end": 34.459
+        },
+        {
+          "word": "satu",
+          "start": 34.471,
+          "end": 34.82
+        },
+        {
+          "word": "hingga",
+          "start": 34.868,
+          "end": 35.156
+        },
+        {
+          "word": "lima",
+          "start": 35.192,
+          "end": 35.409
+        },
+        {
+          "word": "bintang",
+          "start": 35.421,
+          "end": 35.913
+        },
+        {
+          "word": "Setiap",
+          "start": 36.827,
+          "end": 37.187
+        },
+        {
+          "word": "bintang",
+          "start": 37.2,
+          "end": 37.608
+        },
+        {
+          "word": "yang",
+          "start": 37.62,
+          "end": 37.74
+        },
+        {
+          "word": "diberikan",
+          "start": 37.8,
+          "end": 38.245
+        },
+        {
+          "word": "disalurkan",
+          "start": 38.245,
+          "end": 38.822
+        },
+        {
+          "word": "terus",
+          "start": 38.846,
+          "end": 39.147
+        },
+        {
+          "word": "ke",
+          "start": 39.195,
+          "end": 39.291
+        },
+        {
+          "word": "dalam",
+          "start": 39.303,
+          "end": 39.543
+        },
+        {
+          "word": "Laporan",
+          "start": 39.543,
+          "end": 39.988
+        },
+        {
+          "word": "Analisis",
+          "start": 40.012,
+          "end": 40.553
+        },
+        {
+          "word": "Indeks",
+          "start": 40.553,
+          "end": 40.986
+        },
+        {
+          "word": "Kepuasan",
+          "start": 41.022,
+          "end": 41.418
+        },
+        {
+          "word": "Pelanggan",
+          "start": 41.466,
+          "end": 41.959
+        },
+        {
+          "word": "atau",
+          "start": 42.212,
+          "end": 42.5
+        },
+        {
+          "word": "CSI",
+          "start": 42.56,
+          "end": 43.305
+        },
+        {
+          "word": "yang",
+          "start": 43.618,
+          "end": 43.822
+        },
+        {
+          "word": "kini",
+          "start": 43.846,
+          "end": 44.087
+        },
+        {
+          "word": "merekodkan",
+          "start": 44.111,
+          "end": 44.615
+        },
+        {
+          "word": "seratus",
+          "start": 44.639,
+          "end": 45.012
+        },
+        {
+          "word": "peratus",
+          "start": 45.036,
+          "end": 45.421
+        },
+        {
+          "word": "tahap",
+          "start": 45.421,
+          "end": 45.721
+        },
+        {
+          "word": "kepuasan",
+          "start": 45.757,
+          "end": 46.202
+        },
+        {
+          "word": "positif",
+          "start": 46.214,
+          "end": 46.779
+        },
+        {
+          "word": "dengan",
+          "start": 46.827,
+          "end": 47.055
+        },
+        {
+          "word": "purata",
+          "start": 47.079,
+          "end": 47.392
+        },
+        {
+          "word": "skor",
+          "start": 47.44,
+          "end": 47.788
+        },
+        {
+          "word": "empat",
+          "start": 47.812,
+          "end": 48.173
+        },
+        {
+          "word": "perpuluhan",
+          "start": 48.197,
+          "end": 48.714
+        },
+        {
+          "word": "empat",
+          "start": 48.714,
+          "end": 49.111
+        },
+        {
+          "word": "daripada",
+          "start": 49.123,
+          "end": 49.483
+        },
+        {
+          "word": "lima",
+          "start": 49.531,
+          "end": 49.796
+        },
+        {
+          "word": "bintang",
+          "start": 49.808,
+          "end": 50.18
+        },
+        {
+          "word": "merentasi",
+          "start": 50.18,
+          "end": 50.709
+        },
+        {
+          "word": "dua",
+          "start": 50.709,
+          "end": 50.877
+        },
+        {
+          "word": "ratus",
+          "start": 50.913,
+          "end": 51.25
+        },
+        {
+          "word": "dua",
+          "start": 51.298,
+          "end": 51.502
+        },
+        {
+          "word": "puluh",
+          "start": 51.514,
+          "end": 51.743
+        },
+        {
+          "word": "aduan",
+          "start": 51.815,
+          "end": 52.224
+        },
+        {
+          "word": "yang",
+          "start": 52.236,
+          "end": 52.428
+        },
+        {
+          "word": "dinilai",
+          "start": 52.464,
+          "end": 52.993
+        }
+      ]
+    },
+    {
+      "id": "scene_07_tadbir_urus_pdf_excel",
+      "title": "Tadbir Urus Pintar: Borang PDF Automatik & Eksport Excel 1-Klik",
+      "audio_file": "audio_scenes/scene_07_tadbir_urus_pdf_excel.mp3",
+      "speech_duration": 40.296,
+      "scene_duration": 41.496,
+      "start_time": 304.524,
+      "end_time": 346.02,
+      "script": "Bagaimana pula dengan keperluan audit dan pelaporan pihak pengurusan? NeXsolve menjana borang aduan dan laporan siasatan rasmi dalam format PDF secara automatik bagi memudahkan semakan fizikal dan pengesahan tandatangan apabila diperlukan. Bukan itu sahaja — dengan hanya satu klik, keseluruhan data dieksport ke fail Excel yang lengkap dengan dua paparan utama: Tab pertama memaparkan papan pemuka analisis trend kerosakan bulanan dan kategori merentasi dua ratus dua puluh empat kes yang direkodkan; manakala tab kedua menyenaraikan rekod penuh aduan sebagai jejak audit digital yang seratus peratus telus dan sedia untuk pembentangan pengurusan.",
+      "tts_text": "Bagaimana pula dengan keperluan audit dan pelaporan pihak pengurusan? Next Solve menjana borang aduan dan laporan siasatan rasmi dalam format PDF secara automatik bagi memudahkan semakan fizikal dan pengesahan tandatangan apabila diperlukan. Bukan itu sahaja — dengan hanya satu klik, keseluruhan data dieksport ke fail Excel yang lengkap dengan dua paparan utama: Tab pertama memaparkan papan pemuka analisis trend kerosakan bulanan dan kategori merentasi dua ratus dua puluh empat kes yang direkodkan; manakala tab kedua menyenaraikan rekod penuh aduan sebagai jejak audit digital yang seratus peratus telus dan sedia untuk pembentangan pengurusan.",
+      "words": [
+        {
+          "word": "Bagaimana",
+          "start": 0.098,
+          "end": 0.591
+        },
+        {
+          "word": "pula",
+          "start": 0.603,
+          "end": 0.855
+        },
+        {
+          "word": "dengan",
+          "start": 0.879,
+          "end": 1.06
+        },
+        {
+          "word": "keperluan",
+          "start": 1.12,
+          "end": 1.552
+        },
+        {
+          "word": "audit",
+          "start": 1.564,
+          "end": 1.973
+        },
+        {
+          "word": "dan",
+          "start": 1.973,
+          "end": 2.153
+        },
+        {
+          "word": "pelaporan",
+          "start": 2.165,
+          "end": 2.598
+        },
+        {
+          "word": "pihak",
+          "start": 2.61,
+          "end": 2.899
+        },
+        {
+          "word": "pengurusan",
+          "start": 2.911,
+          "end": 3.524
+        },
+        {
+          "word": "NeXsolve",
+          "start": 4.387,
+          "end": 5.12
+        },
+        {
+          "word": "menjana",
+          "start": 5.144,
+          "end": 5.529
+        },
+        {
+          "word": "borang",
+          "start": 5.541,
+          "end": 5.829
+        },
+        {
+          "word": "aduan",
+          "start": 5.853,
+          "end": 6.262
+        },
+        {
+          "word": "dan",
+          "start": 6.274,
+          "end": 6.406
+        },
+        {
+          "word": "laporan",
+          "start": 6.418,
+          "end": 6.851
+        },
+        {
+          "word": "siasatan",
+          "start": 6.863,
+          "end": 7.344
+        },
+        {
+          "word": "rasmi",
+          "start": 7.356,
+          "end": 7.764
+        },
+        {
+          "word": "dalam",
+          "start": 7.788,
+          "end": 8.029
+        },
+        {
+          "word": "format",
+          "start": 8.041,
+          "end": 8.438
+        },
+        {
+          "word": "PDF",
+          "start": 8.45,
+          "end": 9.05
+        },
+        {
+          "word": "secara",
+          "start": 9.135,
+          "end": 9.447
+        },
+        {
+          "word": "automatik",
+          "start": 9.447,
+          "end": 10.048
+        },
+        {
+          "word": "bagi",
+          "start": 10.096,
+          "end": 10.361
+        },
+        {
+          "word": "memudahkan",
+          "start": 10.385,
+          "end": 10.974
+        },
+        {
+          "word": "semakan",
+          "start": 10.986,
+          "end": 11.406
+        },
+        {
+          "word": "fizikal",
+          "start": 11.43,
+          "end": 11.995
+        },
+        {
+          "word": "dan",
+          "start": 12.067,
+          "end": 12.284
+        },
+        {
+          "word": "pengesahan",
+          "start": 12.284,
+          "end": 12.873
+        },
+        {
+          "word": "tandatangan",
+          "start": 12.885,
+          "end": 13.522
+        },
+        {
+          "word": "apabila",
+          "start": 13.546,
+          "end": 14.026
+        },
+        {
+          "word": "diperlukan",
+          "start": 14.05,
+          "end": 14.712
+        },
+        {
+          "word": "Bukan",
+          "start": 15.601,
+          "end": 15.937
+        },
+        {
+          "word": "itu",
+          "start": 15.938,
+          "end": 16.166
+        },
+        {
+          "word": "sahaja",
+          "start": 16.202,
+          "end": 16.647
+        },
+        {
+          "word": "dengan",
+          "start": 16.803,
+          "end": 17.103
+        },
+        {
+          "word": "hanya",
+          "start": 17.115,
+          "end": 17.404
+        },
+        {
+          "word": "satu",
+          "start": 17.428,
+          "end": 17.704
+        },
+        {
+          "word": "klik",
+          "start": 17.74,
+          "end": 18.113
+        },
+        {
+          "word": "keseluruhan",
+          "start": 18.353,
+          "end": 18.99
+        },
+        {
+          "word": "data",
+          "start": 19.014,
+          "end": 19.291
+        },
+        {
+          "word": "dieksport",
+          "start": 19.339,
+          "end": 19.94
+        },
+        {
+          "word": "ke",
+          "start": 19.964,
+          "end": 20.06
+        },
+        {
+          "word": "fail",
+          "start": 20.096,
+          "end": 20.433
+        },
+        {
+          "word": "Excel",
+          "start": 20.433,
+          "end": 20.925
+        },
+        {
+          "word": "yang",
+          "start": 20.962,
+          "end": 21.13
+        },
+        {
+          "word": "lengkap",
+          "start": 21.154,
+          "end": 21.55
+        },
+        {
+          "word": "dengan",
+          "start": 21.562,
+          "end": 21.803
+        },
+        {
+          "word": "dua",
+          "start": 21.851,
+          "end": 22.031
+        },
+        {
+          "word": "paparan",
+          "start": 22.043,
+          "end": 22.392
+        },
+        {
+          "word": "utama",
+          "start": 22.404,
+          "end": 22.885
+        },
+        {
+          "word": "Tab",
+          "start": 23.161,
+          "end": 23.353
+        },
+        {
+          "word": "pertama",
+          "start": 23.365,
+          "end": 23.81
+        },
+        {
+          "word": "memaparkan",
+          "start": 23.81,
+          "end": 24.387
+        },
+        {
+          "word": "papan",
+          "start": 24.399,
+          "end": 24.736
+        },
+        {
+          "word": "pemuka",
+          "start": 24.736,
+          "end": 25.204
+        },
+        {
+          "word": "analisis",
+          "start": 25.204,
+          "end": 25.841
+        },
+        {
+          "word": "trend",
+          "start": 25.841,
+          "end": 26.154
+        },
+        {
+          "word": "kerosakan",
+          "start": 26.178,
+          "end": 26.707
+        },
+        {
+          "word": "bulanan",
+          "start": 26.719,
+          "end": 27.224
+        },
+        {
+          "word": "dan",
+          "start": 27.248,
+          "end": 27.476
+        },
+        {
+          "word": "kategori",
+          "start": 27.524,
+          "end": 28.041
+        },
+        {
+          "word": "merentasi",
+          "start": 28.065,
+          "end": 28.606
+        },
+        {
+          "word": "dua",
+          "start": 28.618,
+          "end": 28.786
+        },
+        {
+          "word": "ratus",
+          "start": 28.822,
+          "end": 29.171
+        },
+        {
+          "word": "dua",
+          "start": 29.219,
+          "end": 29.423
+        },
+        {
+          "word": "puluh",
+          "start": 29.435,
+          "end": 29.687
+        },
+        {
+          "word": "empat",
+          "start": 29.772,
+          "end": 30.144
+        },
+        {
+          "word": "kes",
+          "start": 30.18,
+          "end": 30.565
+        },
+        {
+          "word": "yang",
+          "start": 30.625,
+          "end": 30.853
+        },
+        {
+          "word": "direkodkan",
+          "start": 30.877,
+          "end": 31.599
+        },
+        {
+          "word": "manakala",
+          "start": 31.815,
+          "end": 32.187
+        },
+        {
+          "word": "tab",
+          "start": 32.248,
+          "end": 32.452
+        },
+        {
+          "word": "kedua",
+          "start": 32.476,
+          "end": 32.752
+        },
+        {
+          "word": "menyenaraikan",
+          "start": 32.776,
+          "end": 33.377
+        },
+        {
+          "word": "rekod",
+          "start": 33.389,
+          "end": 33.702
+        },
+        {
+          "word": "penuh",
+          "start": 33.726,
+          "end": 34.014
+        },
+        {
+          "word": "aduan",
+          "start": 34.026,
+          "end": 34.447
+        },
+        {
+          "word": "sebagai",
+          "start": 34.447,
+          "end": 34.784
+        },
+        {
+          "word": "jejak",
+          "start": 34.832,
+          "end": 35.108
+        },
+        {
+          "word": "audit",
+          "start": 35.108,
+          "end": 35.469
+        },
+        {
+          "word": "digital",
+          "start": 35.469,
+          "end": 35.913
+        },
+        {
+          "word": "yang",
+          "start": 35.974,
+          "end": 36.166
+        },
+        {
+          "word": "seratus",
+          "start": 36.19,
+          "end": 36.55
+        },
+        {
+          "word": "peratus",
+          "start": 36.575,
+          "end": 36.911
+        },
+        {
+          "word": "telus",
+          "start": 36.911,
+          "end": 37.344
+        },
+        {
+          "word": "dan",
+          "start": 37.392,
+          "end": 37.596
+        },
+        {
+          "word": "sedia",
+          "start": 37.596,
+          "end": 37.885
+        },
+        {
+          "word": "untuk",
+          "start": 37.921,
+          "end": 38.209
+        },
+        {
+          "word": "pembentangan",
+          "start": 38.209,
+          "end": 38.786
+        },
+        {
+          "word": "pengurusan",
+          "start": 38.786,
+          "end": 39.411
+        }
+      ]
+    },
+    {
+      "id": "scene_08_impak_outro",
+      "title": "Rumusan Impak, Kelestarian & Penutup",
+      "audio_file": "audio_scenes/scene_08_impak_outro.mp3",
+      "speech_duration": 38.352,
+      "scene_duration": 40.352,
+      "start_time": 346.02,
+      "end_time": 386.372,
+      "script": "Secara keseluruhannya, NeXsolve membuktikan bahawa transformasi digital mampu mempercepat masa tindak balas sehingga sembilan puluh dua perpuluhan tujuh peratus pengurangan tempoh henti, menghapuskan seratus peratus penggunaan kertas selaras agenda ESG serta Matlamat Pembangunan Mampan SDG sembilan dan dua belas, di samping memelihara hak dan keselamatan setiap pengguna ruang awam. Digital. Pantas. Tepat. Layari www.nexsolve.my hari ini. NeXsolve — Inovasi KIK Resolve-X, Suruhanjaya Syarikat Malaysia Negeri Perak.",
+      "tts_text": "Secara keseluruhannya, Next Solve membuktikan bahawa transformasi digital mampu mempercepat masa tindak balas sehingga sembilan puluh dua perpuluhan tujuh peratus pengurangan tempoh henti, menghapuskan seratus peratus penggunaan kertas selaras agenda ESG serta Matlamat Pembangunan Mampan SDG sembilan dan dua belas, di samping memelihara hak dan keselamatan setiap pengguna ruang awam. Digital. Pantas. Tepat. Layari www dot Next Solve dot my hari ini. Next Solve — Inovasi KIK Resolve-X, Suruhanjaya Syarikat Malaysia Negeri Perak.",
+      "words": [
+        {
+          "word": "Secara",
+          "start": 0.098,
+          "end": 0.471
+        },
+        {
+          "word": "keseluruhannya",
+          "start": 0.507,
+          "end": 1.336
+        },
+        {
+          "word": "NeXsolve",
+          "start": 1.516,
+          "end": 2.25
+        },
+        {
+          "word": "membuktikan",
+          "start": 2.262,
+          "end": 2.911
+        },
+        {
+          "word": "bahawa",
+          "start": 2.923,
+          "end": 3.259
+        },
+        {
+          "word": "transformasi",
+          "start": 3.319,
+          "end": 4.101
+        },
+        {
+          "word": "digital",
+          "start": 4.125,
+          "end": 4.533
+        },
+        {
+          "word": "mampu",
+          "start": 4.545,
+          "end": 4.906
+        },
+        {
+          "word": "mempercepat",
+          "start": 4.906,
+          "end": 5.471
+        },
+        {
+          "word": "masa",
+          "start": 5.483,
+          "end": 5.747
+        },
+        {
+          "word": "tindak",
+          "start": 5.819,
+          "end": 6.084
+        },
+        {
+          "word": "balas",
+          "start": 6.084,
+          "end": 6.492
+        },
+        {
+          "word": "sehingga",
+          "start": 6.588,
+          "end": 6.901
+        },
+        {
+          "word": "sembilan",
+          "start": 6.937,
+          "end": 7.346
+        },
+        {
+          "word": "puluh",
+          "start": 7.358,
+          "end": 7.598
+        },
+        {
+          "word": "dua",
+          "start": 7.634,
+          "end": 7.85
+        },
+        {
+          "word": "perpuluhan",
+          "start": 7.862,
+          "end": 8.403
+        },
+        {
+          "word": "tujuh",
+          "start": 8.415,
+          "end": 8.68
+        },
+        {
+          "word": "peratus",
+          "start": 8.704,
+          "end": 9.137
+        },
+        {
+          "word": "pengurangan",
+          "start": 9.161,
+          "end": 9.641
+        },
+        {
+          "word": "tempoh",
+          "start": 9.677,
+          "end": 10.014
+        },
+        {
+          "word": "henti",
+          "start": 10.014,
+          "end": 10.399
+        },
+        {
+          "word": "menghapuskan",
+          "start": 10.675,
+          "end": 11.36
+        },
+        {
+          "word": "seratus",
+          "start": 11.384,
+          "end": 11.805
+        },
+        {
+          "word": "peratus",
+          "start": 11.829,
+          "end": 12.249
+        },
+        {
+          "word": "penggunaan",
+          "start": 12.274,
+          "end": 12.778
+        },
+        {
+          "word": "kertas",
+          "start": 12.814,
+          "end": 13.259
+        },
+        {
+          "word": "selaras",
+          "start": 13.319,
+          "end": 13.764
+        },
+        {
+          "word": "agenda",
+          "start": 13.764,
+          "end": 14.245
+        },
+        {
+          "word": "ESG",
+          "start": 14.269,
+          "end": 15.062
+        },
+        {
+          "word": "serta",
+          "start": 15.122,
+          "end": 15.423
+        },
+        {
+          "word": "Matlamat",
+          "start": 15.435,
+          "end": 15.879
+        },
+        {
+          "word": "Pembangunan",
+          "start": 15.891,
+          "end": 16.444
+        },
+        {
+          "word": "Mampan",
+          "start": 16.444,
+          "end": 16.829
+        },
+        {
+          "word": "SDG",
+          "start": 16.829,
+          "end": 17.418
+        },
+        {
+          "word": "sembilan",
+          "start": 17.454,
+          "end": 17.959
+        },
+        {
+          "word": "dan",
+          "start": 17.959,
+          "end": 18.127
+        },
+        {
+          "word": "dua",
+          "start": 18.163,
+          "end": 18.331
+        },
+        {
+          "word": "belas",
+          "start": 18.343,
+          "end": 18.788
+        },
+        {
+          "word": "di",
+          "start": 19.014,
+          "end": 19.147
+        },
+        {
+          "word": "samping",
+          "start": 19.171,
+          "end": 19.567
+        },
+        {
+          "word": "memelihara",
+          "start": 19.579,
+          "end": 20.096
+        },
+        {
+          "word": "hak",
+          "start": 20.12,
+          "end": 20.421
+        },
+        {
+          "word": "dan",
+          "start": 20.445,
+          "end": 20.625
+        },
+        {
+          "word": "keselamatan",
+          "start": 20.673,
+          "end": 21.274
+        },
+        {
+          "word": "setiap",
+          "start": 21.286,
+          "end": 21.574
+        },
+        {
+          "word": "pengguna",
+          "start": 21.587,
+          "end": 21.971
+        },
+        {
+          "word": "ruang",
+          "start": 22.007,
+          "end": 22.236
+        },
+        {
+          "word": "awam",
+          "start": 22.248,
+          "end": 22.728
+        },
+        {
+          "word": "Digital",
+          "start": 23.57,
+          "end": 24.062
+        },
+        {
+          "word": "Pantas",
+          "start": 24.964,
+          "end": 25.493
+        },
+        {
+          "word": "Tepat",
+          "start": 26.37,
+          "end": 26.755
+        },
+        {
+          "word": "Layari",
+          "start": 27.596,
+          "end": 28.005
+        },
+        {
+          "word": "www.nexsolve.my",
+          "start": 28.029,
+          "end": 30.553
+        },
+        {
+          "word": "hari",
+          "start": 30.589,
+          "end": 30.841
+        },
+        {
+          "word": "ini",
+          "start": 30.841,
+          "end": 31.238
+        },
+        {
+          "word": "NeXsolve",
+          "start": 32.175,
+          "end": 32.885
+        },
+        {
+          "word": "Inovasi",
+          "start": 33.029,
+          "end": 33.546
+        },
+        {
+          "word": "KIK",
+          "start": 33.57,
+          "end": 34.147
+        },
+        {
+          "word": "Resolve-X",
+          "start": 34.195,
+          "end": 35.0
+        },
+        {
+          "word": "Suruhanjaya",
+          "start": 35.288,
+          "end": 35.949
+        },
+        {
+          "word": "Syarikat",
+          "start": 35.986,
+          "end": 36.322
+        },
+        {
+          "word": "Malaysia",
+          "start": 36.346,
+          "end": 36.719
+        },
+        {
+          "word": "Negeri",
+          "start": 36.767,
+          "end": 37.031
+        },
+        {
+          "word": "Perak",
+          "start": 37.055,
+          "end": 37.452
+        }
+      ]
+    }
+  ]
+}

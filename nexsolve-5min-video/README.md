@@ -1,11 +1,11 @@
-# NeXsolve — Video A-hingga-Z (~5 minit, 1920×1080 @ 60fps)
+# NeXsolve — Video A-hingga-Z (1920×1080 @ 60fps, panjang ikut suara latar ≈ 6:26)
 
 ```
 nexsolve-5min-video/
 ├── assets/                 # 24 fail dari Google Drive "Claude Code Hyperframe"
 ├── footage/
-│   ├── video_3.mp4         # Rakaman dron Menara SSM Perak
-│   └── video_2.mov         # B-roll manual & pasukan Resolve-X
+│   ├── video_3.mp4         # Rakaman dron Menara SSM Perak (Drive: Video_3.mp4, 1024x576, 21.7 s)
+│   └── video_2.mp4         # B-roll manual & pasukan Resolve-X (Drive: Video_1.mp4) — tidak di-commit
 ├── music/
 │   └── bgm_corporate.mp3   # (Pilihan) muzik latar korporat 120-128 BPM
 ├── audio_scenes/           # Dijana oleh generate_voiceover.py
@@ -13,6 +13,10 @@ nexsolve-5min-video/
 ```
 
 ## 1. Letak aset
+
+Cara paling mudah: `pip install gdown` kemudian `python fetch_assets.py` (muat turun dari folder
+Google Drive "Claude Code Hyperframe"). Nota: di Drive, `Video_1.mp4` ialah B-roll dan `Video_2.mp4`
+ialah draf 2 minit lama — skrip memetakannya dengan betul.
 
 `assets/` — 24 imej (sambungan `.png`/`.jpg` apa pun boleh, nama tidak sensitif huruf besar/kecil):
 
@@ -34,8 +38,11 @@ python generate_voiceover.py
 
 Output: `audio_scenes/scene_*.mp3`, `audio_scenes/voiceover_master.mp3` dan
 `audio_scenes/voiceover_manifest.json` (masa mula/tamat setiap babak + cap masa setiap perkataan,
-digunakan untuk mengunci animasi pada narasi). Skrip memaparkan durasi setiap babak dan memberi
-amaran jika jumlahnya lari lebih 15 s daripada 5:00.
+digunakan untuk mengunci animasi pada narasi). Skrip memaparkan durasi setiap babak. Panjang video
+mengikut jumlah durasi suara latar (kini 386.4 s ≈ 6:26).
+
+Sebutan: "NeXsolve" disebut **"Next Solve"** (jadual `SEBUTAN` dalam skrip). Ejaan di skrin dan
+dalam manifest kekal NeXsolve.
 
 ## 3. Hantar ke repo
 
