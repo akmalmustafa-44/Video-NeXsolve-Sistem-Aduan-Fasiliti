@@ -1,0 +1,220 @@
+{
+  "positive_global_styles": [
+    "instrumental",
+    "modern corporate tech",
+    "upbeat electronic pop",
+    "120 BPM steady tempo",
+    "catchy recurring synth hook",
+    "polished and premium",
+    "mixed to sit under a voiceover",
+    "Malaysian government innovation showcase"
+  ],
+  "negative_global_styles": [
+    "vocals",
+    "vocal chops",
+    "spoken word",
+    "lo-fi",
+    "heavy metal",
+    "tempo changes",
+    "muddy low end"
+  ],
+  "sections": [
+    {
+      "section_name": "Cold Open Hook",
+      "positive_local_styles": [
+        "airy cinematic synth pad",
+        "catchy plucked synth motif introduced immediately",
+        "soft pulsing 8th-note bass",
+        "gentle riser building anticipation",
+        "drone-shot wonder",
+        "no drums yet, light ticking percussion"
+      ],
+      "negative_local_styles": [
+        "heavy drums",
+        "dark horror",
+        "long silence"
+      ],
+      "duration_ms": 15397,
+      "lines": []
+    },
+    {
+      "section_name": "Brand Reveal Drop",
+      "positive_local_styles": [
+        "beat drops in on the downbeat",
+        "punchy four-on-the-floor kick",
+        "bright full synth chords",
+        "the plucked hook motif played confidently",
+        "uplifting and modern",
+        "short impact hit at the start"
+      ],
+      "negative_local_styles": [
+        "slow build",
+        "ambient",
+        "sad"
+      ],
+      "duration_ms": 12170,
+      "lines": []
+    },
+    {
+      "section_name": "Problem Tension",
+      "positive_local_styles": [
+        "minor key",
+        "filtered muted groove",
+        "tense ticking hi-hats",
+        "low pulsing sub bass",
+        "subtle suspense",
+        "sparse and serious",
+        "leaves space for narration"
+      ],
+      "negative_local_styles": [
+        "happy",
+        "full drums",
+        "busy lead melody",
+        "loud"
+      ],
+      "duration_ms": 19556,
+      "lines": []
+    },
+    {
+      "section_name": "Turn Toward Hope",
+      "positive_local_styles": [
+        "harmony brightens from minor to major",
+        "reverse cymbal swell",
+        "rising arpeggio",
+        "building riser into the next section",
+        "anticipation"
+      ],
+      "negative_local_styles": [
+        "dark",
+        "abrupt stop",
+        "drop"
+      ],
+      "duration_ms": 8825,
+      "lines": []
+    },
+    {
+      "section_name": "Solution Lift",
+      "positive_local_styles": [
+        "bright major key",
+        "light groove returns",
+        "marimba and pluck arpeggios",
+        "warm pads",
+        "optimistic, flexible, airy",
+        "steady momentum"
+      ],
+      "negative_local_styles": [
+        "aggressive",
+        "heavy bass drop",
+        "dense"
+      ],
+      "duration_ms": 35016,
+      "lines": []
+    },
+    {
+      "section_name": "Step One Driving Groove",
+      "positive_local_styles": [
+        "upbeat driving groove",
+        "tight claps on 2 and 4",
+        "bouncy bassline",
+        "playful plucks and mallets",
+        "catchy hook motif returns",
+        "energetic but not cluttered, sits under voiceover"
+      ],
+      "negative_local_styles": [
+        "vocals",
+        "distorted guitars",
+        "breakdown"
+      ],
+      "duration_ms": 53720,
+      "lines": []
+    },
+    {
+      "section_name": "Step Two Tech Pulse",
+      "positive_local_styles": [
+        "futuristic tech pulse",
+        "sequenced 16th-note synth arpeggio",
+        "sidechained pads",
+        "crisp electronic percussion",
+        "dashboard and data vibe",
+        "confident momentum"
+      ],
+      "negative_local_styles": [
+        "slow",
+        "orchestral",
+        "ambient drone"
+      ],
+      "duration_ms": 48704,
+      "lines": []
+    },
+    {
+      "section_name": "Step Three Warm Momentum",
+      "positive_local_styles": [
+        "warm satisfying groove",
+        "soft piano chords layered with plucks",
+        "rewarding, quality and trust feeling",
+        "steady kick and shaker",
+        "positive lift every 8 bars"
+      ],
+      "negative_local_styles": [
+        "tense",
+        "dark",
+        "harsh"
+      ],
+      "duration_ms": 41729,
+      "lines": []
+    },
+    {
+      "section_name": "Governance Focus",
+      "positive_local_styles": [
+        "focused minimal groove",
+        "tight rimshots",
+        "clean bass pulse",
+        "precise and professional",
+        "subtle build toward the finale",
+        "light ticking percussion"
+      ],
+      "negative_local_styles": [
+        "big drop",
+        "loud",
+        "busy melody"
+      ],
+      "duration_ms": 31463,
+      "lines": []
+    },
+    {
+      "section_name": "Impact Build",
+      "positive_local_styles": [
+        "anthemic build",
+        "bigger chord voicings",
+        "snare roll building",
+        "rising energy",
+        "inspiring and proud",
+        "the hook motif in a higher octave"
+      ],
+      "negative_local_styles": [
+        "sparse",
+        "sad",
+        "quiet"
+      ],
+      "duration_ms": 17476,
+      "lines": []
+    },
+    {
+      "section_name": "Triumphant Finale and Button",
+      "positive_local_styles": [
+        "three bold stabs then full triumphant groove",
+        "peak energy",
+        "heroic bright synth brass",
+        "final hook reprise",
+        "clean confident ending hit with short tail"
+      ],
+      "negative_local_styles": [
+        "fade out too early",
+        "dark ending",
+        "abrupt cut"
+      ],
+      "duration_ms": 13285,
+      "lines": []
+    }
+  ]
+}

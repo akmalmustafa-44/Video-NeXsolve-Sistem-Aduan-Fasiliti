@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
-"""Campuran audio NeXsolve (sintesis penuh, tiada sampel pihak ketiga):
+"""Campuran audio NeXsolve:
 
-  1. SFX UI disintesis (whoosh, klik, pop, ping, loceng bintang, dentuman, riser, tik)
-     dan diletakkan tepat pada masa perkataan dalam audio_scenes/voiceover_manifest.json.
-  2. BGM korporat-teknologi 124 BPM disintesis (pad, pluck arpeggio, bass, kick, hi-hat)
-     dengan susunan ikut babak.
+  1. SFX diletakkan tepat pada masa perkataan dalam audio_scenes/voiceover_manifest.json.
+     Whoosh, impak, riser dan kilauan guna sampel ElevenLabs dalam assets/sfx/ jika ada;
+     klik UI, tik, pop, ping dan loceng disintesis.
+  2. BGM: lagu ElevenLabs (music/nexsolve_bgm_el_v1.mp3, seksyen ikut babak — lihat
+     tools/music_plan.py). Jika fail tiada, BGM korporat 124 BPM disintesis sebagai sandaran.
   3. ffmpeg: VO dinormalkan, BGM di-duck dengan sidechaincompress (dikawal VO),
      dicampur bersama SFX, kemudian loudnorm dua laluan ke -14 LUFS / -1.5 dBTP.
 
@@ -184,6 +185,57 @@ def db(v):
     return 10 ** (v / 20)
 
 
+# ------------------------------------------------------------------ sampel ElevenLabs (jika ada)
+SFX_DIR = ROOT / 'assets/sfx'
+
+
+def decode(path):
+    raw = subprocess.check_output(['ffmpeg', '-v', 'error', '-i', str(path), '-ac', '2', '-ar', str(SR),
+                                   '-f', 'f32le', '-'])
+    return np.frombuffer(raw, dtype=np.float32).reshape(-1, 2).astype(float)
+
+
+def sample(name):
+    p = SFX_DIR / f'{name}.mp3'
+    if not p.exists():
+        return None
+    x = decode(p)
+    pk = np.max(np.abs(x)) + 1e-9
+    on = np.argmax(np.max(np.abs(x), 1) > pk * 0.01)          # buang senyap di depan
+    x = x[max(0, on - int(0.002 * SR)):] / pk
+    nf = int(0.01 * SR)
+    x[-nf:] *= np.linspace(1, 0, nf)[:, None]
+    return x
+
+
+_S = {k: sample(k) for k in ('whoosh_fast', 'whoosh_deep', 'impact', 'riser', 'sparkle')}
+_synth_boom, _synth_riser, _synth_shimmer = boom, riser, shimmer
+
+
+def boom(level=1.0):
+    return _S['impact'] * level if _S['impact'] is not None else _synth_boom(level)
+
+
+def riser(dur=1.2, level=1.0):
+    x = _S['riser']
+    if x is None:
+        return _synth_riser(dur, level)
+    x = x[-int(dur * SR):].copy()                              # puncak riser di hujung
+    nf = int(0.15 * SR)
+    x[:nf] *= np.linspace(0, 1, nf)[:, None]
+    return x * level
+
+
+def shimmer(level=1.0, dur=1.0):
+    x = _S['sparkle']
+    if x is None:
+        return _synth_shimmer(level, dur)
+    x = x[:int(dur * SR)].copy()
+    nf = int(0.12 * SR)
+    x[-nf:] *= np.linspace(1, 0, nf)[:, None]
+    return x * level
+
+
 # ------------------------------------------------------------------ peletakan SFX
 sfx = np.zeros((N, 2))
 
@@ -204,9 +256,9 @@ def typing(t0, t1, nchar, gain=-30):
         put(t0 + (t1 - t0) * k / max(1, nchar), tick(1.0, 2600 + (k % 3) * 500), gain + (k % 2) * -2)
 
 
-W = whoosh(0.5)
-WL = whoosh(0.4, 400, 6000)
-WD = whoosh(0.7, 150, 2500, pan_sweep=False, peak=0.5)
+W = _S['whoosh_fast'] if _S['whoosh_fast'] is not None else whoosh(0.5)
+WL = whoosh(0.4, 400, 6000)          # whoosh ringan (kerap) kekal sintesis supaya tidak berulang-ulang
+WD = _S['whoosh_deep'] if _S['whoosh_deep'] is not None else whoosh(0.7, 150, 2500, pan_sweep=False, peak=0.5)
 
 # Peralihan sebat (sempadan babak 1>2, 3>4, 5>6, 6>7, 7>8)
 for i in (1, 3, 5, 6, 7):
@@ -334,103 +386,111 @@ typing(b(7, 'www'), b(7, 'www') + 1.1, 15, -32)
 put(b(7, 'NeXsolve', 1) - 0.2, bell(784), -24)
 
 # ------------------------------------------------------------------ BGM 124 BPM
-BPM = 124
-BEAT = 60 / BPM
-BAR = 4 * BEAT
-bgm = np.zeros((N, 2))
-A4 = 440.0
+BGM_FILE = ROOT / 'music/nexsolve_bgm_el_v1.mp3'
+if BGM_FILE.exists():
+    bgm = np.zeros((N, 2))
+    _m = decode(BGM_FILE)[:N]
+    bgm[:len(_m)] = _m
+    tt = np.arange(N) / SR
+    bgm *= np.clip((TOTAL - tt) / 1.0, 0, 1)[:, None]   # pudar seiring kad hitam
+else:
+    BPM = 124
+    BEAT = 60 / BPM
+    BAR = 4 * BEAT
+    bgm = np.zeros((N, 2))
+    A4 = 440.0
 
 
-def hz(m):
-    return A4 * 2 ** ((m - 69) / 12)
+    def hz(m):
+        return A4 * 2 ** ((m - 69) / 12)
 
 
-# Am - F - C - G (i - VI - III - VII), suara pad dalam oktaf tengah
-CHORDS = [[57, 60, 64, 67], [53, 57, 60, 64], [55, 60, 64, 67], [55, 59, 62, 67]]
-ROOTS = [45, 41, 48, 43]
+    # Am - F - C - G (i - VI - III - VII), suara pad dalam oktaf tengah
+    CHORDS = [[57, 60, 64, 67], [53, 57, 60, 64], [55, 60, 64, 67], [55, 59, 62, 67]]
+    ROOTS = [45, 41, 48, 43]
 
 
-def auto(points):
-    """Automasi linear sepanjang garis masa: [(masa, nilai), ...] -> fungsi t -> nilai."""
-    ts = np.array([p[0] for p in points]); vs = np.array([p[1] for p in points])
-    return lambda t: np.interp(t, ts, vs)
+    def auto(points):
+        """Automasi linear sepanjang garis masa: [(masa, nilai), ...] -> fungsi t -> nilai."""
+        ts = np.array([p[0] for p in points]); vs = np.array([p[1] for p in points])
+        return lambda t: np.interp(t, ts, vs)
 
 
-# Susunan ikut babak (0..1)
-PAD = auto([(0, .55), (S(1), .5), (S(2), .55), (S(7) + 17, .7), (E(7) - 2, .6), (E(7), 0)])
-PLUCK = auto([(0, 0), (HERO - 0.5, 0), (HERO, .55), (S(1) - .5, .5), (S(1), .15), (S(2) - 1, .15), (S(2), .6), (S(7) + 17, .7), (E(7) - 1.5, .4), (E(7), 0)])
-BASS = auto([(0, 0), (HERO, 0), (HERO + .5, .5), (S(1), .55), (S(2), .7), (E(7) - 3, .6), (E(7) - 1, 0)])
-KICK = auto([(0, 0), (S(2) - .3, 0), (S(2), .8), (S(4), .85), (S(5), .8), (S(7) + 17.2, .9), (S(7) + 21, .0), (E(7), 0)])
-HAT = auto([(0, 0), (S(2) - .3, 0), (S(2), .5), (S(7) + 17.2, .6), (S(7) + 21, 0), (E(7), 0)])
+    # Susunan ikut babak (0..1)
+    PAD = auto([(0, .55), (S(1), .5), (S(2), .55), (S(7) + 17, .7), (E(7) - 2, .6), (E(7), 0)])
+    PLUCK = auto([(0, 0), (HERO - 0.5, 0), (HERO, .55), (S(1) - .5, .5), (S(1), .15), (S(2) - 1, .15), (S(2), .6), (S(7) + 17, .7), (E(7) - 1.5, .4), (E(7), 0)])
+    BASS = auto([(0, 0), (HERO, 0), (HERO + .5, .5), (S(1), .55), (S(2), .7), (E(7) - 3, .6), (E(7) - 1, 0)])
+    KICK = auto([(0, 0), (S(2) - .3, 0), (S(2), .8), (S(4), .85), (S(5), .8), (S(7) + 17.2, .9), (S(7) + 21, .0), (E(7), 0)])
+    HAT = auto([(0, 0), (S(2) - .3, 0), (S(2), .5), (S(7) + 17.2, .6), (S(7) + 21, 0), (E(7), 0)])
 
-nbars = int(np.ceil((TOTAL + 1) / BAR))
-for bi in range(nbars):
-    t0 = bi * BAR
-    ci = bi % 4
-    # pad: 4 suara, harmonik terhad (lembut), serangan/lepasan bertindih
-    n = int((BAR + 0.8) * SR)
-    tt = np.arange(n) / SR
-    env = np.minimum(1, tt / 0.35) * np.where(tt < BAR, 1, np.exp(-(tt - BAR) / 0.25))
-    padv = np.zeros(n)
-    for m in CHORDS[ci]:
-        f = hz(m)
-        for h, a in ((1, 1.0), (2, 0.32), (3, 0.14), (4, 0.06)):
-            padv += a * np.sin(2 * np.pi * f * h * tt + h) * (1 + 0.003 * np.sin(2 * np.pi * 0.3 * tt))
-    padv *= env / 4
-    st = int(t0 * SR); en = min(N, st + n)
-    g = PAD(t0) * 0.16
-    bgm[st:en, 0] += padv[: en - st] * g
-    bgm[st:en, 1] += padv[: en - st] * g * 0.92
-    # bass: lapan-not punca, deraian pendek
-    for k in range(8):
-        ts = t0 + k * BEAT / 2
-        if ts >= TOTAL:
-            break
-        m = ROOTS[ci] - (0 if k % 2 == 0 else -12)
-        tn = tone(hz(m), BEAT / 2, 0.11, partials=((1, 1.0), (2, 0.35), (3, 0.1)))
-        s2 = int(ts * SR); e2 = min(N, s2 + len(tn))
-        bgm[s2:e2] += np.stack([tn, tn], 1)[: e2 - s2] * BASS(ts) * 0.13
-    # pluck arpeggio 16-not
-    arp = CHORDS[ci] + [CHORDS[ci][1] + 12, CHORDS[ci][2] + 12, CHORDS[ci][3] + 12, CHORDS[ci][2] + 12]
-    for k in range(16):
-        ts = t0 + k * BEAT / 4
-        if ts >= TOTAL:
-            break
-        m = arp[(k * 3) % len(arp)] + 12
-        tn = tone(hz(m), 0.3, 0.07, partials=((1, 1.0), (2, 0.4), (3, 0.12)))
-        pan = 0.35 * (1 if k % 2 else -1)
-        s2 = int(ts * SR); e2 = min(N, s2 + len(tn))
-        gl = PLUCK(ts) * 0.07 * (1.0 if k % 4 == 0 else 0.7)
-        bgm[s2:e2, 0] += tn[: e2 - s2] * gl * (1 - pan)
-        bgm[s2:e2, 1] += tn[: e2 - s2] * gl * (1 + pan)
-    # kick + hi-hat
-    for k in range(4):
-        ts = t0 + k * BEAT
-        if ts >= TOTAL:
-            break
-        kv = KICK(ts)
-        if kv > 0.01:
-            nk = int(0.3 * SR); tk = np.arange(nk) / SR
-            f = 48 + 90 * np.exp(-tk / 0.035)
-            kx = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(nk, 0.12)
-            s2 = int(ts * SR); e2 = min(N, s2 + nk)
-            bgm[s2:e2] += np.stack([kx, kx], 1)[: e2 - s2] * kv * 0.32
-        hv = HAT(ts + BEAT / 2)
-        if hv > 0.01:
-            nh = int(0.06 * SR)
-            hx = hp(rng.standard_normal(nh), 7000) * env_exp(nh, 0.012)
-            s2 = int((ts + BEAT / 2) * SR); e2 = min(N, s2 + nh)
-            bgm[s2:e2, 0] += hx[: e2 - s2] * hv * 0.05
-            bgm[s2:e2, 1] += hx[: e2 - s2] * hv * 0.06
+    nbars = int(np.ceil((TOTAL + 1) / BAR))
+    for bi in range(nbars):
+        t0 = bi * BAR
+        ci = bi % 4
+        # pad: 4 suara, harmonik terhad (lembut), serangan/lepasan bertindih
+        n = int((BAR + 0.8) * SR)
+        tt = np.arange(n) / SR
+        env = np.minimum(1, tt / 0.35) * np.where(tt < BAR, 1, np.exp(-(tt - BAR) / 0.25))
+        padv = np.zeros(n)
+        for m in CHORDS[ci]:
+            f = hz(m)
+            for h, a in ((1, 1.0), (2, 0.32), (3, 0.14), (4, 0.06)):
+                padv += a * np.sin(2 * np.pi * f * h * tt + h) * (1 + 0.003 * np.sin(2 * np.pi * 0.3 * tt))
+        padv *= env / 4
+        st = int(t0 * SR); en = min(N, st + n)
+        g = PAD(t0) * 0.16
+        bgm[st:en, 0] += padv[: en - st] * g
+        bgm[st:en, 1] += padv[: en - st] * g * 0.92
+        # bass: lapan-not punca, deraian pendek
+        for k in range(8):
+            ts = t0 + k * BEAT / 2
+            if ts >= TOTAL:
+                break
+            m = ROOTS[ci] - (0 if k % 2 == 0 else -12)
+            tn = tone(hz(m), BEAT / 2, 0.11, partials=((1, 1.0), (2, 0.35), (3, 0.1)))
+            s2 = int(ts * SR); e2 = min(N, s2 + len(tn))
+            bgm[s2:e2] += np.stack([tn, tn], 1)[: e2 - s2] * BASS(ts) * 0.13
+        # pluck arpeggio 16-not
+        arp = CHORDS[ci] + [CHORDS[ci][1] + 12, CHORDS[ci][2] + 12, CHORDS[ci][3] + 12, CHORDS[ci][2] + 12]
+        for k in range(16):
+            ts = t0 + k * BEAT / 4
+            if ts >= TOTAL:
+                break
+            m = arp[(k * 3) % len(arp)] + 12
+            tn = tone(hz(m), 0.3, 0.07, partials=((1, 1.0), (2, 0.4), (3, 0.12)))
+            pan = 0.35 * (1 if k % 2 else -1)
+            s2 = int(ts * SR); e2 = min(N, s2 + len(tn))
+            gl = PLUCK(ts) * 0.07 * (1.0 if k % 4 == 0 else 0.7)
+            bgm[s2:e2, 0] += tn[: e2 - s2] * gl * (1 - pan)
+            bgm[s2:e2, 1] += tn[: e2 - s2] * gl * (1 + pan)
+        # kick + hi-hat
+        for k in range(4):
+            ts = t0 + k * BEAT
+            if ts >= TOTAL:
+                break
+            kv = KICK(ts)
+            if kv > 0.01:
+                nk = int(0.3 * SR); tk = np.arange(nk) / SR
+                f = 48 + 90 * np.exp(-tk / 0.035)
+                kx = np.sin(2 * np.pi * np.cumsum(f) / SR) * env_exp(nk, 0.12)
+                s2 = int(ts * SR); e2 = min(N, s2 + nk)
+                bgm[s2:e2] += np.stack([kx, kx], 1)[: e2 - s2] * kv * 0.32
+            hv = HAT(ts + BEAT / 2)
+            if hv > 0.01:
+                nh = int(0.06 * SR)
+                hx = hp(rng.standard_normal(nh), 7000) * env_exp(nh, 0.012)
+                s2 = int((ts + BEAT / 2) * SR); e2 = min(N, s2 + nh)
+                bgm[s2:e2, 0] += hx[: e2 - s2] * hv * 0.05
+                bgm[s2:e2, 1] += hx[: e2 - s2] * hv * 0.06
 
-# pengepam lembut seiring kick (gaya sidechain dalaman)
-tt = np.arange(N) / SR
-pump = 1 - 0.18 * np.exp(-((tt % BEAT) / 0.09)) * KICK(tt)
-bgm *= pump[:, None]
-# pudar akhir seiring kad hitam
-fade = np.clip((TOTAL - tt) / 1.2, 0, 1)
-bgm *= fade[:, None]
-bgm = lp(bgm.T, 11000).T
+    # pengepam lembut seiring kick (gaya sidechain dalaman)
+    tt = np.arange(N) / SR
+    pump = 1 - 0.18 * np.exp(-((tt % BEAT) / 0.09)) * KICK(tt)
+    bgm *= pump[:, None]
+    # pudar akhir seiring kad hitam
+    fade = np.clip((TOTAL - tt) / 1.2, 0, 1)
+    bgm *= fade[:, None]
+    bgm = lp(bgm.T, 11000).T
 
 
 # ------------------------------------------------------------------ tulis stem + ffmpeg
@@ -451,11 +511,13 @@ write_wav(OUT / 'bgm.wav', bgm)
 print('stem ditulis:', OUT / 'sfx.wav', OUT / 'bgm.wav')
 
 VO = ROOT / 'audio_scenes/voiceover_master.mp3'
+# Lagu ElevenLabs: muzik ~17 dB di bawah suara semasa VO, naik ke ~-20 LUFS di jeda (diukur).
+BG_I, SC_THR, SC_RATIO = (-20, 0.025, 5) if BGM_FILE.exists() else (-24, 0.015, 6)
 # BGM: aras asas ~ -24 LUFS; sidechain menekan ~8 dB semasa VO (ruang muzik naik semasa jeda/penutup)
 graph = (
     f"[0:a]aresample={SR},aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-2:LRA=9,asplit=2[vo][key];"
-    f"[2:a]loudnorm=I=-24:TP=-6:LRA=12[bg];"
-    f"[bg][key]sidechaincompress=threshold=0.015:ratio=6:attack=25:release=450:makeup=1[duck];"
+    f"[2:a]loudnorm=I={BG_I}:TP=-6:LRA=12[bg];"
+    f"[bg][key]sidechaincompress=threshold={SC_THR}:ratio={SC_RATIO}:attack=20:release=420:makeup=1[duck];"
     f"[1:a]volume=0dB[fx];"
     f"[vo][fx][duck]amix=inputs=3:normalize=0:duration=longest[mix]"
 )

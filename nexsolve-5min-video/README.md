@@ -27,22 +27,36 @@ ialah draf 2 minit lama — skrip memetakannya dengan betul.
 | Admin | `Login User ID`, `Admin Dashboard NeXsolve`, `Progress Flow Status Aduan`, `Agih Tugasan ke Juruteknik`, `Agih Tugasan ke Juruteknik (Identify SLA)`, `Bukti Pembaikan Facilities Management`, `Kelulusan Penutupan Kes` |
 | Laporan | `Cetak Borang Aduan`, `Laporan Analisis Indeks Kepuasan Pelanggan (CSI)`, `Excel File 1st Tab`, `Excel File 2nd Tab Rekod Senarai Aduan Kerosakan Penuh` |
 
-## 2. Jana suara latar (di komputer anda)
+## 2. Jana suara latar
 
 Perlu Python 3.10+ dan `ffmpeg`/`ffprobe` dalam PATH.
 
+**Suara semasa: ElevenLabs — "Daud M - Malay Influencer"** (`dNnVzcebCLVAswzGKvfO`,
+Eleven Multilingual v2, speed 1.10). Skrip guna endpoint `/with-timestamps`, jadi setiap perkataan
+ada cap masa untuk mengunci animasi dan kapsyen.
+
 ```bash
-pip install edge-tts requests
-python generate_voiceover.py
+pip install requests numpy
+ELEVENLABS_API_KEY=sk_... ELEVENLABS_SPEED=1.1 ELEVENLABS_STYLE=0.2 python generate_voiceover.py
 ```
 
-Output: `audio_scenes/scene_*.mp3`, `audio_scenes/voiceover_master.mp3` dan
-`audio_scenes/voiceover_manifest.json` (masa mula/tamat setiap babak + cap masa setiap perkataan,
-digunakan untuk mengunci animasi pada narasi). Skrip memaparkan durasi setiap babak dan memberi amaran
-jika jumlahnya lari lebih 15 s daripada 5:00. Kini: 300.5 s (naskhah 635 perkataan, RATE +15%).
+```bash
+python3 tools/vo_tighten.py
+```
 
-Sebutan: "NeXsolve" disebut **"Next Solve"** (jadual `SEBUTAN` dalam skrip). Ejaan di skrin dan
-dalam manifest kekal NeXsolve.
+`vo_tighten.py` memendekkan jeda yang terlalu panjang (≤0.50 s selepas ayat, ≤0.36 s selepas koma,
+≤0.28 s di tengah frasa; jeda dramatik selepas "NeXsolve" di babak 1 dikekalkan 0.85 s) dan
+menaikkan tempo sedikit (kini ×1.02) supaya jumlah kekal bawah 5 minit. Kini: **297.3 s**.
+Audio asal ElevenLabs disimpan dalam `audio_scenes/raw_elevenlabs/` supaya skrip boleh diulang tanpa menjana semula.
+
+Tanpa `ELEVENLABS_API_KEY`, skrip guna edge-tts percuma (`ms-MY-OsmanNeural`). Naskhah sedia tampal
+untuk laman ElevenLabs: `VOICEOVER_ELEVENLABS.md`.
+
+Output: `audio_scenes/scene_*.mp3`, `audio_scenes/voiceover_master.mp3` dan
+`audio_scenes/voiceover_manifest.json` (masa mula/tamat setiap babak + cap masa setiap perkataan).
+
+Sebutan: "NeXsolve" disebut **"Next Solve"** dan "2010" disebut "dua ribu sepuluh" (jadual `SEBUTAN`).
+Ejaan di skrin dan dalam manifest kekal NeXsolve / 2010.
 
 ## 3. Hantar ke repo
 
@@ -85,7 +99,18 @@ node src/render.mjs --still 21.5,74.1,167.3,236.0 --out renders/previews
 node src/render.mjs --video renders/video_only.mp4 --fps 60
 ```
 
-Audio (SFX + BGM 124 BPM disintesis, sidechain ducking, loudnorm -14 LUFS / -1.5 dBTP):
+Muzik: lagu instrumental ElevenLabs Music (`music/nexsolve_bgm_el_v1.mp3`). Setiap seksyen lagu
+bermula tepat pada sempadan babak / beat narasi (hook di awal, *drop* pada "NeXsolve", ketegangan di
+babak masalah, klimaks pada "Digital. Pantas. Tepat."). Pelan dijana daripada manifest:
+
+```bash
+python3 tools/music_plan.py
+```
+
+Kesan bunyi sinematik (whoosh, impak, riser, kilauan) dijana dengan ElevenLabs Sound Effects dalam
+`assets/sfx/`; klik UI, menaip dan loceng disintesis. Jika ada perubahan masa VO, jana semula pelan dan
+lagu, kemudian campur (sidechain ducking: muzik ~17 dB di bawah suara, naik semula di jeda;
+loudnorm -14 LUFS / -1.5 dBTP):
 
 ```bash
 python3 tools/audio_mix.py
