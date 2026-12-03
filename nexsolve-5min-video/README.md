@@ -58,3 +58,42 @@ ffmpeg -i video_2_asal.mov -vf scale=1920:-2 -c:v libx264 -crf 20 -an footage/vi
 ```
 
 (Jangan potong `video_2` — storyboard merujuk masa asal 00:25–00:44 dan 00:52–01:08.)
+
+## 4. Bina video (render deterministik 1080p60)
+
+Prasyarat: Node + Playwright (Chromium), ffmpeg, Python 3 dengan `numpy`, `scipy`, `Pillow`.
+
+```bash
+python3 tools/prep_assets.py
+```
+
+```bash
+ffmpeg -i footage/video_3.mp4 -vf "scale=1920:1080:flags=lanczos,unsharp=5:5:0.55:5:5:0" -q:v 2 cache/frames/drone/%04d.jpg
+```
+
+```bash
+G="scale=1920:1080:flags=lanczos,eq=contrast=1.06:saturation=1.04,unsharp=5:5:0.4:5:5:0"; mkdir -p cache/frames/brollA cache/frames/brollB && ffmpeg -ss 26.3 -t 18 -i footage/video_2.mp4 -an -vf "$G" -q:v 3 cache/frames/brollA/%04d.jpg && ffmpeg -ss 52.0 -t 4.2 -i footage/video_2.mp4 -an -vf "$G" -q:v 3 cache/frames/brollB/%04d.jpg
+```
+
+Imej pratonton (contoh) dan video penuh:
+
+```bash
+node src/render.mjs --still 21.5,74.1,167.3,236.0 --out renders/previews
+```
+
+```bash
+node src/render.mjs --video renders/video_only.mp4 --fps 60
+```
+
+Audio (SFX + BGM 124 BPM disintesis, sidechain ducking, loudnorm -14 LUFS / -1.5 dBTP):
+
+```bash
+python3 tools/audio_mix.py
+```
+
+```bash
+ffmpeg -i renders/video_only.mp4 -i audio_mix/mix_final.wav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 320k -movflags +faststart -shortest NeXsolve_A_to_Z_5Min_1080p60.mp4
+```
+
+Data peribadi pengadu (telefon/e-mel) dalam tangkapan skrin papan pemuka, PDF dan Excel dikaburkan
+secara lalai (`BLUR_PII = true` dalam `src/lib.js`). Babak dibina dalam `src/scenes/act1.js` … `act8.js`.
