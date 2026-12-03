@@ -13,15 +13,15 @@ import edge_tts
 OUTPUT_DIR = Path(__file__).resolve().parent / "audio_scenes"
 OUTPUT_DIR.mkdir(exist_ok=True)
 
-# Panjang video mengikut suara latar (keputusan: video = durasi voiceover, ~6:26).
-# Tetapkan nombor (saat) jika mahu amaran apabila jumlah durasi lari > 15 s daripada sasaran.
-TARGET_DURATION = None
+# Sasaran panjang video (saat) — amaran dipaparkan jika jumlah durasi lari > 15 s.
+# Naskhah diringkaskan (769 -> 635 perkataan) + RATE +15% untuk muat 5 minit.
+TARGET_DURATION = 300.0
 
 # Pilihan suara Edge-TTS (Percuma & Berkualiti):
 # "ms-MY-OsmanNeural" (Lelaki - Tegas, korporat & bertenaga)
 # "ms-MY-YasminNeural" (Wanita - Ramah, jelas & mesra juri)
 VOICE_NAME = "ms-MY-OsmanNeural"
-RATE = "+4%"
+RATE = "+15%"
 PITCH = "+1Hz"
 
 # Pilihan ElevenLabs (Jika ada API key, tetapkan env ELEVENLABS_API_KEY)
@@ -73,11 +73,10 @@ SCENES_SCRIPT = [
         "pad_after": 1.5,
         "text": (
             "Selamat datang ke Menara Suruhanjaya Syarikat Malaysia Negeri Perak. "
-            "Di sebalik kelancaran operasi sesebuah bangunan awam dan premis komersial, "
-            "terdapat satu tanggungjawab besar yang sering dipandang ringan — "
-            "iaitu kepantasan penyelenggaraan fasiliti demi keselamatan dan keselesaan setiap pengguna. "
-            "Memperkenalkan NeXsolve — sistem aduan dan pengurusan tiket fasiliti digital generasi baharu, "
-            "hasil inovasi dalaman Kumpulan Inovatif dan Kreatif Resolve-X, SSM Negeri Perak."
+            "Di sebalik kelancaran operasi sesebuah bangunan awam, ada satu tanggungjawab besar yang sering dipandang ringan — "
+            "kepantasan penyelenggaraan fasiliti demi keselamatan setiap pengguna. "
+            "Memperkenalkan NeXsolve — "
+            "sistem aduan dan pengurusan tiket fasiliti digital generasi baharu, hasil inovasi Kumpulan Inovatif dan Kreatif Resolve-X, SSM Negeri Perak."
         ),
     },
     {
@@ -85,11 +84,10 @@ SCENES_SCRIPT = [
         "title": "Pernyataan Masalah & Risiko Keselamatan Awam",
         "pad_after": 1.2,
         "text": (
-            "Sebelum ini, pengurusan aduan kerosakan dijalankan secara manual melalui borang kertas dan mesej yang berselerak. "
-            "Akibatnya, pengguna dan pengunjung sering berdepan kesulitan serta risiko keselamatan akibat kelewatan kerja pembaikan "
-            "dan ketiadaan pemantauan yang jelas. "
-            "Aduan mudah tercicir, status tindakan sukar dijejaki, malah hak pengguna untuk menikmati kemudahan awam yang selamat turut terjejas. "
-            "Persoalannya, bagaimana kita menukar kelemahan manual ini kepada satu ekosistem digital yang pantas, telus dan berakauntabiliti?"
+            "Sebelum ini, aduan kerosakan diurus secara manual melalui borang kertas dan mesej yang berselerak. "
+            "Kelewatan pembaikan dan ketiadaan pemantauan menimbulkan kesulitan serta risiko keselamatan kepada pengguna. "
+            "Aduan mudah tercicir, status sukar dijejaki, malah hak pengguna terhadap kemudahan awam yang selamat turut terjejas. "
+            "Persoalannya, bagaimana menukar kelemahan manual ini kepada ekosistem digital yang pantas, telus dan berakauntabiliti?"
         ),
     },
     {
@@ -97,12 +95,12 @@ SCENES_SCRIPT = [
         "title": "Kebolehsuaian Multi-Sektor (Skop Abstrak)",
         "pad_after": 1.2,
         "text": (
-            "NeXsolve dibangunkan bukan sekadar untuk satu bangunan, tetapi sebagai platform fleksibel yang mudah diadaptasi merentasi pelbagai persekitaran tumpuan ramai. "
-            "Di pusat beli-belah, NeXsolve memantau penyelenggaraan tandas dan kemudahan pengunjung secara masa nyata. "
-            "Di pasar basah awam, aduan lantai licin dapat ditangani dengan pantas bagi mengelakkan kemalangan tergelincir. "
-            "Di taman tema pula, kemudahan rekreasi yang rosak dapat dibaik pulih segera demi keselamatan keluarga. "
+            "NeXsolve bukan sekadar untuk satu bangunan, tetapi platform fleksibel yang mudah diadaptasi di mana-mana lokasi tumpuan ramai. "
+            "Di pusat beli-belah, ia memantau penyelenggaraan tandas dan kemudahan pengunjung secara masa nyata. "
+            "Di pasar basah, aduan lantai licin ditangani pantas bagi mengelakkan kemalangan. "
+            "Di taman tema, kemudahan rekreasi yang rosak dibaik pulih segera. "
             "Dan di Menara SSM Perak, NeXsolve menyatukan tujuh kluster agensi strata serta orang awam di bawah satu bumbung digital — "
-            "dibina seratus peratus secara dalaman dengan kos pembangunan sifar ringgit."
+            "dibina seratus peratus secara dalaman, dengan kos pembangunan sifar ringgit."
         ),
     },
     {
@@ -110,16 +108,18 @@ SCENES_SCRIPT = [
         "title": "Langkah 1: Pengadu Menghantar Aduan Digital 24/7",
         "pad_after": 1.2,
         "text": (
-            "Mari kita lihat tatacara penggunaan NeXsolve dari awal hingga akhir. "
-            "Langkah pertama, bagi pihak pengadu. Tanpa perlu memuat turun aplikasi berat, pengguna hanya perlu mengimbas kod QR atau melayari nexsolve.my. "
-            "Sebaik halaman utama dipaparkan, lengkapkan enam maklumat ringkas: "
+            "Mari lihat tatacara penggunaan NeXsolve dari awal hingga akhir. "
+            "Langkah pertama, pengadu. "
+            "Tanpa memuat turun sebarang aplikasi, pengguna hanya mengimbas kod QR atau melayari nexsolve."
+            "my, kemudian melengkapkan enam maklumat ringkas. "
             "Pertama, pilih nama agensi atau kategori orang awam. "
-            "Kedua, nyatakan lokasi dan aras kerosakan secara tepat, contohnya Tandas Lelaki Tingkat Sembilan. "
-            "Ketiga, pilih kategori fasiliti sama ada paip, elektrik, penyaman udara, struktur atau lain-lain. "
-            "Keempat, tuliskan ringkasan isu dan muat naik gambar bukti kerosakan terus dari telefon pintar anda. "
-            "Kelima dan keenam, masukkan nombor telefon serta alamat e-mel untuk menerima kemas kini masa nyata. "
-            "Keselamatan data peribadi pengguna juga terjamin sepenuhnya di bawah pematuhan Akta Perlindungan Data Peribadi, PDPA 2010. "
-            "Tekan butang Hantar Aduan, dan tiket digital unik seperti nombor dua kosong dua enam, satu tujuh lapan, terus dijana dalam sekelip mata."
+            "Kedua, nyatakan lokasi dan aras kerosakan, contohnya Tandas Lelaki Tingkat Sembilan. "
+            "Ketiga, pilih kategori fasiliti — "
+            "paip, elektrik, penyaman udara, struktur atau lain-lain. "
+            "Keempat, tulis ringkasan isu dan muat naik gambar bukti terus dari telefon pintar. "
+            "Kelima dan keenam, masukkan nombor telefon serta alamat e-mel untuk kemas kini masa nyata. "
+            "Data peribadi dilindungi sepenuhnya di bawah Akta Perlindungan Data Peribadi, PDPA 2010. "
+            "Tekan Hantar Aduan, dan tiket digital unik seperti nombor dua kosong dua enam, satu tujuh lapan, terus dijana."
         ),
     },
     {
@@ -127,16 +127,15 @@ SCENES_SCRIPT = [
         "title": "Langkah 2: Pusat Kawalan Admin, Meter Odometer SLA & Agihan",
         "pad_after": 1.2,
         "text": (
-            "Langkah kedua membawa kita ke nadi inovasi NeXsolve, iaitu Pusat Kawalan Pentadbir. "
-            "Pegawai fasiliti log masuk menggunakan ID sah untuk mengakses papan pemuka berpusat. "
-            "Keunikan utama NeXsolve terletak pada penjejak Perjanjian Tahap Perkhidmatan, atau SLA, berbentuk meter odometer visual. "
-            "Melalui meter ini, pihak pengurusan dapat memantau prestasi pematuhan kesemua tujuh agensi secara langsung — "
-            "daripada sembilan puluh sembilan peratus hingga seratus peratus pematuhan. "
-            "Apabila sesuatu tiket dibuka, aliran kemajuan lima peringkat dipaparkan secara jelas bersama tetingkap popup interaktif untuk penyelia. "
-            "Melalui popup ini, penyelia terus mengagihkan tugasan kepada juruteknik bertugas seperti Faiz Afnan, "
-            "dan menetapkan gred had masa SLA mengikut tahap kritikal: "
-            "Keutamaan Tinggi diselesaikan dalam tempoh satu jam, Sederhana dalam dua hari, dan Rendah dalam lima hari. "
-            "Notifikasi tugasan pula terus dihantar serta-merta melalui e-mel dan pesanan terus WhatsApp kepada juruteknik untuk tindakan segera di tapak."
+            "Langkah kedua membawa kita ke nadi inovasi NeXsolve — "
+            "Pusat Kawalan Pentadbir. "
+            "Pegawai fasiliti log masuk dengan ID sah untuk mengakses papan pemuka berpusat. "
+            "Keunikan utamanya ialah penjejak Perjanjian Tahap Perkhidmatan, atau SLA, berbentuk meter odometer visual, yang memantau pematuhan kesemua tujuh agensi secara langsung — "
+            "antara sembilan puluh sembilan hingga seratus peratus. "
+            "Setiap tiket memaparkan aliran kemajuan lima peringkat, bersama popup interaktif untuk penyelia. "
+            "Melalui popup ini, penyelia mengagihkan tugasan kepada juruteknik bertugas seperti Faiz Afnan, dan menetapkan had masa SLA: "
+            "Keutamaan Tinggi dalam satu jam, Sederhana dua hari, dan Rendah lima hari. "
+            "Notifikasi tugasan dihantar serta-merta melalui e-mel dan WhatsApp kepada juruteknik untuk tindakan segera."
         ),
     },
     {
@@ -144,12 +143,12 @@ SCENES_SCRIPT = [
         "title": "Langkah 3: Kitaran Tertutup, Bukti Bergambar & Penilaian CSI",
         "pad_after": 1.2,
         "text": (
-            "Langkah ketiga memastikan kualiti kerja benar-benar terjamin melalui mekanisme maklum balas kitaran tertutup, atau closed-loop. "
-            "Sebaik kerja pembaikan selesai di tapak, pasukan pengurusan fasiliti diwajibkan memuat naik ulasan serta gambar bukti fizikal hasil pembaikan ke dalam sistem. "
-            "Seterusnya, juruteknik penilai mengesahkan kualiti kerja sebelum Eksekutif Fasiliti, Munir Effendy, meluluskan penutupan kes melalui butang Tutup Kes Selesai dan Auto-Emel. "
-            "Secara automatik, pengadu menerima e-mel makluman siap kerja berserta pautan penilaian satu hingga lima bintang. "
-            "Setiap bintang yang diberikan disalurkan terus ke dalam Laporan Analisis Indeks Kepuasan Pelanggan, atau CSI — "
-            "yang kini merekodkan seratus peratus tahap kepuasan positif dengan purata skor empat perpuluhan empat daripada lima bintang merentasi dua ratus dua puluh aduan yang dinilai."
+            "Langkah ketiga menjamin kualiti kerja melalui maklum balas kitaran tertutup, atau closed-loop. "
+            "Selepas pembaikan, pasukan pengurusan fasiliti wajib memuat naik ulasan serta gambar bukti hasil kerja ke dalam sistem. "
+            "Juruteknik penilai mengesahkan kualiti kerja, sebelum Eksekutif Fasiliti, Munir Effendy, meluluskan penutupan kes melalui butang Tutup Kes Selesai dan Auto-Emel. "
+            "Pengadu terus menerima e-mel makluman siap kerja berserta pautan penilaian satu hingga lima bintang. "
+            "Setiap penilaian disalurkan ke Laporan Analisis Indeks Kepuasan Pelanggan, atau CSI — "
+            "kini mencatatkan seratus peratus kepuasan positif, purata empat perpuluhan empat bintang, daripada dua ratus dua puluh aduan yang dinilai."
         ),
     },
     {
@@ -157,11 +156,11 @@ SCENES_SCRIPT = [
         "title": "Tadbir Urus Pintar: Borang PDF Automatik & Eksport Excel 1-Klik",
         "pad_after": 1.2,
         "text": (
-            "Bagaimana pula dengan keperluan audit dan pelaporan pihak pengurusan? "
-            "NeXsolve menjana borang aduan dan laporan siasatan rasmi dalam format PDF secara automatik bagi memudahkan semakan fizikal dan pengesahan tandatangan apabila diperlukan. "
-            "Bukan itu sahaja — dengan hanya satu klik, keseluruhan data dieksport ke fail Excel yang lengkap dengan dua paparan utama: "
-            "Tab pertama memaparkan papan pemuka analisis trend kerosakan bulanan dan kategori merentasi dua ratus dua puluh empat kes yang direkodkan; "
-            "manakala tab kedua menyenaraikan rekod penuh aduan sebagai jejak audit digital yang seratus peratus telus dan sedia untuk pembentangan pengurusan."
+            "Bagaimana pula dengan keperluan audit dan pelaporan? "
+            "NeXsolve menjana borang aduan dan laporan siasatan rasmi dalam format PDF secara automatik, sedia untuk semakan fizikal dan tandatangan. "
+            "Dengan satu klik, keseluruhan data dieksport ke fail Excel dengan dua paparan: "
+            "Tab pertama, papan pemuka analisis trend kerosakan bulanan dan kategori bagi dua ratus dua puluh empat kes yang direkodkan. "
+            "Tab kedua, rekod penuh aduan sebagai jejak audit digital yang seratus peratus telus."
         ),
     },
     {
@@ -169,13 +168,15 @@ SCENES_SCRIPT = [
         "title": "Rumusan Impak, Kelestarian & Penutup",
         "pad_after": 2.0,
         "text": (
-            "Secara keseluruhannya, NeXsolve membuktikan bahawa transformasi digital mampu mempercepat masa tindak balas sehingga sembilan puluh dua perpuluhan tujuh peratus pengurangan tempoh henti, "
-            "menghapuskan seratus peratus penggunaan kertas selaras agenda ESG serta Matlamat Pembangunan Mampan SDG sembilan dan dua belas, "
-            "di samping memelihara hak dan keselamatan setiap pengguna ruang awam. "
-            # Nota: teks asal mengandungi pautan markdown "[www.nexsolve.my](https://...)" —
-            # TTS akan membacanya termasuk kurungan & "https", jadi ditukar kepada teks biasa.
-            "Digital. Pantas. Tepat. Layari www.nexsolve.my hari ini. "
-            "NeXsolve — Inovasi KIK Resolve-X, Suruhanjaya Syarikat Malaysia Negeri Perak."
+            "Secara keseluruhannya, NeXsolve membuktikan transformasi digital mampu mengurangkan tempoh henti sehingga sembilan puluh dua perpuluhan tujuh peratus, menghapuskan seratus peratus penggunaan kertas selaras agenda ESG serta SDG sembilan dan dua belas, sambil memelihara keselamatan setiap pengguna ruang awam. "
+            "Digital. "
+            "Pantas. "
+            "Tepat. "
+            "Layari www."
+            "nexsolve."
+            "my hari ini. "
+            "NeXsolve — "
+            "Inovasi KIK Resolve-X, Suruhanjaya Syarikat Malaysia Negeri Perak."
         ),
     },
 ]

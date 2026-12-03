@@ -1,4 +1,4 @@
-# NeXsolve — Video A-hingga-Z (1920×1080 @ 60fps, panjang ikut suara latar ≈ 6:26)
+# NeXsolve — Video A-hingga-Z (~5 minit, 1920×1080 @ 60fps)
 
 ```
 nexsolve-5min-video/
@@ -38,8 +38,8 @@ python generate_voiceover.py
 
 Output: `audio_scenes/scene_*.mp3`, `audio_scenes/voiceover_master.mp3` dan
 `audio_scenes/voiceover_manifest.json` (masa mula/tamat setiap babak + cap masa setiap perkataan,
-digunakan untuk mengunci animasi pada narasi). Skrip memaparkan durasi setiap babak. Panjang video
-mengikut jumlah durasi suara latar (kini 386.4 s ≈ 6:26).
+digunakan untuk mengunci animasi pada narasi). Skrip memaparkan durasi setiap babak dan memberi amaran
+jika jumlahnya lari lebih 15 s daripada 5:00. Kini: 300.5 s (naskhah 635 perkataan, RATE +15%).
 
 Sebutan: "NeXsolve" disebut **"Next Solve"** (jadual `SEBUTAN` dalam skrip). Ejaan di skrin dan
 dalam manifest kekal NeXsolve.
