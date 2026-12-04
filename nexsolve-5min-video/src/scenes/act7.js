@@ -7,7 +7,7 @@ export default {
   theme: 'dark',
   build({ root, b, img, preload }) {
     const T = {
-      bagaimana: b('Bagaimana'), nx: b('NeXsolve'), borang: b('borang'), siasatan: b('siasatan'), pdf: b('PDF'),
+      bagaimana: b('Bagaimana'), pelaporan: b('pelaporan'), nx: b('NeXsolve'), borang: b('borang'), siasatan: b('siasatan'), pdf: b('PDF'),
       automatik: b('automatik'), semakan: b('semakan'), ttd: b('tandatangan'), dengan: b('Dengan', 1), klik: b('klik'),
       dieksport: b('dieksport'), excel: b('Excel'), paparan: b('paparan'), tab1: b('Tab'), bulanan: b('bulanan'),
       kategori: b('kategori'), dua2: b('dua', 1), kes: b('kes'), direkodkan: b('direkodkan'), tab2: b('Tab', 1),
@@ -143,7 +143,7 @@ export default {
         const qOut = E.inCubic(seg(t, PDF - 0.2, 0.45));
         reveal(qeIn, t, 0.05, 0.6);
         reveal(qt1, t, 0.2, 0.7);
-        reveal(qt2, t, T.bagaimana + 1.6, 0.7);
+        reveal(qt2, t, T.pelaporan - 0.1, 0.6);
         tf(q, { y: -qOut * 160, o: 1 - qOut });
         q.style.display = qOut >= 1 ? 'none' : 'block';
 

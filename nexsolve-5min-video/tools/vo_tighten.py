@@ -3,8 +3,10 @@
 Langkah:
   1. Setiap jeda antara perkataan yang lebih panjang daripada MAX_GAP dipendekkan
      (hanya bahagian yang benar-benar senyap dipotong, dengan fade 8 ms).
-  2. Jika jumlah masih melebihi TARGET, tempo boleh dinaikkan sedikit (TEMPO_MAX; kini 1.0 = pace asli).
-  3. Cap masa perkataan dalam manifest dianjak dan diskala mengikut potongan yang sama,
+  2. Jeda yang terlalu rapat antara ayat (MIN_GAP) dipanjangkan dengan senyap; masa itu diambil
+     daripada pad hujung babak, jadi sempadan babak tidak berubah.
+  3. Jika jumlah masih melebihi TARGET, tempo boleh dinaikkan sedikit (TEMPO_MAX; kini 1.0 = pace asli).
+  4. Cap masa perkataan dalam manifest dianjak dan diskala mengikut potongan yang sama,
      jadi animasi dan kapsyen kekal segerak.
 
 Audio asal ElevenLabs disimpan di audio_scenes/raw_elevenlabs/ (sekali sahaja) dan sentiasa menjadi
@@ -32,6 +34,11 @@ MAX_GAP = 0.35          # di tengah frasa
 KEEP_GAP = {            # jeda dramatik yang dikekalkan lebih panjang: (babak, perkataan sebelum jeda)
     ("scene_01_intro", "NeXsolve"): 0.85,
 }
+MIN_GAP = {             # ayat yang disambung terlalu rapat oleh suara: tambah senyap sehingga jeda ini
+    ("scene_04_langkah1_pengadu", "awam"): 0.40,     # "... atau orang awam. | Kedua, ..."
+    ("scene_08_impak_outro", "Tepat"): 0.60,         # "Digital. Pantas. Tepat. | Layari ..."
+}
+# Senyap yang ditambah diambil daripada pad hujung babak, jadi sempadan babak (dan muzik) kekal.
 PAD = {"scene_01_intro": 1.0, "scene_08_impak_outro": 2.0}  # senyap selepas babak
 PAD_DEFAULT = 0.9
 TEMPO_MAX = 1.0         # pace asli suara (tiada percepatan)
@@ -120,16 +127,47 @@ def plan_cuts(scene: dict, x: np.ndarray) -> list:
     return cuts
 
 
-def apply_cuts(x: np.ndarray, cuts: list) -> np.ndarray:
+def plan_inserts(scene: dict, x: np.ndarray) -> list:
+    """Pulangkan senarai (kedudukan, durasi, indeks perkataan) senyap yang perlu ditambah."""
+    sil, hop = silent_mask(x)
+    w = scene["words"]
+    out = []
+    for i in range(len(w) - 1):
+        want = MIN_GAP.get((scene["id"], w[i]["word"].strip(".,")))
+        if want is None:
+            continue
+        # cap masa penjajaran kurang tepat di sempadan perkataan: cari senyap antara
+        # separuh akhir perkataan ini dan awal perkataan seterusnya
+        fa = int((w[i]["start"] + 0.5 * (w[i]["end"] - w[i]["start"])) * SR / hop)
+        fb = min(int((w[i + 1]["start"] + 0.03) * SR / hop), len(sil))
+        best, run_s = (fa, fa), None
+        for f in range(fa, fb):
+            if sil[f]:
+                run_s = f if run_s is None else run_s
+                if f - run_s + 1 > best[1] - best[0]:
+                    best = (run_s, f + 1)
+            else:
+                run_s = None
+        s0, s1 = best[0] * hop / SR, best[1] * hop / SR
+        add = round(want - (s1 - s0), 3)
+        if add > 0.02:
+            out.append(((s0 + s1) / 2, add, i))
+    return out
+
+
+def apply_cuts(x: np.ndarray, cuts: list, inserts: list = ()) -> np.ndarray:
     nf = int(FADE * SR)
     ramp = np.linspace(1, 0, nf, dtype=np.float32)
     parts, pos = [], 0
-    for c0, c1 in cuts:
+    ops = sorted([(c0, c1, 0.0) for c0, c1 in cuts] + [(p, p, d) for p, d, _ in inserts])
+    for c0, c1, add in ops:
         i0, i1 = int(c0 * SR), int(c1 * SR)
         seg = x[pos:i0].copy()
         if len(seg) > nf:
             seg[-nf:] *= ramp
         parts.append(seg)
+        if add:
+            parts.append(np.zeros(int(round(add * SR)), dtype=np.float32))
         pos = i1
         nxt = x[pos:pos + nf].copy()
         x = x.copy()
@@ -138,14 +176,15 @@ def apply_cuts(x: np.ndarray, cuts: list) -> np.ndarray:
     return np.concatenate(parts)
 
 
-def remap(t: float, cuts: list, tempo: float) -> float:
+def remap(t: float, cuts: list, tempo: float, inserts: list = ()) -> float:
     removed = 0.0
     for c0, c1 in cuts:
         if t >= c1:
             removed += c1 - c0
         elif t > c0:
             removed += t - c0
-    return round((t - removed) / tempo, 3)
+    added = sum(d for p, d, _ in inserts if t > p)
+    return round((t - removed + added) / tempo, 3)
 
 
 def main():
@@ -164,27 +203,34 @@ def main():
     for sc in man["scenes"]:
         x = load(RAW / Path(sc["audio_file"]).name)
         cuts = plan_cuts(sc, x)
-        y = apply_cuts(x, cuts)
-        work.append((sc, cuts, y))
+        ins = plan_inserts(sc, x)
+        y = apply_cuts(x, cuts, ins)
+        work.append((sc, cuts, ins, y))
 
-    speech = sum(len(y) / SR for _, _, y in work)
-    pads = sum(PAD.get(sc["id"], PAD_DEFAULT) for sc, _, _ in work)
+    def pad_of(sc, ins):
+        return max(0.3, PAD.get(sc["id"], PAD_DEFAULT) - sum(d for _, d, _ in ins))
+
+    speech = sum(len(y) / SR for *_, y in work)
+    pads = sum(pad_of(sc, ins) for sc, _, ins, _ in work)
     tempo = min(TEMPO_MAX, max(1.0, speech / (TARGET - pads)))
     print(f"Ucapan selepas potong jeda: {speech:.2f}s · pad {pads:.1f}s · tempo {tempo:.4f}")
 
     cursor, scenes = 0.0, []
-    for sc, cuts, y in work:
+    for sc, cuts, ins, y in work:
         out = VO / Path(sc["audio_file"]).name
         save(y, out, tempo)
         dur = round(float(subprocess.check_output(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)])), 3)
-        pad = PAD.get(sc["id"], PAD_DEFAULT)
-        words = [{"word": w["word"], "start": remap(w["start"], cuts, tempo),
-                  "end": remap(w["end"], cuts, tempo)} for w in sc["words"]]
+        pad = pad_of(sc, ins)
+        words = [{"word": w["word"], "start": remap(w["start"], cuts, tempo, ins),
+                  "end": remap(w["end"], cuts, tempo, ins)} for w in sc["words"]]
+        for p, d, i in ins:                       # perkataan sebelum senyap tamat sebelum senyap itu
+            words[i]["end"] = min(words[i]["end"], remap(p, cuts, tempo, ins))
         total = round(dur + pad, 3)
         scenes.append({**sc, "speech_duration": dur, "scene_duration": total,
                        "start_time": round(cursor, 3), "end_time": round(cursor + total, 3), "words": words})
-        print(f"  {sc['id']:<36} {len(cuts):>2} jeda dipendekkan · {sc['speech_duration']:6.2f}s → {dur:6.2f}s")
+        extra = f" · +{sum(d for _, d, _ in ins):.2f}s jeda ditambah" if ins else ""
+        print(f"  {sc['id']:<36} {len(cuts):>2} jeda dipendekkan{extra} · {sc['speech_duration']:6.2f}s → {dur:6.2f}s")
         cursor = round(cursor + total, 3)
 
     # trek induk: setiap babak dipad tepat kepada scene_duration

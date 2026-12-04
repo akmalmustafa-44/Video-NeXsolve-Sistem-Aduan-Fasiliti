@@ -6,12 +6,12 @@ Naskhah semasa (dipendekkan supaya suara pada pace normal muat bawah 5 minit). A
 
 | Tetapan | Nilai |
 |---|---|
-| Suara | **Zain - Malay Newsroom Narrator** — Voice ID `1wuUVbmqPGK24IaC0QTh` ([buka suara](https://elevenlabs.io/voices/1wuUVbmqPGK24IaC0QTh)) |
+| Suara | **Daud M - Malay Influencer** — Voice ID `dNnVzcebCLVAswzGKvfO` ([buka suara](https://elevenlabs.io/voices/dNnVzcebCLVAswzGKvfO)) |
 | Model | **Eleven Multilingual v2** |
 | Speed | **1.00** (pace normal) |
 | Stability | 50% |
 | Similarity | 75% |
-| Style Exaggeration | 0% |
+| Style Exaggeration | 30% |
 | Speaker Boost | ON |
 
 ## Peraturan penting

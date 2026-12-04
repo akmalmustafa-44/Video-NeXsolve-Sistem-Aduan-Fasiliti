@@ -31,14 +31,13 @@ ialah draf 2 minit lama — skrip memetakannya dengan betul.
 
 Perlu Python 3.10+ dan `ffmpeg`/`ffprobe` dalam PATH.
 
-**Suara semasa: ElevenLabs — "Zain - Malay Newsroom Narrator"** (`1wuUVbmqPGK24IaC0QTh`,
-Eleven Multilingual v2, speed 1.0 = pace normal). Naskhah dipendekkan (~495 perkataan) supaya muat 5 minit
-tanpa mempercepatkan suara; "Suruhanjaya Syarikat Malaysia" disebut **SSM**. Skrip guna endpoint `/with-timestamps`, jadi setiap perkataan
+**Suara semasa: ElevenLabs — "Daud M - Malay Influencer"** (`dNnVzcebCLVAswzGKvfO`,
+Eleven Multilingual v2, speed 1.0 = pace normal, style 0.3). Naskhah ringkas (~495 perkataan), suara tidak dipercepatkan; "Suruhanjaya Syarikat Malaysia" disebut **SSM**. Skrip guna endpoint `/with-timestamps`, jadi setiap perkataan
 ada cap masa untuk mengunci animasi dan kapsyen.
 
 ```bash
 pip install requests numpy
-ELEVENLABS_API_KEY=sk_... ELEVENLABS_VOICE_ID=1wuUVbmqPGK24IaC0QTh ELEVENLABS_SPEED=1.0 ELEVENLABS_STYLE=0 python generate_voiceover.py
+ELEVENLABS_API_KEY=sk_... ELEVENLABS_VOICE_ID=dNnVzcebCLVAswzGKvfO ELEVENLABS_SPEED=1.0 python generate_voiceover.py
 ```
 
 ```bash
@@ -46,7 +45,8 @@ python3 tools/vo_tighten.py
 ```
 
 `vo_tighten.py` hanya memendekkan jeda yang terlalu panjang (≤0.65 s selepas ayat, ≤0.45 s selepas koma,
-≤0.35 s di tengah frasa); tempo tidak diubah (TEMPO_MAX 1.0). Kini: **297.6 s**.
+≤0.35 s di tengah frasa) dan memanjangkan beberapa jeda antara ayat yang terlalu rapat (`MIN_GAP`, masa diambil
+daripada pad hujung babak); tempo tidak diubah (TEMPO_MAX 1.0). Kini: **253.7 s (4:14)**.
 
 Sebelum mengubah naskhah, semak semua beat animasi/SFX/muzik masih wujud:
 
@@ -105,7 +105,7 @@ node src/render.mjs --still 21.5,74.1,167.3,236.0 --out renders/previews
 node src/render.mjs --video renders/video_only.mp4 --fps 60
 ```
 
-Muzik: lagu instrumental ElevenLabs Music (`music/nexsolve_bgm_el_v2.mp3`, gaya penarik perhatian: hook dari saat pertama). Setiap seksyen lagu
+Muzik: lagu instrumental ElevenLabs Music (`music/nexsolve_bgm_el_v3.mp3`, gaya penarik perhatian: hook dari saat pertama). Setiap seksyen lagu
 bermula tepat pada sempadan babak / beat narasi (hook di awal, *drop* pada "NeXsolve", ketegangan di
 babak masalah, klimaks pada "Digital. Pantas. Tepat."). Pelan dijana daripada manifest:
 

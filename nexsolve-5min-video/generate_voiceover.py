@@ -26,8 +26,8 @@ PITCH = "+1Hz"
 
 # Pilihan ElevenLabs (Jika ada API key, tetapkan env ELEVENLABS_API_KEY)
 ELEVENLABS_API_KEY = os.getenv("ELEVENLABS_API_KEY", "")
-# Suara pilihan pengguna: "Zain - Malay Newsroom Narrator" https://elevenlabs.io/voices/1wuUVbmqPGK24IaC0QTh
-ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "1wuUVbmqPGK24IaC0QTh")
+# Suara pilihan pengguna: "Daud M - Malay Influencer" https://elevenlabs.io/voices/dNnVzcebCLVAswzGKvfO
+ELEVENLABS_VOICE_ID = os.getenv("ELEVENLABS_VOICE_ID", "dNnVzcebCLVAswzGKvfO")
 # Model: eleven_multilingual_v2 (stabil untuk bacaan panjang, sokong Bahasa Melayu) atau eleven_v3.
 ELEVENLABS_MODEL_ID = os.getenv("ELEVENLABS_MODEL_ID", "eleven_multilingual_v2")
 # speed 0.7–1.2: naikkan sedikit (cth. 1.08) jika jumlah durasi melebihi 5 minit.
