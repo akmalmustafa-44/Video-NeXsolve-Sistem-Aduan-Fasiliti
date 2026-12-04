@@ -514,9 +514,11 @@ VO = ROOT / 'audio_scenes/voiceover_master.mp3'
 # Lagu ElevenLabs: muzik ~17 dB di bawah suara semasa VO, naik semula dengan ketara di jeda (diukur).
 BG_I, SC_THR, SC_RATIO = (-19, 0.025, 4.5) if BGM_FILE.exists() else (-24, 0.015, 6)
 # BGM: aras asas ~ -24 LUFS; sidechain menekan ~8 dB semasa VO (ruang muzik naik semasa jeda/penutup)
+# apad: loudnorm dinamik menahan ~3 s lookahead; tanpa senyap tambahan selepas hujung input,
+# 3 s terakhir suara (ayat penutup "... SSM Negeri Perak") belum keluar apabila -t TOTAL memotong.
 graph = (
-    f"[0:a]aresample={SR},aformat=channel_layouts=stereo,loudnorm=I=-16:TP=-2:LRA=9,asplit=2[vo][key];"
-    f"[2:a]loudnorm=I={BG_I}:TP=-6:LRA=12[bg];"
+    f"[0:a]aresample={SR},aformat=channel_layouts=stereo,apad=pad_dur=5,loudnorm=I=-16:TP=-2:LRA=9,asplit=2[vo][key];"
+    f"[2:a]apad=pad_dur=5,loudnorm=I={BG_I}:TP=-6:LRA=12[bg];"
     f"[bg][key]sidechaincompress=threshold={SC_THR}:ratio={SC_RATIO}:attack=20:release=420:makeup=1[duck];"
     f"[1:a]volume=0dB[fx];"
     f"[vo][fx][duck]amix=inputs=3:normalize=0:duration=longest[mix]"
