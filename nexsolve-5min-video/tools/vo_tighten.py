@@ -36,6 +36,7 @@ KEEP_GAP = {            # jeda dramatik yang dikekalkan lebih panjang: (babak, p
 }
 MIN_GAP = {             # ayat yang disambung terlalu rapat oleh suara: tambah senyap sehingga jeda ini
     ("scene_04_langkah1_pengadu", "awam"): 0.40,     # "... atau orang awam. | Kedua, ..."
+    ("scene_04_langkah1_pengadu", "2010"): 0.40,     # "... PDPA 2010. | Tekan Hantar Aduan"
     ("scene_08_impak_outro", "Tepat"): 0.60,         # "Digital. Pantas. Tepat. | Layari ..."
 }
 # Senyap yang ditambah diambil daripada pad hujung babak, jadi sempadan babak (dan muzik) kekal.
@@ -176,15 +177,14 @@ def apply_cuts(x: np.ndarray, cuts: list, inserts: list = ()) -> np.ndarray:
     return np.concatenate(parts)
 
 
-def remap(t: float, cuts: list, tempo: float, inserts: list = ()) -> float:
+def remap(t: float, cuts: list, tempo: float) -> float:
     removed = 0.0
     for c0, c1 in cuts:
         if t >= c1:
             removed += c1 - c0
         elif t > c0:
             removed += t - c0
-    added = sum(d for p, d, _ in inserts if t > p)
-    return round((t - removed + added) / tempo, 3)
+    return round((t - removed) / tempo, 3)
 
 
 def main():
@@ -222,10 +222,17 @@ def main():
         dur = round(float(subprocess.check_output(
             ["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)])), 3)
         pad = pad_of(sc, ins)
-        words = [{"word": w["word"], "start": remap(w["start"], cuts, tempo, ins),
-                  "end": remap(w["end"], cuts, tempo, ins)} for w in sc["words"]]
+        # Senyap tambahan menganjak setiap perkataan SELEPAS perkataan i (ikut susunan, bukan masa:
+        # cap masa penjajaran boleh bermula beberapa ms sebelum titik sisipan sebenar).
+        words = []
+        for k, w in enumerate(sc["words"]):
+            add = sum(d for _, d, i in ins if k > i) / tempo
+            words.append({"word": w["word"], "start": round(remap(w["start"], cuts, tempo) + add, 3),
+                          "end": round(remap(w["end"], cuts, tempo) + add, 3)})
         for p, d, i in ins:                       # perkataan sebelum senyap tamat sebelum senyap itu
-            words[i]["end"] = min(words[i]["end"], remap(p, cuts, tempo, ins))
+            at = remap(p, cuts, tempo) + sum(dd for _, dd, j in ins if j < i) / tempo
+            words[i]["end"] = round(min(words[i]["end"], at), 3)
+            words[i + 1]["start"] = round(max(words[i + 1]["start"], at + d / tempo), 3)
         total = round(dur + pad, 3)
         scenes.append({**sc, "speech_duration": dur, "scene_duration": total,
                        "start_time": round(cursor, 3), "end_time": round(cursor + total, 3), "words": words})

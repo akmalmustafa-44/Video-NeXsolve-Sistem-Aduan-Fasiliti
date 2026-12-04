@@ -36,7 +36,7 @@
         "slow fade in",
         "long silence"
       ],
-      "duration_ms": 10759,
+      "duration_ms": 15197,
       "lines": []
     },
     {
@@ -54,7 +54,7 @@
         "ambient",
         "sad"
       ],
-      "duration_ms": 11087,
+      "duration_ms": 12265,
       "lines": []
     },
     {
@@ -73,7 +73,7 @@
         "major key",
         "busy lead melody"
       ],
-      "duration_ms": 16453,
+      "duration_ms": 19077,
       "lines": []
     },
     {
@@ -90,7 +90,7 @@
         "flat energy",
         "drop"
       ],
-      "duration_ms": 7905,
+      "duration_ms": 9043,
       "lines": []
     },
     {
@@ -107,7 +107,7 @@
         "dark",
         "dense"
       ],
-      "duration_ms": 29922,
+      "duration_ms": 36688,
       "lines": []
     },
     {
@@ -125,7 +125,7 @@
         "distorted guitars",
         "long breakdown"
       ],
-      "duration_ms": 43950,
+      "duration_ms": 52816,
       "lines": []
     },
     {
@@ -142,7 +142,7 @@
         "orchestral",
         "ambient drone"
       ],
-      "duration_ms": 40893,
+      "duration_ms": 43767,
       "lines": []
     },
     {
@@ -159,7 +159,7 @@
         "dark",
         "harsh"
       ],
-      "duration_ms": 36714,
+      "duration_ms": 41442,
       "lines": []
     },
     {
@@ -176,7 +176,7 @@
         "loud",
         "busy melody"
       ],
-      "duration_ms": 25298,
+      "duration_ms": 30079,
       "lines": []
     },
     {
@@ -194,7 +194,7 @@
         "sad",
         "quiet"
       ],
-      "duration_ms": 17882,
+      "duration_ms": 19483,
       "lines": []
     },
     {
@@ -211,7 +211,7 @@
         "dark ending",
         "abrupt cut"
       ],
-      "duration_ms": 12853,
+      "duration_ms": 13280,
       "lines": []
     }
   ]

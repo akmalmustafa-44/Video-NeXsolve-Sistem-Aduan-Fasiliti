@@ -32,7 +32,7 @@ ialah draf 2 minit lama — skrip memetakannya dengan betul.
 Perlu Python 3.10+ dan `ffmpeg`/`ffprobe` dalam PATH.
 
 **Suara semasa: ElevenLabs — "Daud M - Malay Influencer"** (`dNnVzcebCLVAswzGKvfO`,
-Eleven Multilingual v2, speed 1.0 = pace normal, style 0.3). Naskhah ringkas (~495 perkataan), suara tidak dipercepatkan; "Suruhanjaya Syarikat Malaysia" disebut **SSM**. Skrip guna endpoint `/with-timestamps`, jadi setiap perkataan
+Eleven Multilingual v2, speed 1.0 = pace normal, style 0.3). Naskhah ~575 perkataan (isi penting dipulihkan untuk ~5 minit), suara tidak dipercepatkan; "Suruhanjaya Syarikat Malaysia" disebut **SSM**. Skrip guna endpoint `/with-timestamps`, jadi setiap perkataan
 ada cap masa untuk mengunci animasi dan kapsyen.
 
 ```bash
@@ -46,7 +46,7 @@ python3 tools/vo_tighten.py
 
 `vo_tighten.py` hanya memendekkan jeda yang terlalu panjang (≤0.65 s selepas ayat, ≤0.45 s selepas koma,
 ≤0.35 s di tengah frasa) dan memanjangkan beberapa jeda antara ayat yang terlalu rapat (`MIN_GAP`, masa diambil
-daripada pad hujung babak); tempo tidak diubah (TEMPO_MAX 1.0). Kini: **253.7 s (4:14)**.
+daripada pad hujung babak); tempo tidak diubah (TEMPO_MAX 1.0). Kini: **293.1 s (4:53)**.
 
 Sebelum mengubah naskhah, semak semua beat animasi/SFX/muzik masih wujud:
 
@@ -105,7 +105,7 @@ node src/render.mjs --still 21.5,74.1,167.3,236.0 --out renders/previews
 node src/render.mjs --video renders/video_only.mp4 --fps 60
 ```
 
-Muzik: lagu instrumental ElevenLabs Music (`music/nexsolve_bgm_el_v3.mp3`, gaya penarik perhatian: hook dari saat pertama). Setiap seksyen lagu
+Muzik: lagu instrumental ElevenLabs Music (`music/nexsolve_bgm_el_v4.mp3`, gaya penarik perhatian: hook dari saat pertama). Setiap seksyen lagu
 bermula tepat pada sempadan babak / beat narasi (hook di awal, *drop* pada "NeXsolve", ketegangan di
 babak masalah, klimaks pada "Digital. Pantas. Tepat."). Pelan dijana daripada manifest:
 

@@ -4,7 +4,7 @@
   1. SFX diletakkan tepat pada masa perkataan dalam audio_scenes/voiceover_manifest.json.
      Whoosh, impak, riser dan kilauan guna sampel ElevenLabs dalam assets/sfx/ jika ada;
      klik UI, tik, pop, ping dan loceng disintesis.
-  2. BGM: lagu ElevenLabs (music/nexsolve_bgm_el_v3.mp3, seksyen ikut babak — lihat
+  2. BGM: lagu ElevenLabs (music/nexsolve_bgm_el_v4.mp3, seksyen ikut babak — lihat
      tools/music_plan.py). Jika fail tiada, BGM korporat 124 BPM disintesis sebagai sandaran.
   3. ffmpeg: VO dinormalkan, BGM di-duck dengan sidechaincompress (dikawal VO),
      dicampur bersama SFX, kemudian loudnorm dua laluan ke -14 LUFS / -1.5 dBTP.
@@ -386,7 +386,7 @@ typing(b(7, 'www'), b(7, 'www') + 1.1, 15, -32)
 put(b(7, 'NeXsolve', 1) - 0.2, bell(784), -24)
 
 # ------------------------------------------------------------------ BGM 124 BPM
-BGM_FILE = ROOT / 'music/nexsolve_bgm_el_v3.mp3'
+BGM_FILE = ROOT / 'music/nexsolve_bgm_el_v4.mp3'
 if BGM_FILE.exists():
     bgm = np.zeros((N, 2))
     _m = decode(BGM_FILE)[:N]
